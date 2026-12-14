@@ -10902,3 +10902,13 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:06:56+00:00,FORM_144,REPL,"REPLIMUNE GROUP, INC.",proposed sale $76K,76050,,https://www.sec.gov/Archives/edgar/data/1978705/000195004726012191/0001950047-26-012191-index.htm,LOW
 2026-12-14T21:06:57+00:00,FORM_144,VIAV,VIAVI SOLUTIONS INC.,proposed sale $296K,296460,,https://www.sec.gov/Archives/edgar/data/1648835/000195004726012192/0001950047-26-012192-index.htm,LOW
 2026-12-14T21:06:57+00:00,FORM_144,ESTC,ELASTIC N.V.,proposed sale $783K,782829,,https://www.sec.gov/Archives/edgar/data/1829070/000195004726012190/0001950047-26-012190-index.htm,LOW
+2026-12-14T21:11:35+00:00,INSIDER_BUY,LENZ,"LENZ Therapeutics, Inc.",Leonard Braden Michael $2.52M,2517172,3,https://www.sec.gov/Archives/edgar/data/1815776/000137360426000091/0001373604-26-000091-index.htm,MEDIUM
+2026-12-14T21:11:49+00:00,FORM_144,CBLL,"Ceribell, Inc.",proposed sale $741K,740970,,https://www.sec.gov/Archives/edgar/data/2038244/000195917326008788/0001959173-26-008788-index.htm,LOW
+2026-12-14T21:11:49+00:00,FORM_144,DG,DOLLAR GENERAL CORPORATION,proposed sale $898K,898017,,https://www.sec.gov/Archives/edgar/data/1710325/000195004726012203/0001950047-26-012203-index.htm,LOW
+2026-12-14T21:11:50+00:00,FORM_144,AXGN,"AXOGEN, INC.",proposed sale $1.27M,1265054,,https://www.sec.gov/Archives/edgar/data/1595972/000195004726012202/0001950047-26-012202-index.htm,LOW
+2026-12-14T21:11:50+00:00,FORM_144,SITM,SITIME CORPORATION,proposed sale $450K,450000,,https://www.sec.gov/Archives/edgar/data/1688236/000195004726012201/0001950047-26-012201-index.htm,LOW
+2026-12-14T21:11:51+00:00,FORM_144,ATAT,Atour Lifestyle Holdings Limited,proposed sale $165.28M,165276298,,https://www.sec.gov/Archives/edgar/data/1853717/000196858226001260/0001968582-26-001260-index.htm,MEDIUM
+2026-12-14T21:11:52+00:00,FORM_144,GFL,"GFL Environmental, Inc.",proposed sale $29.02M,29019271,,https://www.sec.gov/Archives/edgar/data/1845837/000196858226001259/0001968582-26-001259-index.htm,MEDIUM
+2026-12-14T21:11:53+00:00,FORM_144,ITT,ITT INC.,proposed sale $402K,402325,,https://www.sec.gov/Archives/edgar/data/1882783/000196922326001269/0001969223-26-001269-index.htm,LOW
+2026-12-14T21:11:53+00:00,FORM_144,GNT,"GAMCO Natural Resources, Gold & Income Trust",proposed sale $41K,41142,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000099/0000807249-26-000099-index.htm,LOW
+2026-12-14T21:11:54+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $1.00M,1002407,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000013/0001496862-26-000013-index.htm,LOW
