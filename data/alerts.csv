@@ -11010,3 +11010,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:41:55+00:00,FORM_144,ECHO,EchoStar CORP,proposed sale $813K,812818,,https://www.sec.gov/Archives/edgar/data/2162273/000195917326008802/0001959173-26-008802-index.htm,LOW
 2026-12-14T22:41:56+00:00,FORM_144,SFM,"Sprouts Farmers Market, Inc.",proposed sale $995K,994675,,https://www.sec.gov/Archives/edgar/data/1719121/000195824426000797/0001958244-26-000797-index.htm,LOW
 2026-12-14T22:51:43+00:00,FORM_144,PAYS,"Paysign, Inc.",proposed sale $457K,457450,,https://www.sec.gov/Archives/edgar/data/1758549/000168316826009515/0001683168-26-009515-index.htm,LOW
+2026-12-14T23:01:46+00:00,FORM_144,VSEC,VSE Corporation,proposed sale $1.10M,1104244,,https://www.sec.gov/Archives/edgar/data/1613941/000195824426000799/0001958244-26-000799-index.htm,LOW
