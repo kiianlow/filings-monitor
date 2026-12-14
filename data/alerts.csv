@@ -10981,3 +10981,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:01:46+00:00,FORM_144,DDOG,"Datadog, Inc.",proposed sale $918K,917857,,https://www.sec.gov/Archives/edgar/data/1903975/000195004726012243/0001950047-26-012243-index.htm,LOW
 2026-12-14T22:01:46+00:00,FORM_144,IT,"GARTNER, INC.",proposed sale $300K,300292,,https://www.sec.gov/Archives/edgar/data/1843712/000195004726012242/0001950047-26-012242-index.htm,LOW
 2026-12-14T22:01:50+00:00,FORM_144,OSW,ONESPAWORLD HOLDINGS Ltd,proposed sale $164K,163900,,https://www.sec.gov/Archives/edgar/data/1909181/000197248126000329/0001972481-26-000329-index.htm,LOW
+2026-12-14T22:06:47+00:00,FORM_144,GH,"Guardant Health, Inc.",proposed sale $229K,228637,,https://www.sec.gov/Archives/edgar/data/1865525/000192109426001328/0001921094-26-001328-index.htm,LOW
+2026-12-14T22:06:48+00:00,FORM_144,MITK,"MITEK SYSTEMS, INC.",proposed sale $1.03M,1027973,,https://www.sec.gov/Archives/edgar/data/1577363/000195004726012245/0001950047-26-012245-index.htm,LOW
+2026-12-14T22:06:48+00:00,FORM_144,CVLT,COMMVAULT SYSTEMS INC,proposed sale $116K,116305,,https://www.sec.gov/Archives/edgar/data/2093857/000195917326008800/0001959173-26-008800-index.htm,LOW
+2026-12-14T22:06:49+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $3K,3310,,https://www.sec.gov/Archives/edgar/data/1779964/000119312526496174/0001193125-26-496174-index.htm,LOW
+2026-12-14T22:06:49+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $3K,2721,,https://www.sec.gov/Archives/edgar/data/2072324/000119312526496172/0001193125-26-496172-index.htm,LOW
+2026-12-14T22:06:50+00:00,FORM_144,VRDN,"Viridian Therapeutics, Inc.\DE",proposed sale $400K,400000,,https://www.sec.gov/Archives/edgar/data/2010978/000195917326008799/0001959173-26-008799-index.htm,LOW
+2026-12-14T22:06:50+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $734,734,,https://www.sec.gov/Archives/edgar/data/2091798/000119312526496168/0001193125-26-496168-index.htm,LOW
