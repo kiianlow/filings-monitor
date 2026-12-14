@@ -10851,3 +10851,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T16:02:05+00:00,FORM_144,ESE,ESCO TECHNOLOGIES INC,proposed sale $436K,436112,,https://www.sec.gov/Archives/edgar/data/1794684/000194984626000725/0001949846-26-000725-index.htm,LOW
 2026-12-14T16:11:52+00:00,FORM_144,IBTA,"Ibotta, Inc.",proposed sale $239K,239181,,https://www.sec.gov/Archives/edgar/data/2017908/000195917326008764/0001959173-26-008764-index.htm,LOW
 2026-12-14T16:11:53+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.33M,3330750,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008763/0001959173-26-008763-index.htm,LOW
+2026-12-14T16:26:37+00:00,FORM_144,KLAC,KLA CORP,proposed sale $3.17M,3168925,,https://www.sec.gov/Archives/edgar/data/1582049/000195917326008767/0001959173-26-008767-index.htm,LOW
+2026-12-14T16:26:37+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $3.97M,3974629,,https://www.sec.gov/Archives/edgar/data/1916969/000195917326008766/0001959173-26-008766-index.htm,LOW
+2026-12-14T16:26:38+00:00,FORM_144,DE,DEERE & CO,proposed sale $63K,63013,,https://www.sec.gov/Archives/edgar/data/1772874/000195917326008765/0001959173-26-008765-index.htm,LOW
