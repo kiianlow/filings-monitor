@@ -4180,3 +4180,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-14T23:01:43+00:00,2026-12-10,KULR,"KULR Technology Group, Inc.",Kimel Michael Philip,Chief Financial Officer,13000,1.31,17015,6.5,0001104659-26-137042
 2026-12-14T23:06:29+00:00,2026-12-10,FULC,"Fulcrum Therapeutics, Inc.","ADAR1 Capital Management, LLC",10% owner,150402,3.88,583454,2.0,0001940272-26-000036
 2026-12-14T23:16:33+00:00,2026-12-11,LEO,"BNY MELLON STRATEGIC MUNICIPALS, INC.","Saba Capital Management, L.P.",10% owner,319,5.63,1795,0.0,0001510281-26-000540
+2026-12-14T23:26:42+00:00,2026-12-11,TCPC,BlackRock TCP Capital Corp.,"Saba Capital Management, L.P.",10% owner,2568,3.94,10117,0.0,0001510281-26-000541
+2026-12-14T23:26:46+00:00,2026-12-10,TYGO,"TIGO ENERGY, INC.",ROESCHLEIN BILL,Chief Financial Officer,8000,0.39,3100,1.5,0001213900-26-129406
