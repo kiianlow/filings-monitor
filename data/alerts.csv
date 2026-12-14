@@ -10988,3 +10988,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:06:49+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $3K,2721,,https://www.sec.gov/Archives/edgar/data/2072324/000119312526496172/0001193125-26-496172-index.htm,LOW
 2026-12-14T22:06:50+00:00,FORM_144,VRDN,"Viridian Therapeutics, Inc.\DE",proposed sale $400K,400000,,https://www.sec.gov/Archives/edgar/data/2010978/000195917326008799/0001959173-26-008799-index.htm,LOW
 2026-12-14T22:06:50+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $734,734,,https://www.sec.gov/Archives/edgar/data/2091798/000119312526496168/0001193125-26-496168-index.htm,LOW
+2026-12-14T22:11:40+00:00,INSIDER_CLUSTER,CECO,CECO ENVIRONMENTAL CORP,Mannarino Claudio A $54K,53548,3,https://www.sec.gov/Archives/edgar/data/1378778/000119312526496191/0001193125-26-496191-index.htm,HIGH
+2026-12-14T22:11:47+00:00,FORM_144,CASK,"SEMPREON, INC.",proposed sale $722K,721588,,https://www.sec.gov/Archives/edgar/data/1854806/000114036126048045/0001140361-26-048045-index.htm,LOW
+2026-12-14T22:11:47+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $28.75M,28747950,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326008801/0001959173-26-008801-index.htm,MEDIUM
