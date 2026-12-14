@@ -10914,3 +10914,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:11:54+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $1.00M,1002407,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000013/0001496862-26-000013-index.htm,LOW
 2026-12-14T21:17:10+00:00,FORM_144,CACI,CACI INTERNATIONAL INC /DE/,proposed sale $13.35M,13354352,,https://www.sec.gov/Archives/edgar/data/1543253/000196922326001270/0001969223-26-001270-index.htm,LOW
 2026-12-14T21:17:11+00:00,FORM_144,HNI,HNI,proposed sale $186K,186010,,https://www.sec.gov/Archives/edgar/data/1378763/000162828026078903/0001628280-26-078903-index.htm,LOW
+2026-12-14T21:21:54+00:00,FORM_144,AMBQ,"AMBIQ MICRO, INC.",proposed sale $286K,285709,,https://www.sec.gov/Archives/edgar/data/1500412/000195004726012208/0001950047-26-012208-index.htm,LOW
+2026-12-14T21:21:55+00:00,FORM_144,PCOR,"PROCORE TECHNOLOGIES, INC.",proposed sale $250K,249805,,https://www.sec.gov/Archives/edgar/data/1710257/000195004726012207/0001950047-26-012207-index.htm,LOW
+2026-12-14T21:21:55+00:00,FORM_144,DAC,DANAOS CORPORATION,proposed sale $1.46M,1460964,,https://www.sec.gov/Archives/edgar/data/1977946/000195004726012206/0001950047-26-012206-index.htm,LOW
+2026-12-14T21:21:55+00:00,FORM_144,PEGA,PEGASYSTEMS INC.,proposed sale $361K,361155,,https://www.sec.gov/Archives/edgar/data/1680115/000195004726012205/0001950047-26-012205-index.htm,LOW
+2026-12-14T21:21:56+00:00,FORM_144,TENB,"Tenable Holdings, Inc.",proposed sale $1.57M,1566300,,https://www.sec.gov/Archives/edgar/data/1660280/000195917326008789/0001959173-26-008789-index.htm,LOW
+2026-12-14T21:21:56+00:00,FORM_144,RYAN,"RYAN SPECIALTY HOLDINGS, INC.",proposed sale $124K,124464,,https://www.sec.gov/Archives/edgar/data/1849253/000195004726012204/0001950047-26-012204-index.htm,LOW
+2026-12-14T21:21:57+00:00,STAKE_13G,,"TCG Crossover GP III, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2062816/000119312526495957/0001193125-26-495957-index.htm,LOW
