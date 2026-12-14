@@ -10874,3 +10874,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T20:11:38+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $9K,9253,,https://www.sec.gov/Archives/edgar/data/2146828/000195917326008779/0001959173-26-008779-index.htm,LOW
 2026-12-14T20:11:38+00:00,FORM_144,ARE,"ALEXANDRIA REAL ESTATE EQUITIES, INC.",proposed sale $510K,509787,,https://www.sec.gov/Archives/edgar/data/1778861/000195917326008778/0001959173-26-008778-index.htm,LOW
 2026-12-14T20:16:37+00:00,FORM_144,EPR,EPR PROPERTIES,proposed sale $1.57M,1569959,,https://www.sec.gov/Archives/edgar/data/1251221/000197407826000444/0001974078-26-000444-index.htm,LOW
+2026-12-14T20:21:42+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $10K,9536,,https://www.sec.gov/Archives/edgar/data/2147680/000195917326008781/0001959173-26-008781-index.htm,LOW
+2026-12-14T20:21:42+00:00,FORM_144,IPSC,"Century Therapeutics, Inc.",proposed sale $3K,2951,,https://www.sec.gov/Archives/edgar/data/1867173/000195917326008780/0001959173-26-008780-index.htm,LOW
