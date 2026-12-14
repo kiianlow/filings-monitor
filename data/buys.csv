@@ -4099,3 +4099,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-14T12:02:01+00:00,2026-12-11,AGMB,AgomAb Therapeutics NV,Epstein David R,Director,670,4.96,3322,1.0,0001445826-26-000024
 2026-12-14T12:21:51+00:00,2026-12-10,OPAL,OPAL Fuels Inc.,Comora Adam,Co-Chief Executive Officer,12300,0.99,12177,2.1,0001628280-26-078717
 2026-12-14T12:26:35+00:00,2026-12-10,OPAL,OPAL Fuels Inc.,Comora Mark S,"Director, 10% owner",15000,1.06,15900,1.6,0001628280-26-078719
+2026-12-14T12:46:42+00:00,2026-12-10,MTDR,Matador Resources Co,Foran Joseph Wm,"Director, Chairman and CEO",14500,44.25,641640,54.6,0001540655-26-000045
