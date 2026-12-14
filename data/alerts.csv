@@ -10991,3 +10991,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:11:40+00:00,INSIDER_CLUSTER,CECO,CECO ENVIRONMENTAL CORP,Mannarino Claudio A $54K,53548,3,https://www.sec.gov/Archives/edgar/data/1378778/000119312526496191/0001193125-26-496191-index.htm,HIGH
 2026-12-14T22:11:47+00:00,FORM_144,CASK,"SEMPREON, INC.",proposed sale $722K,721588,,https://www.sec.gov/Archives/edgar/data/1854806/000114036126048045/0001140361-26-048045-index.htm,LOW
 2026-12-14T22:11:47+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $28.75M,28747950,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326008801/0001959173-26-008801-index.htm,MEDIUM
+2026-12-14T22:16:43+00:00,INSIDER_CLUSTER,LRN,"Stride, Inc.",Shepherd Brian A. $615K,614550,4,https://www.sec.gov/Archives/edgar/data/1567675/000156767526000009/0001567675-26-000009-index.htm,HIGH
+2026-12-14T22:16:45+00:00,INSIDER_BUY,,Hamilton Lane Venture Capital & Growth Fund,HAMILTON LANE ADVISORS LLC $25.00M,24999641,19,https://www.sec.gov/Archives/edgar/data/2047692/000121390026129372/0001213900-26-129372-index.htm,LOW
+2026-12-14T22:16:50+00:00,FORM_144,TPC,TUTOR PERINI CORP,proposed sale $93.49M,93490000,,https://www.sec.gov/Archives/edgar/data/906134/000100027526000143/0001000275-26-000143-index.htm,MEDIUM
+2026-12-14T22:16:51+00:00,FORM_144,CSTL,"Castle Biosciences, Inc.",proposed sale $724K,723823,,https://www.sec.gov/Archives/edgar/data/1447362/000195824426000793/0001958244-26-000793-index.htm,LOW
+2026-12-14T22:16:51+00:00,FORM_144,TSLA,"TESLA, INC.",proposed sale $7.26M,7263102,,https://www.sec.gov/Archives/edgar/data/1972928/000195004726012246/0001950047-26-012246-index.htm,LOW
+2026-12-14T22:16:52+00:00,FORM_144,CSTL,"Castle Biosciences, Inc.",proposed sale $339K,339197,,https://www.sec.gov/Archives/edgar/data/1856542/000195824426000792/0001958244-26-000792-index.htm,LOW
+2026-12-14T22:16:53+00:00,FORM_144,UVE,"Universal Insurance Holdings, Inc.",proposed sale $232K,231532,,https://www.sec.gov/Archives/edgar/data/1556738/000197449426000375/0001974494-26-000375-index.htm,LOW
+2026-12-14T22:16:53+00:00,FORM_144,GLBE,Global-E Online Ltd.,proposed sale $201K,201096,,https://www.sec.gov/Archives/edgar/data/1964141/000195824426000791/0001958244-26-000791-index.htm,LOW
