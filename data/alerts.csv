@@ -10841,3 +10841,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T12:36:33+00:00,FORM_144,MSGE,MADISON SQUARE GARDEN ENTERTAINMENT CORP.,proposed sale $24.48M,24479337,,https://www.sec.gov/Archives/edgar/data/1952073/000093302826000015/0000933028-26-000015-index.htm,LOW
 2026-12-14T12:46:42+00:00,INSIDER_BUY,MTDR,Matador Resources Co,Foran Joseph Wm $642K,641640,4,https://www.sec.gov/Archives/edgar/data/1540655/000154065526000045/0001540655-26-000045-index.htm,MEDIUM
 2026-12-14T13:01:31+00:00,INSIDER_BUY,QSI,Quantum-Si Inc,Kummeth Charles R. $982K,981545,4,https://www.sec.gov/Archives/edgar/data/1816431/000119312526495264/0001193125-26-495264-index.htm,MEDIUM
+2026-12-14T13:06:35+00:00,FORM_144,ARBE,Arbe Robotics Ltd.,proposed sale $30K,29793,,https://www.sec.gov/Archives/edgar/data/2123296/000197640826001046/0001976408-26-001046-index.htm,LOW
