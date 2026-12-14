@@ -10999,3 +10999,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:16:52+00:00,FORM_144,CSTL,"Castle Biosciences, Inc.",proposed sale $339K,339197,,https://www.sec.gov/Archives/edgar/data/1856542/000195824426000792/0001958244-26-000792-index.htm,LOW
 2026-12-14T22:16:53+00:00,FORM_144,UVE,"Universal Insurance Holdings, Inc.",proposed sale $232K,231532,,https://www.sec.gov/Archives/edgar/data/1556738/000197449426000375/0001974494-26-000375-index.htm,LOW
 2026-12-14T22:16:53+00:00,FORM_144,GLBE,Global-E Online Ltd.,proposed sale $201K,201096,,https://www.sec.gov/Archives/edgar/data/1964141/000195824426000791/0001958244-26-000791-index.htm,LOW
+2026-12-14T22:26:49+00:00,FORM_144,BEKE,KE Holdings Inc.,proposed sale $111.32M,111318642,,https://www.sec.gov/Archives/edgar/data/1976800/000195824426000795/0001958244-26-000795-index.htm,MEDIUM
+2026-12-14T22:26:50+00:00,FORM_144,ADPT,Adaptive Biotechnologies Corporation,proposed sale $2.41M,2409756,,https://www.sec.gov/Archives/edgar/data/1780649/000195824426000794/0001958244-26-000794-index.htm,LOW
+2026-12-14T22:26:51+00:00,FORM_144,HR,Healthcare Realty Trust Inc.,proposed sale $255K,255000,,https://www.sec.gov/Archives/edgar/data/1693846/000196858226001262/0001968582-26-001262-index.htm,LOW
+2026-12-14T22:26:51+00:00,STAKE_13G,,Clal Finance & Insurance Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1376192/000117891326005708/0001178913-26-005708-index.htm,LOW
