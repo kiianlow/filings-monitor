@@ -10870,3 +10870,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T19:16:41+00:00,FORM_144,DK,"Delek US Holdings, Inc.",proposed sale $266K,266017,,https://www.sec.gov/Archives/edgar/data/2130310/000195917326008774/0001959173-26-008774-index.htm,LOW
 2026-12-14T19:26:35+00:00,FORM_144,HUBB,HUBBELL INC,proposed sale $313K,313017,,https://www.sec.gov/Archives/edgar/data/1208747/000195917326008775/0001959173-26-008775-index.htm,LOW
 2026-12-14T19:31:39+00:00,FORM_144,POWL,POWELL INDUSTRIES INC,proposed sale $308K,307820,,https://www.sec.gov/Archives/edgar/data/2024984/000195917326008776/0001959173-26-008776-index.htm,LOW
+2026-12-14T19:51:48+00:00,FORM_144,IBTA,"Ibotta, Inc.",proposed sale $259K,259112,,https://www.sec.gov/Archives/edgar/data/2017908/000195917326008777/0001959173-26-008777-index.htm,LOW
