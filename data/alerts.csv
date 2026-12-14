@@ -10970,3 +10970,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:51:38+00:00,FORM_144,DIBS,"1stdibs.com, Inc.",proposed sale $34K,34085,,https://www.sec.gov/Archives/edgar/data/1600641/000195917326008797/0001959173-26-008797-index.htm,LOW
 2026-12-14T21:51:38+00:00,FORM_144,BBSI,"BARRETT BUSINESS SERVICES, INC.",proposed sale $56K,55752,,https://www.sec.gov/Archives/edgar/data/1681778/000195004726012237/0001950047-26-012237-index.htm,LOW
 2026-12-14T21:51:39+00:00,FORM_144,CYRX,"CRYOPORT, INC.",proposed sale $185K,185000,,https://www.sec.gov/Archives/edgar/data/1611439/000195004726012236/0001950047-26-012236-index.htm,LOW
+2026-12-14T21:56:54+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $43.90M,43899549,,https://www.sec.gov/Archives/edgar/data/2038820/000195004726012241/0001950047-26-012241-index.htm,MEDIUM
+2026-12-14T21:56:56+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $3.37M,3370880,,https://www.sec.gov/Archives/edgar/data/1802255/000195004726012240/0001950047-26-012240-index.htm,LOW
+2026-12-14T21:56:57+00:00,FORM_144,IBEX,IBEX Limited,proposed sale $649K,648536,,https://www.sec.gov/Archives/edgar/data/1973680/000197449426000372/0001974494-26-000372-index.htm,LOW
+2026-12-14T21:56:57+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $9.05M,9053973,,https://www.sec.gov/Archives/edgar/data/2037972/000195004726012239/0001950047-26-012239-index.htm,LOW
+2026-12-14T21:56:58+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $10.17M,10165310,,https://www.sec.gov/Archives/edgar/data/2038519/000195004726012238/0001950047-26-012238-index.htm,LOW
+2026-12-14T21:56:58+00:00,FORM_144,VRDN,"Viridian Therapeutics, Inc.\DE",proposed sale $105K,104560,,https://www.sec.gov/Archives/edgar/data/1993300/000195917326008798/0001959173-26-008798-index.htm,LOW
