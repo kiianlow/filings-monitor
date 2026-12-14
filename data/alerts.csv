@@ -10976,3 +10976,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:56:57+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $9.05M,9053973,,https://www.sec.gov/Archives/edgar/data/2037972/000195004726012239/0001950047-26-012239-index.htm,LOW
 2026-12-14T21:56:58+00:00,FORM_144,GRDN,"Guardian Pharmacy Services, Inc.",proposed sale $10.17M,10165310,,https://www.sec.gov/Archives/edgar/data/2038519/000195004726012238/0001950047-26-012238-index.htm,LOW
 2026-12-14T21:56:58+00:00,FORM_144,VRDN,"Viridian Therapeutics, Inc.\DE",proposed sale $105K,104560,,https://www.sec.gov/Archives/edgar/data/1993300/000195917326008798/0001959173-26-008798-index.htm,LOW
+2026-12-14T22:01:45+00:00,FORM_144,SERA,"Sera Prognostics, Inc.",proposed sale $11K,10609,,https://www.sec.gov/Archives/edgar/data/1891299/000119312526496165/0001193125-26-496165-index.htm,LOW
+2026-12-14T22:01:45+00:00,FORM_144,CBRS,Cerebras Systems Inc.,proposed sale $13.22M,13223987,,https://www.sec.gov/Archives/edgar/data/2021728/000162828026078943/0001628280-26-078943-index.htm,LOW
+2026-12-14T22:01:46+00:00,FORM_144,DDOG,"Datadog, Inc.",proposed sale $918K,917857,,https://www.sec.gov/Archives/edgar/data/1903975/000195004726012243/0001950047-26-012243-index.htm,LOW
+2026-12-14T22:01:46+00:00,FORM_144,IT,"GARTNER, INC.",proposed sale $300K,300292,,https://www.sec.gov/Archives/edgar/data/1843712/000195004726012242/0001950047-26-012242-index.htm,LOW
+2026-12-14T22:01:50+00:00,FORM_144,OSW,ONESPAWORLD HOLDINGS Ltd,proposed sale $164K,163900,,https://www.sec.gov/Archives/edgar/data/1909181/000197248126000329/0001972481-26-000329-index.htm,LOW
