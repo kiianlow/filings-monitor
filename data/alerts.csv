@@ -10921,3 +10921,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:21:56+00:00,FORM_144,TENB,"Tenable Holdings, Inc.",proposed sale $1.57M,1566300,,https://www.sec.gov/Archives/edgar/data/1660280/000195917326008789/0001959173-26-008789-index.htm,LOW
 2026-12-14T21:21:56+00:00,FORM_144,RYAN,"RYAN SPECIALTY HOLDINGS, INC.",proposed sale $124K,124464,,https://www.sec.gov/Archives/edgar/data/1849253/000195004726012204/0001950047-26-012204-index.htm,LOW
 2026-12-14T21:21:57+00:00,STAKE_13G,,"TCG Crossover GP III, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2062816/000119312526495957/0001193125-26-495957-index.htm,LOW
+2026-12-14T21:27:39+00:00,FORM_144,NVDA,NVIDIA CORP,proposed sale $3.92M,3915374,,https://www.sec.gov/Archives/edgar/data/1696841/000192109426001326/0001921094-26-001326-index.htm,LOW
+2026-12-14T21:27:40+00:00,FORM_144,META,"Meta Platforms, Inc.",proposed sale $1.01M,1006878,,https://www.sec.gov/Archives/edgar/data/1564475/000192109426001325/0001921094-26-001325-index.htm,LOW
+2026-12-14T21:27:41+00:00,FORM_144,DLTR,"DOLLAR TREE, INC.",proposed sale $331K,331319,,https://www.sec.gov/Archives/edgar/data/1940095/000192109426001324/0001921094-26-001324-index.htm,LOW
+2026-12-14T21:27:42+00:00,FORM_144,TSLA,"TESLA, INC.",proposed sale $4.76M,4759933,,https://www.sec.gov/Archives/edgar/data/1972928/000195004726012209/0001950047-26-012209-index.htm,LOW
+2026-12-14T21:27:42+00:00,FORM_144,LOB,"Live Oak Bancshares, Inc.",proposed sale $285K,285024,,https://www.sec.gov/Archives/edgar/data/1462120/000195917326008790/0001959173-26-008790-index.htm,LOW
+2026-12-14T21:27:43+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $25K,24619,,https://www.sec.gov/Archives/edgar/data/1870974/000192109426001323/0001921094-26-001323-index.htm,LOW
