@@ -4100,3 +4100,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-14T12:21:51+00:00,2026-12-10,OPAL,OPAL Fuels Inc.,Comora Adam,Co-Chief Executive Officer,12300,0.99,12177,2.1,0001628280-26-078717
 2026-12-14T12:26:35+00:00,2026-12-10,OPAL,OPAL Fuels Inc.,Comora Mark S,"Director, 10% owner",15000,1.06,15900,1.6,0001628280-26-078719
 2026-12-14T12:46:42+00:00,2026-12-10,MTDR,Matador Resources Co,Foran Joseph Wm,"Director, Chairman and CEO",14500,44.25,641640,54.6,0001540655-26-000045
+2026-12-14T13:01:31+00:00,2026-12-10,STKS,"ONE Group Hospitality, Inc.",Segal Jonathan,Director,10000,0.95,9500,0.4,0001581001-26-000014
+2026-12-14T13:01:31+00:00,2026-12-10,QSI,Quantum-Si Inc,Kummeth Charles R.,Director,1000000,0.98,981545,117.0,0001193125-26-495264
