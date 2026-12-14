@@ -10835,3 +10835,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-12T01:41:43+00:00,STAKE_13G,,Butcher Jason Thomas Kelly,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876295/000110465926136652/0001104659-26-136652-index.htm,LOW
 2026-12-12T01:56:30+00:00,FORM_144,PDD,PDD Holdings Inc.,proposed sale $83.09M,83087000,,https://www.sec.gov/Archives/edgar/data/2155119/000215511926000002/0002155119-26-000002-index.htm,MEDIUM
 2026-12-12T02:31:38+00:00,STAKE_13D,,"Centuri Holdings, Inc.","Centuri Holdings, Inc. 6.3%",,,https://www.sec.gov/Archives/edgar/data/1981599/000153949726003324/0001539497-26-003324-index.htm,HIGH
+2026-12-14T11:46:35+00:00,INSIDER_BUY,ECX,ECARX Holdings Inc.,Shen Ziyu $949K,948560,3,https://www.sec.gov/Archives/edgar/data/1965904/000110465926136732/0001104659-26-136732-index.htm,LOW
