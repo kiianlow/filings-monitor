@@ -10862,3 +10862,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T17:21:44+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $880K,879900,,https://www.sec.gov/Archives/edgar/data/2087127/000195917326008769/0001959173-26-008769-index.htm,LOW
 2026-12-14T18:11:48+00:00,STAKE_13G,,Cardinal Infrastructure Group Inc.,Cardinal Infrastructure Group Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2079999/000092189526003332/0000921895-26-003332-index.htm,LOW
 2026-12-14T18:21:37+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $1.24M,1243245,,https://www.sec.gov/Archives/edgar/data/2076006/000195917326008771/0001959173-26-008771-index.htm,LOW
+2026-12-14T18:41:54+00:00,FORM_144,RJF,RAYMOND JAMES FINANCIAL INC,proposed sale $10.38M,10376136,,https://www.sec.gov/Archives/edgar/data/1240439/000197407826000443/0001974078-26-000443-index.htm,LOW
+2026-12-14T18:41:54+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $62K,61593,,https://www.sec.gov/Archives/edgar/data/2087126/000195917326008773/0001959173-26-008773-index.htm,LOW
+2026-12-14T18:41:55+00:00,FORM_144,ORI,OLD REPUBLIC INTERNATIONAL CORP,proposed sale $961K,960751,,https://www.sec.gov/Archives/edgar/data/1990259/000195917326008772/0001959173-26-008772-index.htm,LOW
