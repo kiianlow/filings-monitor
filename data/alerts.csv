@@ -10858,3 +10858,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T16:56:39+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $1.44M,1442530,,https://www.sec.gov/Archives/edgar/data/2108207/000195917326008768/0001959173-26-008768-index.htm,LOW
 2026-12-14T17:11:54+00:00,FORM_144,MU,MICRON TECHNOLOGY INC,proposed sale $43.20M,43201344,,https://www.sec.gov/Archives/edgar/data/1568238/000156823826000005/0001568238-26-000005-index.htm,MEDIUM
 2026-12-14T17:16:56+00:00,FORM_144,ALCO,"ALICO, INC.",proposed sale $821K,820800,,https://www.sec.gov/Archives/edgar/data/1644122/000194984626000727/0001949846-26-000727-index.htm,LOW
+2026-12-14T17:21:43+00:00,FORM_144,WAT,WATERS CORP /DE/,proposed sale $1.06M,1061947,,https://www.sec.gov/Archives/edgar/data/2027463/000195917326008770/0001959173-26-008770-index.htm,LOW
+2026-12-14T17:21:44+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $880K,879900,,https://www.sec.gov/Archives/edgar/data/2087127/000195917326008769/0001959173-26-008769-index.htm,LOW
