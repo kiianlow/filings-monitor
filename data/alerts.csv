@@ -10876,3 +10876,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T20:16:37+00:00,FORM_144,EPR,EPR PROPERTIES,proposed sale $1.57M,1569959,,https://www.sec.gov/Archives/edgar/data/1251221/000197407826000444/0001974078-26-000444-index.htm,LOW
 2026-12-14T20:21:42+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $10K,9536,,https://www.sec.gov/Archives/edgar/data/2147680/000195917326008781/0001959173-26-008781-index.htm,LOW
 2026-12-14T20:21:42+00:00,FORM_144,IPSC,"Century Therapeutics, Inc.",proposed sale $3K,2951,,https://www.sec.gov/Archives/edgar/data/1867173/000195917326008780/0001959173-26-008780-index.htm,LOW
+2026-12-14T20:31:46+00:00,FORM_144,TOST,"Toast, Inc.",proposed sale $1.41M,1414012,,https://www.sec.gov/Archives/edgar/data/1650164/000195917326008782/0001959173-26-008782-index.htm,LOW
