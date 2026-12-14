@@ -10855,3 +10855,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T16:26:37+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $3.97M,3974629,,https://www.sec.gov/Archives/edgar/data/1916969/000195917326008766/0001959173-26-008766-index.htm,LOW
 2026-12-14T16:26:38+00:00,FORM_144,DE,DEERE & CO,proposed sale $63K,63013,,https://www.sec.gov/Archives/edgar/data/1772874/000195917326008765/0001959173-26-008765-index.htm,LOW
 2026-12-14T16:51:39+00:00,FORM_144,EXOD,"Exodus Movement, Inc.",proposed sale $51K,50580,,https://www.sec.gov/Archives/edgar/data/2022101/000194984626000726/0001949846-26-000726-index.htm,LOW
+2026-12-14T16:56:39+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $1.44M,1442530,,https://www.sec.gov/Archives/edgar/data/2108207/000195917326008768/0001959173-26-008768-index.htm,LOW
