@@ -555,3 +555,4 @@ timestamp,symbol,name,code,reason,halted,resumes,market,alerted
 2026-12-14T10:16:54+00:00,AVRX,,M1,Corporate action,20:56:00.060 12/13/2026,,NASDAQ,no
 2026-12-14T10:16:54+00:00,PCSA,"Processa Pharmaceuticals, Inc.",M1,Corporate action,20:56:00.053 12/13/2026,,NASDAQ,no
 2026-12-14T10:16:54+00:00,DGNX,Diginex Ltd Ordinary Shares,M1,Corporate action,20:56:00.163 12/13/2026,,NASDAQ,no
+2026-12-14T14:01:31+00:00,TATT,TAT Technologies Ltd,T3,News and resumption times,06:55:00.000 12/14/2026,07:30 ET 14 Dec (20:30 SGT),NASDAQ,no
