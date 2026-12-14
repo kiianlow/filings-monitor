@@ -10936,3 +10936,17 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:37:04+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $907K,907407,,https://www.sec.gov/Archives/edgar/data/1758247/000195004726012211/0001950047-26-012211-index.htm,LOW
 2026-12-14T21:37:04+00:00,FORM_144,KRG,KITE REALTY GROUP TRUST,proposed sale $1.18M,1182916,,https://www.sec.gov/Archives/edgar/data/1286043/000121934426000004/0001219344-26-000004-index.htm,LOW
 2026-12-14T21:37:05+00:00,FORM_144,W,Wayfair Inc.,proposed sale $2.72M,2718834,,https://www.sec.gov/Archives/edgar/data/1620093/000195917326008791/0001959173-26-008791-index.htm,LOW
+2026-12-14T21:42:23+00:00,FORM_144,ROIV,ROIVANT SCIENCES LTD.,proposed sale $40.98M,40983584,,https://www.sec.gov/Archives/edgar/data/1750050/000195004726012223/0001950047-26-012223-index.htm,MEDIUM
+2026-12-14T21:42:24+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $1.64M,1637978,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008795/0001959173-26-008795-index.htm,LOW
+2026-12-14T21:42:24+00:00,FORM_144,W,Wayfair Inc.,proposed sale $2.72M,2718140,,https://www.sec.gov/Archives/edgar/data/1620052/000195917326008794/0001959173-26-008794-index.htm,LOW
+2026-12-14T21:42:25+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $140K,139601,,https://www.sec.gov/Archives/edgar/data/1715472/000195917326008793/0001959173-26-008793-index.htm,LOW
+2026-12-14T21:42:25+00:00,FORM_144,ARDX,"ARDELYX, INC.",proposed sale $115K,115446,,https://www.sec.gov/Archives/edgar/data/1799355/000195004726012222/0001950047-26-012222-index.htm,LOW
+2026-12-14T21:42:26+00:00,FORM_144,PLMR,"Palomar Holdings, Inc.",proposed sale $1.48M,1478737,,https://www.sec.gov/Archives/edgar/data/1772607/000195004726012221/0001950047-26-012221-index.htm,LOW
+2026-12-14T21:42:26+00:00,FORM_144,RBLX,Roblox Corporation,proposed sale $1.49M,1491226,,https://www.sec.gov/Archives/edgar/data/1834991/000195004726012220/0001950047-26-012220-index.htm,LOW
+2026-12-14T21:42:26+00:00,FORM_144,RBLX,Roblox Corporation,proposed sale $3.30M,3297189,,https://www.sec.gov/Archives/edgar/data/1834991/000195004726012219/0001950047-26-012219-index.htm,LOW
+2026-12-14T21:42:27+00:00,FORM_144,EVCM,EverCommerce Inc.,proposed sale $197K,197404,,https://www.sec.gov/Archives/edgar/data/1856906/000195917326008792/0001959173-26-008792-index.htm,LOW
+2026-12-14T21:42:27+00:00,FORM_144,CTSH,COGNIZANT TECHNOLOGY SOLUTIONS CORPORATION,proposed sale $307K,307100,,https://www.sec.gov/Archives/edgar/data/1853867/000195004726012218/0001950047-26-012218-index.htm,LOW
+2026-12-14T21:42:28+00:00,FORM_144,TKO,TKO GROUP HOLDINGS INC,proposed sale $2.06M,2058178,,https://www.sec.gov/Archives/edgar/data/1973266/000195004726012217/0001950047-26-012217-index.htm,LOW
+2026-12-14T21:42:28+00:00,FORM_144,PCTY,PAYLOCITY HOLDING CORPORATION,proposed sale $414K,413574,,https://www.sec.gov/Archives/edgar/data/2046429/000195004726012216/0001950047-26-012216-index.htm,LOW
+2026-12-14T21:42:28+00:00,FORM_144,INTA,"Intapp, Inc.",proposed sale $334K,334337,,https://www.sec.gov/Archives/edgar/data/1869695/000195004726012215/0001950047-26-012215-index.htm,LOW
+2026-12-14T21:42:29+00:00,STAKE_13G,,"Gossamer Bio, Inc.","Gossamer Bio, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1728117/000134682426000308/0001346824-26-000308-index.htm,LOW
