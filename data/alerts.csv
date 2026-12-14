@@ -10927,3 +10927,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:27:42+00:00,FORM_144,TSLA,"TESLA, INC.",proposed sale $4.76M,4759933,,https://www.sec.gov/Archives/edgar/data/1972928/000195004726012209/0001950047-26-012209-index.htm,LOW
 2026-12-14T21:27:42+00:00,FORM_144,LOB,"Live Oak Bancshares, Inc.",proposed sale $285K,285024,,https://www.sec.gov/Archives/edgar/data/1462120/000195917326008790/0001959173-26-008790-index.htm,LOW
 2026-12-14T21:27:43+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $25K,24619,,https://www.sec.gov/Archives/edgar/data/1870974/000192109426001323/0001921094-26-001323-index.htm,LOW
+2026-12-14T21:31:54+00:00,FORM_144,NTRA,"NATERA, INC.",proposed sale $100K,99739,,https://www.sec.gov/Archives/edgar/data/1786240/000195004726012210/0001950047-26-012210-index.htm,LOW
+2026-12-14T21:31:55+00:00,FORM_144,U,Unity Software Inc.,proposed sale $2.53M,2529769,,https://www.sec.gov/Archives/edgar/data/1810806/000192109426001327/0001921094-26-001327-index.htm,LOW
+2026-12-14T21:31:55+00:00,STAKE_13G,,Texas Ventures Acquisition III Corp,Texas Ventures Acquisition III Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2033991/000137647426000749/0001376474-26-000749-index.htm,LOW
