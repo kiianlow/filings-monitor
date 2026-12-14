@@ -3640,3 +3640,4 @@ timestamp,chamber,member,ticker,asset,action,amount_low,amount_high,trade_date,f
 2026-12-11T18:01:50+00:00,House,David J. Taylor,T,AT&T Inc,SELL,1001,15000,2026-12-09,2026-12-10,1,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf,ST
 2026-12-11T18:01:50+00:00,House,David J. Taylor,JPM,JP Morgan Chase & Co. Common,BUY,1001,15000,2026-12-09,2026-12-10,1,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf,ST
 2026-12-11T18:01:50+00:00,House,David J. Taylor,JPM,JP Morgan Chase & Co. Common,BUY,1001,15000,2026-12-09,2026-12-10,1,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038015.pdf,ST
+2026-12-14T18:11:35+00:00,House,Nancy Pelosi,,1635 Chestnut Street,BUY,1000001,5000000,2026-11-16,2026-12-11,25,HIGH,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037991.pdf,OT
