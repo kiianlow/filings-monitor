@@ -10912,3 +10912,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:11:53+00:00,FORM_144,ITT,ITT INC.,proposed sale $402K,402325,,https://www.sec.gov/Archives/edgar/data/1882783/000196922326001269/0001969223-26-001269-index.htm,LOW
 2026-12-14T21:11:53+00:00,FORM_144,GNT,"GAMCO Natural Resources, Gold & Income Trust",proposed sale $41K,41142,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000099/0000807249-26-000099-index.htm,LOW
 2026-12-14T21:11:54+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $1.00M,1002407,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000013/0001496862-26-000013-index.htm,LOW
+2026-12-14T21:17:10+00:00,FORM_144,CACI,CACI INTERNATIONAL INC /DE/,proposed sale $13.35M,13354352,,https://www.sec.gov/Archives/edgar/data/1543253/000196922326001270/0001969223-26-001270-index.htm,LOW
+2026-12-14T21:17:11+00:00,FORM_144,HNI,HNI,proposed sale $186K,186010,,https://www.sec.gov/Archives/edgar/data/1378763/000162828026078903/0001628280-26-078903-index.htm,LOW
