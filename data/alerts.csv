@@ -10950,3 +10950,20 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:42:28+00:00,FORM_144,PCTY,PAYLOCITY HOLDING CORPORATION,proposed sale $414K,413574,,https://www.sec.gov/Archives/edgar/data/2046429/000195004726012216/0001950047-26-012216-index.htm,LOW
 2026-12-14T21:42:28+00:00,FORM_144,INTA,"Intapp, Inc.",proposed sale $334K,334337,,https://www.sec.gov/Archives/edgar/data/1869695/000195004726012215/0001950047-26-012215-index.htm,LOW
 2026-12-14T21:42:29+00:00,STAKE_13G,,"Gossamer Bio, Inc.","Gossamer Bio, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1728117/000134682426000308/0001346824-26-000308-index.htm,LOW
+2026-12-14T21:46:40+00:00,INSIDER_BUY,LOGC,ContextLogic Holdings Inc.,LEVY PAUL S $2.03M,2025625,4,https://www.sec.gov/Archives/edgar/data/2064307/000119312526496069/0001193125-26-496069-index.htm,MEDIUM
+2026-12-14T21:46:42+00:00,INSIDER_CLUSTER,LOGC,ContextLogic Holdings Inc.,Ward Mark Joseph $262K,261742,3,https://www.sec.gov/Archives/edgar/data/2064307/000119312526496068/0001193125-26-496068-index.htm,HIGH
+2026-12-14T21:46:45+00:00,FORM_144,FWRG,"FIRST WATCH RESTAURANT GROUP, INC.",proposed sale $1.04M,1037500,,https://www.sec.gov/Archives/edgar/data/1789940/000195004726012235/0001950047-26-012235-index.htm,LOW
+2026-12-14T21:46:45+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $1.13M,1125900,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000445/0001974078-26-000445-index.htm,LOW
+2026-12-14T21:46:45+00:00,FORM_144,ROIV,ROIVANT SCIENCES LTD.,proposed sale $636K,636426,,https://www.sec.gov/Archives/edgar/data/1647805/000195004726012234/0001950047-26-012234-index.htm,LOW
+2026-12-14T21:46:46+00:00,FORM_144,DDOG,"Datadog, Inc.",proposed sale $9.18M,9178909,,https://www.sec.gov/Archives/edgar/data/1783984/000195004726012233/0001950047-26-012233-index.htm,LOW
+2026-12-14T21:46:46+00:00,FORM_144,PAR,PAR TECHNOLOGY CORPORATION,proposed sale $620K,619835,,https://www.sec.gov/Archives/edgar/data/1693632/000195004726012232/0001950047-26-012232-index.htm,LOW
+2026-12-14T21:46:47+00:00,FORM_144,MQ,"MARQETA, INC",proposed sale $4.90M,4902000,,https://www.sec.gov/Archives/edgar/data/1864306/000195004726012231/0001950047-26-012231-index.htm,LOW
+2026-12-14T21:46:47+00:00,FORM_144,HNGE,"Hinge Health, Inc.",proposed sale $25.89M,25888500,,https://www.sec.gov/Archives/edgar/data/2062781/000195004726012230/0001950047-26-012230-index.htm,MEDIUM
+2026-12-14T21:46:48+00:00,FORM_144,RAL,Ralliant Corp,proposed sale $923K,922818,,https://www.sec.gov/Archives/edgar/data/2041385/000195917326008796/0001959173-26-008796-index.htm,LOW
+2026-12-14T21:46:49+00:00,FORM_144,WDAY,"WORKDAY, INC.",proposed sale $17.63M,17628925,,https://www.sec.gov/Archives/edgar/data/1327811/000195004726012229/0001950047-26-012229-index.htm,LOW
+2026-12-14T21:46:49+00:00,FORM_144,ANET,"Arista Networks, Inc.",proposed sale $237K,236950,,https://www.sec.gov/Archives/edgar/data/1944844/000195004726012228/0001950047-26-012228-index.htm,LOW
+2026-12-14T21:46:50+00:00,FORM_144,CSCO,"CISCO SYSTEMS, INC.",proposed sale $75K,75016,,https://www.sec.gov/Archives/edgar/data/2066411/000195004726012227/0001950047-26-012227-index.htm,LOW
+2026-12-14T21:46:50+00:00,FORM_144,CSCO,"CISCO SYSTEMS, INC.",proposed sale $37K,36684,,https://www.sec.gov/Archives/edgar/data/2015287/000195004726012226/0001950047-26-012226-index.htm,LOW
+2026-12-14T21:46:51+00:00,FORM_144,ROIV,ROIVANT SCIENCES LTD.,proposed sale $37.53M,37526605,,https://www.sec.gov/Archives/edgar/data/1750094/000195004726012225/0001950047-26-012225-index.htm,MEDIUM
+2026-12-14T21:46:52+00:00,FORM_144,NABL,"N-able, Inc.",proposed sale $37K,37204,,https://www.sec.gov/Archives/edgar/data/1857444/000195004726012224/0001950047-26-012224-index.htm,LOW
+2026-12-14T21:46:52+00:00,STAKE_13G,,"683 Capital Management, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1404574/000140457426000029/0001404574-26-000029-index.htm,LOW
