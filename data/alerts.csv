@@ -11012,3 +11012,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:51:43+00:00,FORM_144,PAYS,"Paysign, Inc.",proposed sale $457K,457450,,https://www.sec.gov/Archives/edgar/data/1758549/000168316826009515/0001683168-26-009515-index.htm,LOW
 2026-12-14T23:01:46+00:00,FORM_144,VSEC,VSE Corporation,proposed sale $1.10M,1104244,,https://www.sec.gov/Archives/edgar/data/1613941/000195824426000799/0001958244-26-000799-index.htm,LOW
 2026-12-14T23:11:44+00:00,FORM_144,PBLS,Parabilis Medicines Inc.,proposed sale $570K,569840,,https://www.sec.gov/Archives/edgar/data/2135319/000196858226001263/0001968582-26-001263-index.htm,LOW
+2026-12-14T23:51:33+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $26.70M,26702826,,https://www.sec.gov/Archives/edgar/data/1996005/000197372726000067/0001973727-26-000067-index.htm,MEDIUM
