@@ -10967,3 +10967,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:46:51+00:00,FORM_144,ROIV,ROIVANT SCIENCES LTD.,proposed sale $37.53M,37526605,,https://www.sec.gov/Archives/edgar/data/1750094/000195004726012225/0001950047-26-012225-index.htm,MEDIUM
 2026-12-14T21:46:52+00:00,FORM_144,NABL,"N-able, Inc.",proposed sale $37K,37204,,https://www.sec.gov/Archives/edgar/data/1857444/000195004726012224/0001950047-26-012224-index.htm,LOW
 2026-12-14T21:46:52+00:00,STAKE_13G,,"683 Capital Management, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1404574/000140457426000029/0001404574-26-000029-index.htm,LOW
+2026-12-14T21:51:38+00:00,FORM_144,DIBS,"1stdibs.com, Inc.",proposed sale $34K,34085,,https://www.sec.gov/Archives/edgar/data/1600641/000195917326008797/0001959173-26-008797-index.htm,LOW
+2026-12-14T21:51:38+00:00,FORM_144,BBSI,"BARRETT BUSINESS SERVICES, INC.",proposed sale $56K,55752,,https://www.sec.gov/Archives/edgar/data/1681778/000195004726012237/0001950047-26-012237-index.htm,LOW
+2026-12-14T21:51:39+00:00,FORM_144,CYRX,"CRYOPORT, INC.",proposed sale $185K,185000,,https://www.sec.gov/Archives/edgar/data/1611439/000195004726012236/0001950047-26-012236-index.htm,LOW
