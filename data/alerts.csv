@@ -10837,3 +10837,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-12T02:31:38+00:00,STAKE_13D,,"Centuri Holdings, Inc.","Centuri Holdings, Inc. 6.3%",,,https://www.sec.gov/Archives/edgar/data/1981599/000153949726003324/0001539497-26-003324-index.htm,HIGH
 2026-12-14T11:46:35+00:00,INSIDER_BUY,ECX,ECARX Holdings Inc.,Shen Ziyu $949K,948560,3,https://www.sec.gov/Archives/edgar/data/1965904/000110465926136732/0001104659-26-136732-index.htm,LOW
 2026-12-14T12:16:35+00:00,FORM_144,LI,Li Auto Inc.,proposed sale $2.30M,2298000,,https://www.sec.gov/Archives/edgar/data/1966264/000196626426000004/0001966264-26-000004-index.htm,LOW
+2026-12-14T12:36:33+00:00,FORM_144,MSGE,MADISON SQUARE GARDEN ENTERTAINMENT CORP.,proposed sale $1.13M,1131552,,https://www.sec.gov/Archives/edgar/data/1952073/000165334026000007/0001653340-26-000007-index.htm,LOW
+2026-12-14T12:36:33+00:00,FORM_144,MSGE,MADISON SQUARE GARDEN ENTERTAINMENT CORP.,proposed sale $24.48M,24479337,,https://www.sec.gov/Archives/edgar/data/1952073/000093302826000015/0000933028-26-000015-index.htm,LOW
