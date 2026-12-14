@@ -4103,3 +4103,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-14T13:01:31+00:00,2026-12-10,STKS,"ONE Group Hospitality, Inc.",Segal Jonathan,Director,10000,0.95,9500,0.4,0001581001-26-000014
 2026-12-14T13:01:31+00:00,2026-12-10,QSI,Quantum-Si Inc,Kummeth Charles R.,Director,1000000,0.98,981545,117.0,0001193125-26-495264
 2026-12-14T13:06:35+00:00,2026-12-10,VANI,"Vivani Medical, Inc.",Williams Gregg,"Director, 10% owner",58018,1.44,83552,0.1,0001753926-26-002406
+2026-12-14T13:31:37+00:00,2026-12-11,VTIX,Virtuix Holdings Inc.,McGinnis Thomas Lynn,Chief Financial Officer,20000,0.35,7028,5.8,0001213900-26-129129
