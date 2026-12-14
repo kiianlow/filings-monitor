@@ -11003,3 +11003,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T22:26:50+00:00,FORM_144,ADPT,Adaptive Biotechnologies Corporation,proposed sale $2.41M,2409756,,https://www.sec.gov/Archives/edgar/data/1780649/000195824426000794/0001958244-26-000794-index.htm,LOW
 2026-12-14T22:26:51+00:00,FORM_144,HR,Healthcare Realty Trust Inc.,proposed sale $255K,255000,,https://www.sec.gov/Archives/edgar/data/1693846/000196858226001262/0001968582-26-001262-index.htm,LOW
 2026-12-14T22:26:51+00:00,STAKE_13G,,Clal Finance & Insurance Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1376192/000117891326005708/0001178913-26-005708-index.htm,LOW
+2026-12-14T22:31:39+00:00,FORM_144,U,Unity Software Inc.,proposed sale $3.84M,3835832,,https://www.sec.gov/Archives/edgar/data/1824494/000119312526496231/0001193125-26-496231-index.htm,LOW
+2026-12-14T22:31:40+00:00,FORM_144,U,Unity Software Inc.,proposed sale $206.92M,206924168,,https://www.sec.gov/Archives/edgar/data/1810806/000119312526496228/0001193125-26-496228-index.htm,MEDIUM
