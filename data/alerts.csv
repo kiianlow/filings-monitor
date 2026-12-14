@@ -10930,3 +10930,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T21:31:54+00:00,FORM_144,NTRA,"NATERA, INC.",proposed sale $100K,99739,,https://www.sec.gov/Archives/edgar/data/1786240/000195004726012210/0001950047-26-012210-index.htm,LOW
 2026-12-14T21:31:55+00:00,FORM_144,U,Unity Software Inc.,proposed sale $2.53M,2529769,,https://www.sec.gov/Archives/edgar/data/1810806/000192109426001327/0001921094-26-001327-index.htm,LOW
 2026-12-14T21:31:55+00:00,STAKE_13G,,Texas Ventures Acquisition III Corp,Texas Ventures Acquisition III Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2033991/000137647426000749/0001376474-26-000749-index.htm,LOW
+2026-12-14T21:37:03+00:00,FORM_144,CSTL,"CASTLE BIOSCIENCES, INC.",proposed sale $290K,290058,,https://www.sec.gov/Archives/edgar/data/1782815/000195004726012214/0001950047-26-012214-index.htm,LOW
+2026-12-14T21:37:03+00:00,FORM_144,NN,NextNav Inc.,proposed sale $16K,16432,,https://www.sec.gov/Archives/edgar/data/1945586/000195004726012213/0001950047-26-012213-index.htm,LOW
+2026-12-14T21:37:04+00:00,FORM_144,BBIO,"BridgeBio Pharma, Inc.",proposed sale $2.69M,2691396,,https://www.sec.gov/Archives/edgar/data/1743881/000195004726012212/0001950047-26-012212-index.htm,LOW
+2026-12-14T21:37:04+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $907K,907407,,https://www.sec.gov/Archives/edgar/data/1758247/000195004726012211/0001950047-26-012211-index.htm,LOW
+2026-12-14T21:37:04+00:00,FORM_144,KRG,KITE REALTY GROUP TRUST,proposed sale $1.18M,1182916,,https://www.sec.gov/Archives/edgar/data/1286043/000121934426000004/0001219344-26-000004-index.htm,LOW
+2026-12-14T21:37:05+00:00,FORM_144,W,Wayfair Inc.,proposed sale $2.72M,2718834,,https://www.sec.gov/Archives/edgar/data/1620093/000195917326008791/0001959173-26-008791-index.htm,LOW
