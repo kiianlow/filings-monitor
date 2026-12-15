@@ -566,3 +566,4 @@ timestamp,symbol,name,code,reason,halted,resumes,market,alerted
 2026-12-15T14:36:33+00:00,BDCX,ETRACS Quarterly Pay 1.5x Leveraged MarketVector BDC Liquid ,M,"Volatility pause, single stock (NYSE or other exchange listed)",09:31:20.493 12/15/2026,,NYSE Arca,no
 2026-12-15T16:21:33+00:00,GRAL,GRAIL Common Stock,T1,News pending,11:16:58.396 12/15/2026,,NASDAQ,yes
 2026-12-15T16:31:32+00:00,GRAL,GRAIL Common Stock,T3,News and resumption times,11:16:58.396 12/15/2026,11:50 ET 15 Dec (00:50 SGT 16 Dec),NASDAQ,no
+2026-12-15T19:51:32+00:00,BTCK,7RCC Spot Bitcoin and Carbon Credit Futures ETF,M,"Volatility pause, single stock (NYSE or other exchange listed)",14:50:27.026 12/15/2026,,NYSE Arca,no
