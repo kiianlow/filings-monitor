@@ -11023,3 +11023,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T00:51:37+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $236K,236282,,https://www.sec.gov/Archives/edgar/data/1908788/000190878826000003/0001908788-26-000003-index.htm,LOW
 2026-12-15T00:51:37+00:00,FORM_144,OUST,"Ouster, Inc.",proposed sale $1.02M,1019712,,https://www.sec.gov/Archives/edgar/data/1848817/000184881726000002/0001848817-26-000002-index.htm,LOW
 2026-12-15T00:51:37+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $236K,236282,,https://www.sec.gov/Archives/edgar/data/1908757/000190875726000002/0001908757-26-000002-index.htm,LOW
+2026-12-15T00:56:35+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $110K,110010,,https://www.sec.gov/Archives/edgar/data/1843103/000182879126000100/0001828791-26-000100-index.htm,LOW
+2026-12-15T00:56:35+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $110K,110010,,https://www.sec.gov/Archives/edgar/data/1843104/000182879126000099/0001828791-26-000099-index.htm,LOW
+2026-12-15T00:56:36+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $306K,305932,,https://www.sec.gov/Archives/edgar/data/1828791/000182879126000098/0001828791-26-000098-index.htm,LOW
+2026-12-15T00:56:36+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $1.75M,1745290,,https://www.sec.gov/Archives/edgar/data/2045642/000204564226000002/0002045642-26-000002-index.htm,LOW
