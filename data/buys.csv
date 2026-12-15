@@ -4212,3 +4212,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T13:56:48+00:00,2026-12-11,FRME,FIRST MERCHANTS CORP,Halderman Howard,Director,725,34.52,25030,2.4,0001593260-26-000014
 2026-12-15T13:56:49+00:00,2026-12-11-05:00,SCWO,374Water Inc.,McKnight Stephen H.,Director,8250,1.51,12440,3.9,0001654954-26-010547
 2026-12-15T15:01:44+00:00,2026-12-11,SKAS,"Saker Aviation Services, Inc.",Eriksen Howard Timothy,10% owner,1033,6.00,6198,9.1,0001104659-26-137196
+2026-12-15T15:06:30+00:00,2026-12-14,BLBD,Blue Bird Corp,Penn Kevin S.,Director,2500,38.11,95275,39.1,0001626076-26-000007
+2026-12-15T15:06:31+00:00,2026-12-11,BLBD,Blue Bird Corp,Wyskiel John,"Director, President & CEO",500,39.50,19750,0.2,0002055903-26-000004

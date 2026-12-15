@@ -11044,3 +11044,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T12:41:44+00:00,STAKE_13G,,Quantum Crude Tankers Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2168021/000119312526496730/0001193125-26-496730-index.htm,LOW
 2026-12-15T13:26:34+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $103K,102754,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001051/0001976408-26-001051-index.htm,LOW
 2026-12-15T13:26:34+00:00,STAKE_13G,,Rubin Matthew,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2169231/000216923126000001/0002169231-26-000001-index.htm,LOW
+2026-12-15T15:06:32+00:00,FORM_144,BUSE,FIRST BUSEY CORP /NV/,proposed sale $116K,115602,,https://www.sec.gov/Archives/edgar/data/1766116/000194984626000728/0001949846-26-000728-index.htm,LOW
+2026-12-15T15:06:33+00:00,FORM_144,TIGO,MILLICOM INTERNATIONAL CELLULAR SA,proposed sale $258K,257730,,https://www.sec.gov/Archives/edgar/data/2120286/000095010326019247/0000950103-26-019247-index.htm,LOW
