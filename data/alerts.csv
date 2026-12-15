@@ -11152,3 +11152,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T21:27:05+00:00,FORM_144,DAC,DANAOS CORPORATION,proposed sale $875K,875115,,https://www.sec.gov/Archives/edgar/data/1977946/000195004726012276/0001950047-26-012276-index.htm,LOW
 2026-12-15T21:27:05+00:00,FORM_144,LIVN,LivaNova PLC,proposed sale $97K,97385,,https://www.sec.gov/Archives/edgar/data/1656080/000196430626000544/0001964306-26-000544-index.htm,LOW
 2026-12-15T21:27:06+00:00,FORM_144,ARQT,"Arcutis Biotherapeutics, Inc.",proposed sale $152K,152241,,https://www.sec.gov/Archives/edgar/data/1801050/000162828026079310/0001628280-26-079310-index.htm,LOW
+2026-12-15T21:31:50+00:00,FORM_144,LFST,"LifeStance Health Group, Inc.",proposed sale $3.12M,3123719,,https://www.sec.gov/Archives/edgar/data/1845257/000195917326008845/0001959173-26-008845-index.htm,LOW
+2026-12-15T21:31:50+00:00,STAKE_13D,,KKR Group Partnership L.P.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1472698/000114036126048171/0001140361-26-048171-index.htm,LOW
+2026-12-15T21:31:50+00:00,STAKE_13D,,"GV 2021, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1861202/000110465926137361/0001104659-26-137361-index.htm,LOW
+2026-12-15T21:31:51+00:00,STAKE_13D,,Bilenker Joshua H.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1612312/000110465926137357/0001104659-26-137357-index.htm,LOW
