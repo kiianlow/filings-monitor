@@ -11197,3 +11197,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T21:46:55+00:00,FORM_144,DBX,DROPBOX INC,proposed sale $47K,46778,,https://www.sec.gov/Archives/edgar/data/2075704/000195004726012310/0001950047-26-012310-index.htm,LOW
 2026-12-15T21:46:55+00:00,FORM_144,PLUG,PLUG POWER INC.,proposed sale $34K,33883,,https://www.sec.gov/Archives/edgar/data/1308706/000195004726012309/0001950047-26-012309-index.htm,LOW
 2026-12-15T21:46:56+00:00,FORM_144,CYTK,"CYTOKINETICS, INCORPORATED",proposed sale $3.02M,3023400,,https://www.sec.gov/Archives/edgar/data/1288859/000195004726012308/0001950047-26-012308-index.htm,LOW
+2026-12-15T21:51:48+00:00,INSIDER_BUY,GEV,GE Vernova Inc.,ANGEL STEPHEN F $1.04M,1043095,4,https://www.sec.gov/Archives/edgar/data/1996810/000162828026079346/0001628280-26-079346-index.htm,MEDIUM
