@@ -11076,3 +11076,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T17:46:48+00:00,FORM_144,ARE,"ALEXANDRIA REAL ESTATE EQUITIES, INC.",proposed sale $287K,286711,,https://www.sec.gov/Archives/edgar/data/1919167/000195917326008822/0001959173-26-008822-index.htm,LOW
 2026-12-15T17:46:49+00:00,FORM_144,LVWR,"LiveWire Group, Inc.",proposed sale $7K,6698,,https://www.sec.gov/Archives/edgar/data/2134852/000195917326008821/0001959173-26-008821-index.htm,LOW
 2026-12-15T17:56:40+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $883K,883407,,https://www.sec.gov/Archives/edgar/data/1852700/000195917326008824/0001959173-26-008824-index.htm,LOW
+2026-12-15T18:01:44+00:00,FORM_144,HLT,Hilton Worldwide Holdings Inc.,proposed sale $2.00M,1996170,,https://www.sec.gov/Archives/edgar/data/1827369/000195917326008825/0001959173-26-008825-index.htm,LOW
