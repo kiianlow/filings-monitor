@@ -4230,3 +4230,6 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T17:26:50+00:00,2026-12-14,NTB,Bank of N.T. Butterfield & Son Ltd,Lynch Mark T,Director,2000,51.00,102000,0.8,0001653242-26-000189
 2026-12-15T17:31:38+00:00,2026-12-08,BBCI,Bradbury Capital Inc.,LOO SEE YUEN,"Director, Chief Executive Officer, 10% owner",33545,4.59,154099,3.4,0001493152-26-056804
 2026-12-15T18:31:55+00:00,2026-12-11,EMYB,"Embassy Bancorp, Inc.",Lobach David M Jr,"Director, Chairman, President and CEO",1640,20.26,33226,0.4,0001464631-26-000014
+2026-12-15T18:37:03+00:00,2026-12-11,SMID,SMITH MIDLAND CORP,Bruner James Russell,Director,1100,22.52,24772,13.5,0001654954-26-010558
+2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Herskovits David Herman,Director,10000,0.71,7056,54.5,0001493152-26-056821
+2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Atzmon Gil,Director,20000,0.77,15400,NEW,0001493152-26-056820
