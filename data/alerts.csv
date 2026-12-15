@@ -11084,3 +11084,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T19:31:42+00:00,FORM_144,KLAC,KLA CORP,proposed sale $13.95M,13945388,,https://www.sec.gov/Archives/edgar/data/1196898/000195917326008829/0001959173-26-008829-index.htm,LOW
 2026-12-15T19:51:44+00:00,FORM_144,ORI,OLD REPUBLIC INTERNATIONAL CORP,proposed sale $278K,277830,,https://www.sec.gov/Archives/edgar/data/1990341/000195917326008830/0001959173-26-008830-index.htm,LOW
 2026-12-15T20:21:53+00:00,FORM_144,ERAS,Erasca Inc.,proposed sale $148K,147577,,https://www.sec.gov/Archives/edgar/data/1973524/000162828026079190/0001628280-26-079190-index.htm,LOW
+2026-12-15T20:26:35+00:00,FORM_144,FRPT,"Freshpet, Inc.",proposed sale $551K,550712,,https://www.sec.gov/Archives/edgar/data/1623774/000195917326008831/0001959173-26-008831-index.htm,LOW
+2026-12-15T20:26:38+00:00,FORM_144,M,"Macy's, Inc.",proposed sale $166K,166410,,https://www.sec.gov/Archives/edgar/data/2016845/000079436726000051/0000794367-26-000051-index.htm,LOW
