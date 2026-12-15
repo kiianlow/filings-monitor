@@ -4233,3 +4233,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T18:37:03+00:00,2026-12-11,SMID,SMITH MIDLAND CORP,Bruner James Russell,Director,1100,22.52,24772,13.5,0001654954-26-010558
 2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Herskovits David Herman,Director,10000,0.71,7056,54.5,0001493152-26-056821
 2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Atzmon Gil,Director,20000,0.77,15400,NEW,0001493152-26-056820
+2026-12-15T18:41:40+00:00,2026-12-11,EMYB,"Embassy Bancorp, Inc.",Stefanov Brandi,"EVP, Branch Administration",50,20.26,1013,2.8,0002045927-26-000002
