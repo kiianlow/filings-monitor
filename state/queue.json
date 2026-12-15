@@ -1,1 +1,24 @@
-[]
+[
+{
+"key": "4|0001595268-26-000009",
+"form": "4",
+"accession": "0001595268-26-000009",
+"company": "Seidman Leslie",
+"cik": "0001595268",
+"link": "https://www.sec.gov/Archives/edgar/data/1595268/000159526826000009/0001595268-26-000009-index.htm",
+"filed": "2026-12-15",
+"actual_form": "4",
+"tries": 1
+},
+{
+"key": "4|0001193125-26-497525",
+"form": "4",
+"accession": "0001193125-26-497525",
+"company": "SUNAMERICA SERIES TRUST",
+"cik": "0000892538",
+"link": "https://www.sec.gov/Archives/edgar/data/892538/000119312526497525/0001193125-26-497525-index.htm",
+"filed": "2026-12-15",
+"actual_form": "497",
+"tries": 1
+}
+]
