@@ -11052,3 +11052,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T15:36:37+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $25K,25156,,https://www.sec.gov/Archives/edgar/data/2070849/000195917326008805/0001959173-26-008805-index.htm,LOW
 2026-12-15T15:41:40+00:00,FORM_144,DKNG,DraftKings Inc.,proposed sale $89K,89270,,https://www.sec.gov/Archives/edgar/data/1883685/000195917326008806/0001959173-26-008806-index.htm,LOW
 2026-12-15T15:41:41+00:00,FORM_144,CORT,CORCEPT THERAPEUTICS INC,proposed sale $2.28M,2281125,,https://www.sec.gov/Archives/edgar/data/1236387/000194984626000729/0001949846-26-000729-index.htm,LOW
+2026-12-15T15:46:47+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $48K,47503,,https://www.sec.gov/Archives/edgar/data/2103871/000195917326008808/0001959173-26-008808-index.htm,LOW
+2026-12-15T15:46:48+00:00,FORM_144,ADI,ANALOG DEVICES INC,proposed sale $494K,494250,,https://www.sec.gov/Archives/edgar/data/2009110/000195917326008807/0001959173-26-008807-index.htm,LOW
