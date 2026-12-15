@@ -11071,3 +11071,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T16:51:34+00:00,FORM_144,RLGT,"RADIANT LOGISTICS, INC",proposed sale $925K,925000,,https://www.sec.gov/Archives/edgar/data/1185131/000194984626000731/0001949846-26-000731-index.htm,LOW
 2026-12-15T17:01:38+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.32M,3324363,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008819/0001959173-26-008819-index.htm,LOW
 2026-12-15T17:31:39+00:00,FORM_144,DORM,DORMAN PRODUCTS INC,proposed sale $15.18M,15183126,,https://www.sec.gov/Archives/edgar/data/1205405/000162828026079147/0001628280-26-079147-index.htm,LOW
+2026-12-15T17:36:36+00:00,FORM_144,BAH,Booz Allen Hamilton Holding Corp,proposed sale $50K,49556,,https://www.sec.gov/Archives/edgar/data/2132897/000195917326008820/0001959173-26-008820-index.htm,LOW
