@@ -11042,3 +11042,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T11:41:36+00:00,FORM_144,LI,Li Auto Inc.,proposed sale $4.06M,4058544,,https://www.sec.gov/Archives/edgar/data/1966261/000196626126000003/0001966261-26-000003-index.htm,LOW
 2026-12-15T12:36:43+00:00,INSIDER_CLUSTER,MTDR,Matador Resources Co,Stetson Glenn W $32K,32415,4,https://www.sec.gov/Archives/edgar/data/2020289/000202028926000011/0002020289-26-000011-index.htm,HIGH
 2026-12-15T12:41:44+00:00,STAKE_13G,,Quantum Crude Tankers Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2168021/000119312526496730/0001193125-26-496730-index.htm,LOW
+2026-12-15T13:26:34+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $103K,102754,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001051/0001976408-26-001051-index.htm,LOW
+2026-12-15T13:26:34+00:00,STAKE_13G,,Rubin Matthew,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2169231/000216923126000001/0002169231-26-000001-index.htm,LOW
