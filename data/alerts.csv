@@ -11214,3 +11214,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T22:02:04+00:00,STAKE_13G,,Fortress Multi-Asset Credit Fund,Fortress Multi-Asset Credit Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2108654/000110465926137393/0001104659-26-137393-index.htm,LOW
 2026-12-15T22:06:36+00:00,FORM_144,QSR,RESTAURANT BRANDS INTERNATIONAL INC.,proposed sale $737K,737494,,https://www.sec.gov/Archives/edgar/data/1908101/000195004726012320/0001950047-26-012320-index.htm,LOW
 2026-12-15T22:06:37+00:00,FORM_144,WLTH,WEALTHFRONT CORPORATION,proposed sale $271K,271412,,https://www.sec.gov/Archives/edgar/data/2082674/000195004726012319/0001950047-26-012319-index.htm,LOW
+2026-12-15T22:11:47+00:00,FORM_144,WLTH,WEALTHFRONT CORPORATION,proposed sale $333K,332579,,https://www.sec.gov/Archives/edgar/data/2078580/000195004726012321/0001950047-26-012321-index.htm,LOW
+2026-12-15T22:11:47+00:00,FORM_144,ADBE,Adobe Inc.,proposed sale $19.84M,19843500,,https://www.sec.gov/Archives/edgar/data/1224154/000196922326001276/0001969223-26-001276-index.htm,LOW
