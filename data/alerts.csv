@@ -11033,3 +11033,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T01:11:47+00:00,FORM_144,STX,Seagate Technology Holdings plc,proposed sale $245K,245458,,https://www.sec.gov/Archives/edgar/data/1988271/000198827126000019/0001988271-26-000019-index.htm,LOW
 2026-12-15T01:26:37+00:00,FORM_144,ABT,ABBOTT LABORATORIES,proposed sale $3.92M,3919341,,https://www.sec.gov/Archives/edgar/data/1620564/000110465926137069/0001104659-26-137069-index.htm,LOW
 2026-12-15T01:46:41+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $100.00M,99999992,,https://www.sec.gov/Archives/edgar/data/1724521/000112329226001684/0001123292-26-001684-index.htm,MEDIUM
+2026-12-15T02:06:42+00:00,FORM_144,BIO,"BIO-RAD LABORATORIES, INC.",proposed sale $319.24M,319239416,,https://www.sec.gov/Archives/edgar/data/940805/000094080526000006/0000940805-26-000006-index.htm,MEDIUM
