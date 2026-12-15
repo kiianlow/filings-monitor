@@ -11089,3 +11089,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T20:36:51+00:00,FORM_144,TYL,TYLER TECHNOLOGIES INC,proposed sale $802K,801836,,https://www.sec.gov/Archives/edgar/data/1086072/000195917326008832/0001959173-26-008832-index.htm,LOW
 2026-12-15T20:36:51+00:00,FORM_144,RBC,RBC Bearings Inc.,proposed sale $117K,117000,,https://www.sec.gov/Archives/edgar/data/2095749/000162828026079195/0001628280-26-079195-index.htm,LOW
 2026-12-15T20:41:43+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $192K,191918,,https://www.sec.gov/Archives/edgar/data/1818874/000195917326008833/0001959173-26-008833-index.htm,LOW
+2026-12-15T20:56:36+00:00,FORM_144,MDT,Medtronic plc,proposed sale $569K,569031,,https://www.sec.gov/Archives/edgar/data/2137804/000195917326008838/0001959173-26-008838-index.htm,LOW
+2026-12-15T20:56:37+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $526K,525769,,https://www.sec.gov/Archives/edgar/data/1934200/000195917326008837/0001959173-26-008837-index.htm,LOW
+2026-12-15T20:56:37+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $42K,41688,,https://www.sec.gov/Archives/edgar/data/2034857/000195917326008836/0001959173-26-008836-index.htm,LOW
+2026-12-15T20:56:38+00:00,FORM_144,SE,Sea Limited,proposed sale $411K,410704,,https://www.sec.gov/Archives/edgar/data/1968046/000196858226001265/0001968582-26-001265-index.htm,LOW
+2026-12-15T20:56:38+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $832K,831681,,https://www.sec.gov/Archives/edgar/data/2032458/000195917326008835/0001959173-26-008835-index.htm,LOW
+2026-12-15T20:56:39+00:00,FORM_144,THC,TENET HEALTHCARE CORP,proposed sale $1.43M,1432497,,https://www.sec.gov/Archives/edgar/data/1189534/000195917326008834/0001959173-26-008834-index.htm,LOW
