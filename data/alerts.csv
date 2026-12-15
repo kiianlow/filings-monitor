@@ -11027,3 +11027,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T00:56:35+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $110K,110010,,https://www.sec.gov/Archives/edgar/data/1843104/000182879126000099/0001828791-26-000099-index.htm,LOW
 2026-12-15T00:56:36+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $306K,305932,,https://www.sec.gov/Archives/edgar/data/1828791/000182879126000098/0001828791-26-000098-index.htm,LOW
 2026-12-15T00:56:36+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $1.75M,1745290,,https://www.sec.gov/Archives/edgar/data/2045642/000204564226000002/0002045642-26-000002-index.htm,LOW
+2026-12-15T01:01:35+00:00,FORM_144,OUST,"Ouster, Inc.",proposed sale $430K,429787,,https://www.sec.gov/Archives/edgar/data/1816581/000122637826000002/0001226378-26-000002-index.htm,LOW
+2026-12-15T01:01:35+00:00,FORM_144,STX,Seagate Technology Holdings plc,proposed sale $931K,930654,,https://www.sec.gov/Archives/edgar/data/1388390/000138839026000020/0001388390-26-000020-index.htm,LOW
