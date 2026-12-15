@@ -4234,3 +4234,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Herskovits David Herman,Director,10000,0.71,7056,54.5,0001493152-26-056821
 2026-12-15T18:37:03+00:00,2026-12-14,COPR,Idaho Copper Corp,Atzmon Gil,Director,20000,0.77,15400,NEW,0001493152-26-056820
 2026-12-15T18:41:40+00:00,2026-12-11,EMYB,"Embassy Bancorp, Inc.",Stefanov Brandi,"EVP, Branch Administration",50,20.26,1013,2.8,0002045927-26-000002
+2026-12-15T19:31:40+00:00,2026-12-11,EMYB,"Embassy Bancorp, Inc.",Lesavoy Bernard M,Director,500,20.26,10130,0.4,0001464633-26-000005
+2026-12-15T19:31:41+00:00,2026-12-11,MGEE,MGE ENERGY INC,Berbee James G,Director,269,78.81,21250,2.7,0001193125-26-497294
