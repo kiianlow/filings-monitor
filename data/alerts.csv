@@ -11057,3 +11057,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T15:51:46+00:00,FORM_144,LASR,"NLIGHT, INC.",proposed sale $173K,172826,,https://www.sec.gov/Archives/edgar/data/1247627/000195917326008809/0001959173-26-008809-index.htm,LOW
 2026-12-15T15:51:46+00:00,FORM_144,AWR,AMERICAN STATES WATER CO,proposed sale $84K,83988,,https://www.sec.gov/Archives/edgar/data/1187379/000194984626000730/0001949846-26-000730-index.htm,LOW
 2026-12-15T15:56:58+00:00,FORM_144,TER,"TERADYNE, INC",proposed sale $895K,894520,,https://www.sec.gov/Archives/edgar/data/1666934/000195917326008810/0001959173-26-008810-index.htm,LOW
+2026-12-15T16:06:38+00:00,FORM_144,CARG,"CarGurus, Inc.",proposed sale $326K,326100,,https://www.sec.gov/Archives/edgar/data/1718790/000195917326008812/0001959173-26-008812-index.htm,LOW
+2026-12-15T16:06:38+00:00,FORM_144,HURN,Huron Consulting Group Inc.,proposed sale $90K,90400,,https://www.sec.gov/Archives/edgar/data/1356185/000195917326008811/0001959173-26-008811-index.htm,LOW
