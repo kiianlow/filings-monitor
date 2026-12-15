@@ -11064,3 +11064,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T16:26:41+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $347K,346932,,https://www.sec.gov/Archives/edgar/data/1559720/000195917326008815/0001959173-26-008815-index.htm,LOW
 2026-12-15T16:31:55+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $365K,364537,,https://www.sec.gov/Archives/edgar/data/1842190/000195917326008816/0001959173-26-008816-index.htm,LOW
 2026-12-15T16:36:38+00:00,FORM_144,AJG,Arthur J. Gallagher & Co.,proposed sale $4.10M,4095450,,https://www.sec.gov/Archives/edgar/data/1784277/000178427726000009/0001784277-26-000009-index.htm,LOW
+2026-12-15T16:41:51+00:00,FORM_144,SBLK,STAR BULK CARRIERS CORP,proposed sale $198K,198217,,https://www.sec.gov/Archives/edgar/data/1386716/000133384826000006/0001333848-26-000006-index.htm,LOW
+2026-12-15T16:41:52+00:00,FORM_144,BRC,BRADY CORP,proposed sale $157K,157147,,https://www.sec.gov/Archives/edgar/data/1232523/000195917326008817/0001959173-26-008817-index.htm,LOW
+2026-12-15T16:41:52+00:00,FORM_144,GLW,Corning Incorporated,proposed sale $2.80M,2798831,,https://www.sec.gov/Archives/edgar/data/1930559/000196922326001271/0001969223-26-001271-index.htm,LOW
