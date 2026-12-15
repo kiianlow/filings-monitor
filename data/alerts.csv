@@ -11230,3 +11230,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T23:01:45+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $752K,751832,,https://www.sec.gov/Archives/edgar/data/1628171/000119312526497840/0001193125-26-497840-index.htm,LOW
 2026-12-15T23:01:45+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $644K,643794,,https://www.sec.gov/Archives/edgar/data/1628171/000119312526497845/0001193125-26-497845-index.htm,LOW
 2026-12-15T23:01:45+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $63.08M,63082814,,https://www.sec.gov/Archives/edgar/data/2141043/000196858226001268/0001968582-26-001268-index.htm,MEDIUM
+2026-12-15T23:06:36+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $67.40M,67401961,,https://www.sec.gov/Archives/edgar/data/2141041/000196858226001269/0001968582-26-001269-index.htm,MEDIUM
+2026-12-15T23:06:37+00:00,STAKE_13G,,"VNET Group, Inc.","VNET Group, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1508475/000110465926137439/0001104659-26-137439-index.htm,LOW
