@@ -11061,3 +11061,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T16:06:38+00:00,FORM_144,HURN,Huron Consulting Group Inc.,proposed sale $90K,90400,,https://www.sec.gov/Archives/edgar/data/1356185/000195917326008811/0001959173-26-008811-index.htm,LOW
 2026-12-15T16:11:45+00:00,FORM_144,DE,DEERE & CO,proposed sale $68K,68036,,https://www.sec.gov/Archives/edgar/data/1772874/000195917326008813/0001959173-26-008813-index.htm,LOW
 2026-12-15T16:21:39+00:00,FORM_144,LIF,"Life360, Inc.",proposed sale $187K,186600,,https://www.sec.gov/Archives/edgar/data/1932666/000195917326008814/0001959173-26-008814-index.htm,LOW
+2026-12-15T16:26:41+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $347K,346932,,https://www.sec.gov/Archives/edgar/data/1559720/000195917326008815/0001959173-26-008815-index.htm,LOW
