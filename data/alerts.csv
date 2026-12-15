@@ -11097,3 +11097,21 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T20:56:39+00:00,FORM_144,THC,TENET HEALTHCARE CORP,proposed sale $1.43M,1432497,,https://www.sec.gov/Archives/edgar/data/1189534/000195917326008834/0001959173-26-008834-index.htm,LOW
 2026-12-15T21:02:12+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $4K,3600,,https://www.sec.gov/Archives/edgar/data/1974022/000192109426001329/0001921094-26-001329-index.htm,LOW
 2026-12-15T21:02:12+00:00,FORM_144,ESQ,"Esquire Financial Holdings, Inc.",proposed sale $394K,393949,,https://www.sec.gov/Archives/edgar/data/1531031/000196530126000201/0001965301-26-000201-index.htm,LOW
+2026-12-15T21:06:48+00:00,INSIDER_BUY,PROK,PROKIDNEY CORP.,Legorreta Pablo G. $28.75M,28749997,4,https://www.sec.gov/Archives/edgar/data/1850270/000119312526497465/0001193125-26-497465-index.htm,HIGH
+2026-12-15T21:07:01+00:00,FORM_144,QUIK,QUICKLOGIC CORPORATION,proposed sale $14K,14120,,https://www.sec.gov/Archives/edgar/data/1261838/000195004726012257/0001950047-26-012257-index.htm,LOW
+2026-12-15T21:07:01+00:00,FORM_144,ESTC,ELASTIC N.V.,proposed sale $1.55M,1547781,,https://www.sec.gov/Archives/edgar/data/1829070/000195004726012256/0001950047-26-012256-index.htm,LOW
+2026-12-15T21:07:02+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $8.19M,8186582,,https://www.sec.gov/Archives/edgar/data/2141208/000197449426000381/0001974494-26-000381-index.htm,LOW
+2026-12-15T21:07:02+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $6.06M,6061549,,https://www.sec.gov/Archives/edgar/data/2141211/000197449426000380/0001974494-26-000380-index.htm,LOW
+2026-12-15T21:07:03+00:00,FORM_144,GILD,"GILEAD SCIENCES, INC.",proposed sale $473K,472828,,https://www.sec.gov/Archives/edgar/data/1782135/000195004726012255/0001950047-26-012255-index.htm,LOW
+2026-12-15T21:07:04+00:00,FORM_144,NTAP,"NETAPP, INC.",proposed sale $331K,331020,,https://www.sec.gov/Archives/edgar/data/1494732/000195004726012254/0001950047-26-012254-index.htm,LOW
+2026-12-15T21:07:04+00:00,FORM_144,COF,CAPITAL ONE FINANCIAL CORPORATION,proposed sale $439K,439375,,https://www.sec.gov/Archives/edgar/data/1741273/000195004726012253/0001950047-26-012253-index.htm,LOW
+2026-12-15T21:07:05+00:00,FORM_144,COF,CAPITAL ONE FINANCIAL CORPORATION,proposed sale $316K,315654,,https://www.sec.gov/Archives/edgar/data/1741344/000195004726012252/0001950047-26-012252-index.htm,LOW
+2026-12-15T21:07:06+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $149K,149203,,https://www.sec.gov/Archives/edgar/data/2012135/000195917326008840/0001959173-26-008840-index.htm,LOW
+2026-12-15T21:07:06+00:00,FORM_144,CIEN,CIENA CORPORATION,proposed sale $304K,304296,,https://www.sec.gov/Archives/edgar/data/1998826/000195004726012251/0001950047-26-012251-index.htm,LOW
+2026-12-15T21:07:07+00:00,FORM_144,THRY,"Thryv Holdings, Inc.",proposed sale $6K,5531,,https://www.sec.gov/Archives/edgar/data/2075134/000195917326008839/0001959173-26-008839-index.htm,LOW
+2026-12-15T21:07:07+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $898K,897770,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001331/0001921094-26-001331-index.htm,LOW
+2026-12-15T21:07:08+00:00,FORM_144,PCVX,"Vaxcyte, Inc.",proposed sale $81K,81164,,https://www.sec.gov/Archives/edgar/data/1960048/000196922326001272/0001969223-26-001272-index.htm,LOW
+2026-12-15T21:07:08+00:00,FORM_144,CBIO,"Crescent Biopharma, Inc",proposed sale $235K,234931,,https://www.sec.gov/Archives/edgar/data/1528826/000162828026079283/0001628280-26-079283-index.htm,LOW
+2026-12-15T21:07:09+00:00,FORM_144,CBIO,"Crescent Biopharma, Inc.",proposed sale $114K,113610,,https://www.sec.gov/Archives/edgar/data/1824673/000162828026079282/0001628280-26-079282-index.htm,LOW
+2026-12-15T21:07:09+00:00,FORM_144,CART,Maplebear Inc.,proposed sale $170K,169827,,https://www.sec.gov/Archives/edgar/data/1651687/000192109426001330/0001921094-26-001330-index.htm,LOW
+2026-12-15T21:07:10+00:00,STAKE_13G,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000119312526497464/0001193125-26-497464-index.htm,LOW
