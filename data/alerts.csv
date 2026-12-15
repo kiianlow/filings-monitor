@@ -11233,3 +11233,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T23:06:36+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $67.40M,67401961,,https://www.sec.gov/Archives/edgar/data/2141041/000196858226001269/0001968582-26-001269-index.htm,MEDIUM
 2026-12-15T23:06:37+00:00,STAKE_13G,,"VNET Group, Inc.","VNET Group, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1508475/000110465926137439/0001104659-26-137439-index.htm,LOW
 2026-12-15T23:11:50+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $80.97M,80970382,,https://www.sec.gov/Archives/edgar/data/2141061/000196858226001270/0001968582-26-001270-index.htm,MEDIUM
+2026-12-15T23:16:39+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $62.13M,62134208,,https://www.sec.gov/Archives/edgar/data/2145457/000196858226001271/0001968582-26-001271-index.htm,MEDIUM
