@@ -11156,3 +11156,12 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T21:31:50+00:00,STAKE_13D,,KKR Group Partnership L.P.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1472698/000114036126048171/0001140361-26-048171-index.htm,LOW
 2026-12-15T21:31:50+00:00,STAKE_13D,,"GV 2021, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1861202/000110465926137361/0001104659-26-137361-index.htm,LOW
 2026-12-15T21:31:51+00:00,STAKE_13D,,Bilenker Joshua H.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1612312/000110465926137357/0001104659-26-137357-index.htm,LOW
+2026-12-15T21:37:03+00:00,FORM_144,AVLN,AVALYN PHARMA INC,proposed sale $805K,805296,,https://www.sec.gov/Archives/edgar/data/2127626/000195004726012282/0001950047-26-012282-index.htm,LOW
+2026-12-15T21:37:04+00:00,FORM_144,LFST,"LifeStance Health Group, Inc.",proposed sale $3.12M,3123287,,https://www.sec.gov/Archives/edgar/data/1965703/000195917326008849/0001959173-26-008849-index.htm,LOW
+2026-12-15T21:37:04+00:00,FORM_144,ZIP,ZIPRECRUITER INC,proposed sale $26K,26231,,https://www.sec.gov/Archives/edgar/data/1861460/000195004726012281/0001950047-26-012281-index.htm,LOW
+2026-12-15T21:37:05+00:00,FORM_144,VG,VENTURE GLOBAL INC,proposed sale $8.32M,8318247,,https://www.sec.gov/Archives/edgar/data/2050857/000195004726012280/0001950047-26-012280-index.htm,LOW
+2026-12-15T21:37:05+00:00,FORM_144,ANIP,"ANI PHARMACEUTICALS, INC.",proposed sale $393K,393200,,https://www.sec.gov/Archives/edgar/data/1822629/000195004726012279/0001950047-26-012279-index.htm,LOW
+2026-12-15T21:37:06+00:00,FORM_144,MRCY,MERCURY SYSTEMS INC,proposed sale $1.28M,1280014,,https://www.sec.gov/Archives/edgar/data/1220679/000195917326008848/0001959173-26-008848-index.htm,LOW
+2026-12-15T21:37:07+00:00,FORM_144,LOB,"Live Oak Bancshares, Inc.",proposed sale $277K,277326,,https://www.sec.gov/Archives/edgar/data/1462120/000195917326008847/0001959173-26-008847-index.htm,LOW
+2026-12-15T21:37:07+00:00,FORM_144,DIBS,"1stdibs.com, Inc.",proposed sale $55K,55491,,https://www.sec.gov/Archives/edgar/data/1600641/000195917326008846/0001959173-26-008846-index.htm,LOW
+2026-12-15T21:37:08+00:00,STAKE_13D,,Fitzgerald Matthew Leslie,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2114117/000121390026129748/0001213900-26-129748-index.htm,LOW

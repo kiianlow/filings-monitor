@@ -4265,3 +4265,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T21:31:41+00:00,2026-12-14,HYNE,"Hoyne Bancorp, Inc.",Manfre Thomas S.,EVP and CFO,137,17.51,2398,3.3,0001104659-26-137365
 2026-12-15T21:31:43+00:00,2026-12-11,FLNT,"Fluent, Inc.",GLOBAL VALUE INVESTMENT CORP.,10% owner,12791,3.10,39642,0.4,0001193125-26-497575
 2026-12-15T21:31:45+00:00,2026-12-11,FLNT,"Fluent, Inc.",GEYGAN JAMES,"Director, 10% owner",12791,3.10,39642,0.4,0001193125-26-497574
+2026-12-15T21:36:44+00:00,2026-12-15,LND,BrasilAgro - Brazilian Agricultural Real Estate Co,Elsztain Alejandro Gustavo,Director,3302,2.65,8744,0.4,0002119764-26-000055
+2026-12-15T21:36:53+00:00,2026-12-14,CTM,"Castellum, Inc.",Merriman Andrew,Chief Operating Officer,50000,0.39,19420,7.8,0001877939-26-000106
