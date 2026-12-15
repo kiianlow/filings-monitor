@@ -11221,3 +11221,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T22:16:47+00:00,STAKE_13G,,"IMMUNIC, INC.","IMMUNIC, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1280776/000121465926015479/0001214659-26-015479-index.htm,LOW
 2026-12-15T22:31:56+00:00,STAKE_13G,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000134682426000312/0001346824-26-000312-index.htm,LOW
 2026-12-15T22:41:59+00:00,FORM_144,INTR,"Inter&Co, Inc",proposed sale $20K,20250,,https://www.sec.gov/Archives/edgar/data/2002055/000207097926000310/0002070979-26-000310-index.htm,LOW
+2026-12-15T22:51:47+00:00,FORM_144,REPL,Replimune Group Inc.,proposed sale $1.32M,1319585,,https://www.sec.gov/Archives/edgar/data/1737953/000196858226001267/0001968582-26-001267-index.htm,LOW
