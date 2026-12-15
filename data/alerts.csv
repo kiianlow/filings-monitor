@@ -11038,3 +11038,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T02:41:39+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $26.70M,26702826,,https://www.sec.gov/Archives/edgar/data/1996005/000197372726000069/0001973727-26-000069-index.htm,MEDIUM
 2026-12-15T02:51:43+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $25.00M,25000779,,https://www.sec.gov/Archives/edgar/data/1730168/000197372726000070/0001973727-26-000070-index.htm,MEDIUM
 2026-12-15T02:56:40+00:00,STAKE_13D,,DS SMITH PLC,DS SMITH PLC (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2145470/000162828026079064/0001628280-26-079064-index.htm,LOW
+2026-12-15T11:11:39+00:00,FORM_144,FVRR,Fiverr International Ltd.,proposed sale $106K,105817,,https://www.sec.gov/Archives/edgar/data/1975805/000197640826001050/0001976408-26-001050-index.htm,LOW
