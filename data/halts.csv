@@ -564,3 +564,4 @@ timestamp,symbol,name,code,reason,halted,resumes,market,alerted
 2026-12-15T07:46:10+00:00,MGN,Megan Holdings Ltd Cl A Ord Sh,H10,SEC trading suspension,19:50:00.000 12/14/2026,,NASDAQ,yes
 2026-12-15T14:31:40+00:00,XIGV,Defiance US 100 Tech Ex Software ETF,M,"Volatility pause, single stock (NYSE or other exchange listed)",09:30:30.686 12/15/2026,,Non NASDAQ,no
 2026-12-15T14:36:33+00:00,BDCX,ETRACS Quarterly Pay 1.5x Leveraged MarketVector BDC Liquid ,M,"Volatility pause, single stock (NYSE or other exchange listed)",09:31:20.493 12/15/2026,,NYSE Arca,no
+2026-12-15T16:21:33+00:00,GRAL,GRAIL Common Stock,T1,News pending,11:16:58.396 12/15/2026,,NASDAQ,yes
