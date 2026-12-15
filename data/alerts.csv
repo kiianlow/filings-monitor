@@ -11165,3 +11165,29 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T21:37:07+00:00,FORM_144,LOB,"Live Oak Bancshares, Inc.",proposed sale $277K,277326,,https://www.sec.gov/Archives/edgar/data/1462120/000195917326008847/0001959173-26-008847-index.htm,LOW
 2026-12-15T21:37:07+00:00,FORM_144,DIBS,"1stdibs.com, Inc.",proposed sale $55K,55491,,https://www.sec.gov/Archives/edgar/data/1600641/000195917326008846/0001959173-26-008846-index.htm,LOW
 2026-12-15T21:37:08+00:00,STAKE_13D,,Fitzgerald Matthew Leslie,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2114117/000121390026129748/0001213900-26-129748-index.htm,LOW
+2026-12-15T21:41:59+00:00,FORM_144,AIZ,"Assurant, Inc.",proposed sale $12.03M,12029200,,https://www.sec.gov/Archives/edgar/data/1762769/000195004726012307/0001950047-26-012307-index.htm,LOW
+2026-12-15T21:42:00+00:00,FORM_144,FIG,"FIGMA, INC.",proposed sale $305K,304800,,https://www.sec.gov/Archives/edgar/data/1662205/000195004726012306/0001950047-26-012306-index.htm,LOW
+2026-12-15T21:42:00+00:00,FORM_144,SNX,TD SYNNEX CORPORATION,proposed sale $1.63M,1634550,,https://www.sec.gov/Archives/edgar/data/1270710/000195004726012305/0001950047-26-012305-index.htm,LOW
+2026-12-15T21:42:01+00:00,FORM_144,MITK,"MITEK SYSTEMS, INC.",proposed sale $307K,306542,,https://www.sec.gov/Archives/edgar/data/1837856/000195004726012304/0001950047-26-012304-index.htm,LOW
+2026-12-15T21:42:02+00:00,FORM_144,KOD,KODIAK SCIENCES INC.,proposed sale $3.57M,3571200,,https://www.sec.gov/Archives/edgar/data/1754045/000195004726012303/0001950047-26-012303-index.htm,LOW
+2026-12-15T21:42:02+00:00,FORM_144,AFRM,"Affirm Holdings, Inc.",proposed sale $226K,226065,,https://www.sec.gov/Archives/edgar/data/1820953/000195004726012302/0001950047-26-012302-index.htm,LOW
+2026-12-15T21:42:03+00:00,FORM_144,CXM,SPRINKLR INC,proposed sale $240K,240000,,https://www.sec.gov/Archives/edgar/data/2018050/000195004726012301/0001950047-26-012301-index.htm,LOW
+2026-12-15T21:42:03+00:00,FORM_144,MQ,"Marqeta, Inc.",proposed sale $102K,102062,,https://www.sec.gov/Archives/edgar/data/1870987/000195004726012300/0001950047-26-012300-index.htm,LOW
+2026-12-15T21:42:04+00:00,FORM_144,CDNS,"CADENCE DESIGN SYSTEMS, INC",proposed sale $1.83M,1834440,,https://www.sec.gov/Archives/edgar/data/1847883/000195004726012299/0001950047-26-012299-index.htm,LOW
+2026-12-15T21:42:05+00:00,FORM_144,ANGI,ANGI INC,proposed sale $24K,24240,,https://www.sec.gov/Archives/edgar/data/2041269/000195004726012298/0001950047-26-012298-index.htm,LOW
+2026-12-15T21:42:05+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $6K,6169,,https://www.sec.gov/Archives/edgar/data/1524566/000195004726012297/0001950047-26-012297-index.htm,LOW
+2026-12-15T21:42:05+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $232K,232395,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008850/0001959173-26-008850-index.htm,LOW
+2026-12-15T21:42:06+00:00,FORM_144,AVAV,AEROVIRONMENT INC,proposed sale $13K,13022,,https://www.sec.gov/Archives/edgar/data/1790261/000195004726012296/0001950047-26-012296-index.htm,LOW
+2026-12-15T21:42:06+00:00,FORM_144,EVER,EVERQUOTE INC,proposed sale $2.42M,2420247,,https://www.sec.gov/Archives/edgar/data/1744457/000195004726012295/0001950047-26-012295-index.htm,LOW
+2026-12-15T21:42:07+00:00,FORM_144,FRSH,Freshworks Inc.,proposed sale $370K,369710,,https://www.sec.gov/Archives/edgar/data/2147227/000195004726012294/0001950047-26-012294-index.htm,LOW
+2026-12-15T21:42:07+00:00,FORM_144,ONC,BEONE MEDICINES LTD,proposed sale $25.47M,25466498,,https://www.sec.gov/Archives/edgar/data/1739452/000195004726012293/0001950047-26-012293-index.htm,MEDIUM
+2026-12-15T21:42:09+00:00,FORM_144,AMD,"ADVANCED MICRO DEVICES, INC.",proposed sale $16.34M,16340000,,https://www.sec.gov/Archives/edgar/data/1405109/000195004726012292/0001950047-26-012292-index.htm,LOW
+2026-12-15T21:42:09+00:00,FORM_144,LMB,"LIMBACH HOLDINGS, INC.",proposed sale $271K,270950,,https://www.sec.gov/Archives/edgar/data/1965562/000195004726012291/0001950047-26-012291-index.htm,LOW
+2026-12-15T21:42:10+00:00,FORM_144,PD,"PAGERDUTY, INC.",proposed sale $963K,962550,,https://www.sec.gov/Archives/edgar/data/1736979/000195004726012290/0001950047-26-012290-index.htm,LOW
+2026-12-15T21:42:10+00:00,FORM_144,INSW,INTERNATIONAL SEAWAYS INC,proposed sale $185K,184680,,https://www.sec.gov/Archives/edgar/data/1679049/000195004726012289/0001950047-26-012289-index.htm,LOW
+2026-12-15T21:42:10+00:00,FORM_144,MGNI,MAGNITE INC,proposed sale $18.27M,18270000,,https://www.sec.gov/Archives/edgar/data/1595974/000195004726012288/0001950047-26-012288-index.htm,LOW
+2026-12-15T21:42:11+00:00,FORM_144,CIEN,Ciena Corporation,proposed sale $625K,624900,,https://www.sec.gov/Archives/edgar/data/1444157/000195004726012287/0001950047-26-012287-index.htm,LOW
+2026-12-15T21:42:11+00:00,FORM_144,ALHC,"ALIGNMENT HEALTHCARE, INC.",proposed sale $6K,5893,,https://www.sec.gov/Archives/edgar/data/2002259/000195004726012286/0001950047-26-012286-index.htm,LOW
+2026-12-15T21:42:12+00:00,FORM_144,VCYT,VERACYTE INC,proposed sale $35K,34957,,https://www.sec.gov/Archives/edgar/data/1914620/000195004726012285/0001950047-26-012285-index.htm,LOW
+2026-12-15T21:42:12+00:00,FORM_144,MNKD,MannKind Corporation,proposed sale $315K,315210,,https://www.sec.gov/Archives/edgar/data/1297976/000195004726012284/0001950047-26-012284-index.htm,LOW
+2026-12-15T21:42:13+00:00,FORM_144,TEL,TE CONNECTIVITY PLC,proposed sale $5.11M,5106621,,https://www.sec.gov/Archives/edgar/data/1401842/000195004726012283/0001950047-26-012283-index.htm,LOW
