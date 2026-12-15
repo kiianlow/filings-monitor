@@ -11067,3 +11067,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T16:41:51+00:00,FORM_144,SBLK,STAR BULK CARRIERS CORP,proposed sale $198K,198217,,https://www.sec.gov/Archives/edgar/data/1386716/000133384826000006/0001333848-26-000006-index.htm,LOW
 2026-12-15T16:41:52+00:00,FORM_144,BRC,BRADY CORP,proposed sale $157K,157147,,https://www.sec.gov/Archives/edgar/data/1232523/000195917326008817/0001959173-26-008817-index.htm,LOW
 2026-12-15T16:41:52+00:00,FORM_144,GLW,Corning Incorporated,proposed sale $2.80M,2798831,,https://www.sec.gov/Archives/edgar/data/1930559/000196922326001271/0001969223-26-001271-index.htm,LOW
+2026-12-15T16:51:33+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $358K,358194,,https://www.sec.gov/Archives/edgar/data/2128749/000195917326008818/0001959173-26-008818-index.htm,LOW
+2026-12-15T16:51:34+00:00,FORM_144,RLGT,"RADIANT LOGISTICS, INC",proposed sale $925K,925000,,https://www.sec.gov/Archives/edgar/data/1185131/000194984626000731/0001949846-26-000731-index.htm,LOW
