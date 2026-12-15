@@ -11237,3 +11237,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T23:31:35+00:00,FORM_144,PAYC,"Paycom Software, Inc.",proposed sale $214K,213788,,https://www.sec.gov/Archives/edgar/data/2082976/000119312526497918/0001193125-26-497918-index.htm,LOW
 2026-12-15T23:36:37+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $81K,81173,,https://www.sec.gov/Archives/edgar/data/2045642/000195824426000800/0001958244-26-000800-index.htm,LOW
 2026-12-15T23:36:37+00:00,STAKE_13D,,"ARCH Venture Fund XI, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1831802/000101297526001180/0001012975-26-001180-index.htm,LOW
+2026-12-15T23:41:38+00:00,INSIDER_CLUSTER,PROK,PROKIDNEY CORP.,Control Empresarial de Capitales S.A. de C.V. $10.00M,9999999,4,https://www.sec.gov/Archives/edgar/data/1850270/000114036126048197/0001140361-26-048197-index.htm,HIGH
+2026-12-15T23:41:40+00:00,STAKE_13D,,"TREELINE BIOSCIENCES, INC.","TREELINE BIOSCIENCES, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1162194/000094787126001102/0000947871-26-001102-index.htm,LOW
