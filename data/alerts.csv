@@ -11095,3 +11095,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T20:56:38+00:00,FORM_144,SE,Sea Limited,proposed sale $411K,410704,,https://www.sec.gov/Archives/edgar/data/1968046/000196858226001265/0001968582-26-001265-index.htm,LOW
 2026-12-15T20:56:38+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $832K,831681,,https://www.sec.gov/Archives/edgar/data/2032458/000195917326008835/0001959173-26-008835-index.htm,LOW
 2026-12-15T20:56:39+00:00,FORM_144,THC,TENET HEALTHCARE CORP,proposed sale $1.43M,1432497,,https://www.sec.gov/Archives/edgar/data/1189534/000195917326008834/0001959173-26-008834-index.htm,LOW
+2026-12-15T21:02:12+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $4K,3600,,https://www.sec.gov/Archives/edgar/data/1974022/000192109426001329/0001921094-26-001329-index.htm,LOW
+2026-12-15T21:02:12+00:00,FORM_144,ESQ,"Esquire Financial Holdings, Inc.",proposed sale $394K,393949,,https://www.sec.gov/Archives/edgar/data/1531031/000196530126000201/0001965301-26-000201-index.htm,LOW
