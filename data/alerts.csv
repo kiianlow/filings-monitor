@@ -11048,3 +11048,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T15:06:33+00:00,FORM_144,TIGO,MILLICOM INTERNATIONAL CELLULAR SA,proposed sale $258K,257730,,https://www.sec.gov/Archives/edgar/data/2120286/000095010326019247/0000950103-26-019247-index.htm,LOW
 2026-12-15T15:11:53+00:00,FORM_144,MCK,MCKESSON CORP,proposed sale $1.24M,1240605,,https://www.sec.gov/Archives/edgar/data/1955547/000195917326008803/0001959173-26-008803-index.htm,LOW
 2026-12-15T15:26:50+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $65K,65062,,https://www.sec.gov/Archives/edgar/data/1584348/000195917326008804/0001959173-26-008804-index.htm,LOW
+2026-12-15T15:31:47+00:00,STAKE_13D,,Stevens Gregg,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170180/000217018026000001/0002170180-26-000001-index.htm,LOW
