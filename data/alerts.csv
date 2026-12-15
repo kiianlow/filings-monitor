@@ -11204,3 +11204,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T21:56:57+00:00,FORM_144,QSR,RESTAURANT BRANDS INTERNATIONAL INC.,proposed sale $2.27M,2272200,,https://www.sec.gov/Archives/edgar/data/1618756/000195004726012313/0001950047-26-012313-index.htm,LOW
 2026-12-15T21:56:57+00:00,FORM_144,RUN,Sunrun Inc.,proposed sale $1.54M,1539010,,https://www.sec.gov/Archives/edgar/data/1648690/000192109426001332/0001921094-26-001332-index.htm,LOW
 2026-12-15T21:56:58+00:00,FORM_144,EVCM,EverCommerce Inc.,proposed sale $154K,154412,,https://www.sec.gov/Archives/edgar/data/1856906/000195917326008851/0001959173-26-008851-index.htm,LOW
+2026-12-15T22:01:45+00:00,INSIDER_BUY,LADR,Ladder Capital Corp,Durst Douglas $884K,883900,4,https://www.sec.gov/Archives/edgar/data/1598784/000110465926137398/0001104659-26-137398-index.htm,MEDIUM
+2026-12-15T22:02:02+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $16.29M,16290948,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326008852/0001959173-26-008852-index.htm,LOW
+2026-12-15T22:02:02+00:00,FORM_144,WLTH,WEALTHFRONT CORPORATION,proposed sale $257K,257192,,https://www.sec.gov/Archives/edgar/data/2082642/000195004726012317/0001950047-26-012317-index.htm,LOW
+2026-12-15T22:02:02+00:00,FORM_144,QSR,RESTAURANT BRANDS INTERNATIONAL INC.,proposed sale $1.13M,1125582,,https://www.sec.gov/Archives/edgar/data/1618756/000195004726012316/0001950047-26-012316-index.htm,LOW
+2026-12-15T22:02:03+00:00,FORM_144,ISRG,INTUITIVE SURGICAL INC,proposed sale $1.95M,1954907,,https://www.sec.gov/Archives/edgar/data/1897970/000195004726012315/0001950047-26-012315-index.htm,LOW
+2026-12-15T22:02:03+00:00,STAKE_13G,,Orca Capital AG,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052389/000149315226056879/0001493152-26-056879-index.htm,LOW
+2026-12-15T22:02:04+00:00,STAKE_13G,,Rainier Acquisition Corp,Rainier Acquisition Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2147219/000187849526000016/0001878495-26-000016-index.htm,LOW
+2026-12-15T22:02:04+00:00,STAKE_13G,,Fortress Multi-Asset Credit Fund,Fortress Multi-Asset Credit Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2108654/000110465926137393/0001104659-26-137393-index.htm,LOW
