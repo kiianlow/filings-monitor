@@ -11222,3 +11222,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T22:31:56+00:00,STAKE_13G,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000134682426000312/0001346824-26-000312-index.htm,LOW
 2026-12-15T22:41:59+00:00,FORM_144,INTR,"Inter&Co, Inc",proposed sale $20K,20250,,https://www.sec.gov/Archives/edgar/data/2002055/000207097926000310/0002070979-26-000310-index.htm,LOW
 2026-12-15T22:51:47+00:00,FORM_144,REPL,Replimune Group Inc.,proposed sale $1.32M,1319585,,https://www.sec.gov/Archives/edgar/data/1737953/000196858226001267/0001968582-26-001267-index.htm,LOW
+2026-12-15T23:01:43+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $245K,245070,,https://www.sec.gov/Archives/edgar/data/2124509/000119312526497841/0001193125-26-497841-index.htm,LOW
+2026-12-15T23:01:43+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $383K,383026,,https://www.sec.gov/Archives/edgar/data/1969082/000119312526497843/0001193125-26-497843-index.htm,LOW
+2026-12-15T23:01:44+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $1.12M,1123039,,https://www.sec.gov/Archives/edgar/data/1835966/000119312526497844/0001193125-26-497844-index.htm,LOW
+2026-12-15T23:01:44+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $431K,431227,,https://www.sec.gov/Archives/edgar/data/1800668/000119312526497842/0001193125-26-497842-index.htm,LOW
+2026-12-15T23:01:44+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $1.80M,1804692,,https://www.sec.gov/Archives/edgar/data/1628171/000119312526497846/0001193125-26-497846-index.htm,LOW
+2026-12-15T23:01:45+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $752K,751832,,https://www.sec.gov/Archives/edgar/data/1628171/000119312526497840/0001193125-26-497840-index.htm,LOW
+2026-12-15T23:01:45+00:00,FORM_144,RVMD,"Revolution Medicines, Inc.",proposed sale $644K,643794,,https://www.sec.gov/Archives/edgar/data/1628171/000119312526497845/0001193125-26-497845-index.htm,LOW
+2026-12-15T23:01:45+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $63.08M,63082814,,https://www.sec.gov/Archives/edgar/data/2141043/000196858226001268/0001968582-26-001268-index.htm,MEDIUM
