@@ -11088,3 +11088,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T20:26:38+00:00,FORM_144,M,"Macy's, Inc.",proposed sale $166K,166410,,https://www.sec.gov/Archives/edgar/data/2016845/000079436726000051/0000794367-26-000051-index.htm,LOW
 2026-12-15T20:36:51+00:00,FORM_144,TYL,TYLER TECHNOLOGIES INC,proposed sale $802K,801836,,https://www.sec.gov/Archives/edgar/data/1086072/000195917326008832/0001959173-26-008832-index.htm,LOW
 2026-12-15T20:36:51+00:00,FORM_144,RBC,RBC Bearings Inc.,proposed sale $117K,117000,,https://www.sec.gov/Archives/edgar/data/2095749/000162828026079195/0001628280-26-079195-index.htm,LOW
+2026-12-15T20:41:43+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $192K,191918,,https://www.sec.gov/Archives/edgar/data/1818874/000195917326008833/0001959173-26-008833-index.htm,LOW
