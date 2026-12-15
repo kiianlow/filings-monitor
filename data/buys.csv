@@ -4243,3 +4243,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-15T20:06:39+00:00,2026-12-15,CHMG,CHEMUNG FINANCIAL CORP,STREETER JEFFREY B,Director,914,70.00,63975,2.3,0001732485-26-000006
 2026-12-15T20:11:39+00:00,2026-12-15,DXR,DAXOR CORP,Michel Robert J,Chief Financial Officer,1200,6.75,8100,3.5,0001493152-26-056835
 2026-12-15T20:16:55+00:00,2026-12-14,GROV,"Grove Collaborative Holdings, Inc.",Karp Jason H.,Director,125000,0.40,49775,15.7,0001841761-26-000137
+2026-12-15T20:36:48+00:00,2026-12-14,FLNT,"Fluent, Inc.",Conlin Matthew,"Director, Chief Customer Officer, 10% owner",3333,3.15,10485,0.1,0001437749-26-039856
