@@ -11080,3 +11080,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T18:16:50+00:00,FORM_144,MSTR,Strategy Inc,proposed sale $54K,54192,,https://www.sec.gov/Archives/edgar/data/1309191/000195917326008826/0001959173-26-008826-index.htm,LOW
 2026-12-15T18:32:00+00:00,FORM_144,PGNY,"Progyny, Inc.",proposed sale $131K,131350,,https://www.sec.gov/Archives/edgar/data/1551306/000195917326008827/0001959173-26-008827-index.htm,LOW
 2026-12-15T18:32:00+00:00,FORM_144,SHO,Sunstone Hotel Investors Inc,proposed sale $3.01M,3013769,,https://www.sec.gov/Archives/edgar/data/1541084/000162828026079160/0001628280-26-079160-index.htm,LOW
+2026-12-15T19:01:35+00:00,FORM_144,HIMS,"Hims & Hers Health, Inc.",proposed sale $125K,124895,,https://www.sec.gov/Archives/edgar/data/1965903/000195917326008828/0001959173-26-008828-index.htm,LOW
