@@ -11015,3 +11015,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-14T23:51:33+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $26.70M,26702826,,https://www.sec.gov/Archives/edgar/data/1996005/000197372726000067/0001973727-26-000067-index.htm,MEDIUM
 2026-12-14T23:56:43+00:00,FORM_144,OUST,"Ouster, Inc.",proposed sale $385K,385341,,https://www.sec.gov/Archives/edgar/data/1966411/000196641126000002/0001966411-26-000002-index.htm,LOW
 2026-12-14T23:56:44+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $225.00M,225004743,,https://www.sec.gov/Archives/edgar/data/2059824/000197372726000068/0001973727-26-000068-index.htm,MEDIUM
+2026-12-15T00:21:34+00:00,FORM_144,OUST,"Ouster, Inc.",proposed sale $630K,630155,,https://www.sec.gov/Archives/edgar/data/1847596/000184759626000003/0001847596-26-000003-index.htm,LOW
