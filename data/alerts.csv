@@ -11436,3 +11436,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:31:55+00:00,FORM_144,ICLR,Icon Public Limited Company,proposed sale $7.65M,7648788,,https://www.sec.gov/Archives/edgar/data/1167476/000195824426000811/0001958244-26-000811-index.htm,LOW
 2026-12-16T22:31:55+00:00,FORM_144,SMWB,SIMILARWEB LTD.,proposed sale $5.48M,5481840,,https://www.sec.gov/Archives/edgar/data/1910424/000197640826001056/0001976408-26-001056-index.htm,LOW
 2026-12-16T22:36:40+00:00,FORM_144,TXG,10X Genomics Inc,proposed sale $813K,813385,,https://www.sec.gov/Archives/edgar/data/1770787/000196858226001279/0001968582-26-001279-index.htm,LOW
+2026-12-16T22:51:29+00:00,INSIDER_CLUSTER,OXM,OXFORD INDUSTRIES INC,Ruperto Frank A $267K,267471,5,https://www.sec.gov/Archives/edgar/data/1609088/000007528826000119/0000075288-26-000119-index.htm,LOW
+2026-12-16T22:51:32+00:00,FORM_144,RUN,Sunrun Inc.,proposed sale $801K,800849,,https://www.sec.gov/Archives/edgar/data/1648690/000192109426001341/0001921094-26-001341-index.htm,LOW
