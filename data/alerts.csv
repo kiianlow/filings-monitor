@@ -11449,3 +11449,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T23:21:40+00:00,FORM_144,REAX,"Real REMAX Group, Inc.",proposed sale $362K,362000,,https://www.sec.gov/Archives/edgar/data/2136387/000196858226001281/0001968582-26-001281-index.htm,LOW
 2026-12-16T23:26:36+00:00,STAKE_13G,,Hyer Raymond T,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1672048/000119380526001634/0001193805-26-001634-index.htm,LOW
 2026-12-16T23:51:51+00:00,FORM_144,CLOV,"Clover Health Investments, Corp.",proposed sale $12K,11876,,https://www.sec.gov/Archives/edgar/data/2128814/000180117026000316/0001801170-26-000316-index.htm,LOW
+2026-12-16T23:56:51+00:00,INSIDER_CLUSTER,LOGC,ContextLogic Holdings Inc.,LEVY PAUL S $968K,967809,2,https://www.sec.gov/Archives/edgar/data/2064307/000119312526499802/0001193125-26-499802-index.htm,LOW
+2026-12-16T23:56:52+00:00,FORM_144,FINV,FinVolution Group,proposed sale $2.78M,2779500,,https://www.sec.gov/Archives/edgar/data/1975996/000196858226001282/0001968582-26-001282-index.htm,LOW
