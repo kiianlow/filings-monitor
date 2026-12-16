@@ -11438,3 +11438,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:36:40+00:00,FORM_144,TXG,10X Genomics Inc,proposed sale $813K,813385,,https://www.sec.gov/Archives/edgar/data/1770787/000196858226001279/0001968582-26-001279-index.htm,LOW
 2026-12-16T22:51:29+00:00,INSIDER_CLUSTER,OXM,OXFORD INDUSTRIES INC,Ruperto Frank A $267K,267471,5,https://www.sec.gov/Archives/edgar/data/1609088/000007528826000119/0000075288-26-000119-index.htm,LOW
 2026-12-16T22:51:32+00:00,FORM_144,RUN,Sunrun Inc.,proposed sale $801K,800849,,https://www.sec.gov/Archives/edgar/data/1648690/000192109426001341/0001921094-26-001341-index.htm,LOW
+2026-12-16T22:56:38+00:00,INSIDER_BUY,ABSI,Absci Corp,VAN HOUTEN FRANS $356K,356500,0,https://www.sec.gov/Archives/edgar/data/1978991/000167268826000160/0001672688-26-000160-index.htm,LOW
+2026-12-16T22:56:40+00:00,FORM_144,ALH,Alliance Laundry Holdings Inc.,proposed sale $1.29M,1292000,,https://www.sec.gov/Archives/edgar/data/2085990/000196858226001280/0001968582-26-001280-index.htm,LOW
+2026-12-16T22:56:40+00:00,STAKE_13G,,DS SMITH PLC,DS SMITH PLC (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2145470/000110465926137953/0001104659-26-137953-index.htm,LOW
