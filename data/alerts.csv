@@ -11429,3 +11429,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:21:49+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $572K,571920,,https://www.sec.gov/Archives/edgar/data/2108317/000195824426000808/0001958244-26-000808-index.htm,LOW
 2026-12-16T22:21:49+00:00,FORM_144,TBBB,"BBB Foods, Inc.",proposed sale $5.87M,5872613,,https://www.sec.gov/Archives/edgar/data/2120530/000196858226001278/0001968582-26-001278-index.htm,LOW
 2026-12-16T22:21:50+00:00,FORM_144,TBBB,"BBB Foods, Inc.",proposed sale $7.15M,7151100,,https://www.sec.gov/Archives/edgar/data/2120538/000196858226001277/0001968582-26-001277-index.htm,LOW
+2026-12-16T22:25:12+00:00,INSIDER_CLUSTER,SIF,SIFCO INDUSTRIES INC,"Topline Capital Partners, LP $2.11M",2106371,1,https://www.sec.gov/Archives/edgar/data/1754074/000175407426000004/0001754074-26-000004-index.htm,LOW
+2026-12-16T22:25:15+00:00,FORM_144,XE,"X-Energy, Inc.",proposed sale $2.90M,2905000,,https://www.sec.gov/Archives/edgar/data/2088896/000195824426000810/0001958244-26-000810-index.htm,LOW
