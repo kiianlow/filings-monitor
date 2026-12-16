@@ -11420,3 +11420,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:11:53+00:00,FORM_144,MDT,Medtronic plc,proposed sale $3.22M,3215032,,https://www.sec.gov/Archives/edgar/data/1708062/000195917326008883/0001959173-26-008883-index.htm,LOW
 2026-12-16T22:11:54+00:00,STAKE_13G,,"TCG Crossover GP II, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1969280/000119312526499531/0001193125-26-499531-index.htm,LOW
 2026-12-16T22:11:54+00:00,STAKE_13G,,"Quantum Space, Inc.","Quantum Space, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2145371/000090883426000619/0000908834-26-000619-index.htm,LOW
+2026-12-16T22:16:37+00:00,INSIDER_CLUSTER,GAM,GENERAL AMERICAN INVESTORS CO INC,Priest Jeffrey W $108K,107994,0,https://www.sec.gov/Archives/edgar/data/1317435/000004041726000062/0000040417-26-000062-index.htm,LOW
+2026-12-16T22:16:44+00:00,FORM_144,PAHC,Phibro Animal Health Corporation,proposed sale $25.00M,25002500,,https://www.sec.gov/Archives/edgar/data/1601607/000195824426000807/0001958244-26-000807-index.htm,LOW
+2026-12-16T22:16:44+00:00,FORM_144,CNXN,"PC Connection, Inc.",proposed sale $1.17M,1165574,,https://www.sec.gov/Archives/edgar/data/1186630/000195824426000806/0001958244-26-000806-index.htm,LOW
