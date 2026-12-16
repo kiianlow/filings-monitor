@@ -13,7 +13,7 @@ Live since 16 Dec 2026, Singapore late morning. Pull request #10 (one commit, `u
 | Names that matter, Form 144 at $100M | Built, tested, live 16 Dec 2026 | tests; 30-day replay: 416 alerts become 45 |
 | "Why:" line on insider buys | Built, tested, live 16 Dec 2026 | tests; replay lines in the owner's scratch folder |
 | Congress: famous members any size, others $250,001+, stocks only | Built, tested, live 16 Dec 2026 | tests; 30-day replay: 6 filings become 2 |
-| Trading halts removed | Built, live 16 Dec 2026 | tests; halts.py and halts.yml deleted on the branch |
+| Trading halts removed | Built, live 16 Dec 2026 | tests; halts.py and halts.yml deleted, merged 16 Dec 2026 (pull request #10) |
 | Kick.gs (outcomes kick) and Status.gs (OUTCOMES row) | Built, tested in Node, pasted 16 Dec 2026 | 153 of 153 Node tests, a simulated winter and summer week |
 
 Tests on the branch: 404 of 404 Python, `pyflakes` clean, 153 of 153 Apps Script. Four fresh-eyes review rounds found eighteen problems. All are fixed with tests (CHANGELOG, 16 Dec 2026). The fixes of the fourth round were not reviewed again.
@@ -41,17 +41,17 @@ GitHub Actions (this public repo, Python 3.11, ubuntu-24.04) + repo as database 
 | EDGAR feed paging | **Verified live** | Diagnostics 18 Nov: `paging ... OK` |
 | Form 144 sell notices, 13D/13G watchlist stakes | Tests only | no live alert observed since the changes |
 | Fear & Greed level change | Tests only | |
-| Trading halts T1/H10, market-wide circuit breakers | **Removed 16 Dec 2026** (code on branch `congress-upgrade`, live until it is merged) | Kiian found them no help. `data/halts.csv` (568 rows) stays as history |
+| Trading halts T1/H10, market-wide circuit breakers | **Removed 16 Dec 2026** (merged 16 Dec 2026, pull request #10) | Kiian found them no help. `data/halts.csv` (568 rows) stays as history |
 | Congress filings (House) | Live runs green; parser verified on 411 real filings | congress runs 05:51 and 06:21 UTC (kicked by Kick.gs), nothing new to send |
 | Congress options labels, `asset_type` column | Verified on real filings (replay); header upgrade verified live | `data/congress_trades.csv` header has `asset_type`, rows byte-identical |
 | Trump 278-T | Live run green | manual run 06:32 UTC, nothing new |
-| Monday earnings and events digests | **Unverified live** | send-once and week logic tested; first live run Mon 23 Nov 07:00 SGT |
+| Monday earnings and events digests | **Verified live**: Kiian confirmed the Monday digests arrive (8 Dec 2026) | send-once and week logic tested; first live run Mon 23 Nov 07:00 SGT |
 | Heartbeat (12 h / 48 h limits, Telegram check) | **Verified live** | manual run 18 Nov: "10 checks healthy", Telegram check passed |
 | Telegram retries and outbox | Tests only | not triggered live |
 | Card message layout (Python alerts) | Verified in tests | all 79 test messages compared with the old layout: every value present, valid HTML, no emoji in blocks, block lines ≤ 32. **Not yet seen on the owner's phone** |
 | SCOUT STATUS card (Apps Script, card layout) | **Verified live** | Version 10 doGet 15:41 SGT completed; owner confirmed the card arrived |
 | Status JSON mode for Builds HQ (`&format=json`, posts nothing) | **Verified live** | owner deployed it on 22 Nov 2026 as a new version of the same deployment and checked the JSON answer; Builds HQ reads it for its SCOUT dots. The status link message was unpinned on 23 Nov 2026 and stays in the channel history |
-| Kick.gs: filings, halts (market hours), congress (30 min), CSP, Monday digests | Filings/congress/CSP kicks **verified live** (executions completed every 5 min, congress dispatched 05:51 and 06:21 UTC); Monday digest kicks unverified until 23 Nov | |
+| Kick.gs: filings, outcomes (06:00-20:00 New York on weekdays, since 16 Dec 2026; halts until then), congress (30 min), CSP, Monday digests | Filings/congress/CSP kicks **verified live** (executions completed every 5 min, congress dispatched 05:51 and 06:21 UTC); Monday digest kicks unverified until 23 Nov | |
 | Senate trades | Disabled | the Senate site blocks GitHub |
 
 ## Integrations
@@ -59,7 +59,7 @@ GitHub Actions (this public repo, Python 3.11, ubuntu-24.04) + repo as database 
 | Service | Status |
 |---|---|
 | SEC EDGAR (atom feed, filing index, XML) | working (live runs, Diagnostics) |
-| Nasdaq Trader halts RSS | working, with occasional bot-check pages (about 1 in 80 runs) |
+| Nasdaq Trader halts RSS (no longer read since 16 Dec 2026) | working, with occasional bot-check pages (about 1 in 80 runs) |
 | House Clerk index ZIP and PDFs | working (Diagnostics: 473 PTRs in the 2026 index) |
 | open-cabinet.org index → OGE PDFs | working (Diagnostics: 20 documents) |
 | CNN Fear & Greed | working (Diagnostics) |
@@ -99,8 +99,8 @@ None known.
 
 ## Known limitations
 
-- GitHub cron drifts; Kick.gs covers monitor, halts (US market hours only), congress, the digests. Trump and heartbeat rely on cron.
-- Nasdaq's bot filter blocks about 1 in 80 halts runs; that halt arrives one run (about 5 minutes) late.
+- GitHub cron drifts; Kick.gs covers monitor, outcomes (06:00-20:00 New York on weekdays), congress, the digests (halts until 16 Dec 2026). Trump and heartbeat rely on cron.
+- (Until 16 Dec 2026) Nasdaq's bot filter blocks about 1 in 80 halts runs; that halt arrives one run (about 5 minutes) late.
 - A Telegram read timeout is retried and can duplicate a message (accepted, D3).
 - Congress: scanned or handwritten PTRs cannot be read; they are announced as "OPEN MANUALLY". Options detail (strike, expiry) is not extracted.
 - Trump PDFs are OCR'd; ticker resolution covers the names seen so far (aliases in `trump.py`).
