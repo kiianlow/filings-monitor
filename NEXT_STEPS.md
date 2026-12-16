@@ -20,18 +20,22 @@ Nothing critical is open. Do not implement the optional items below unless the o
 
 | When | Check | If wrong |
 |---|---|---|
-| Next alerts after 18 Nov | the card layout reads well on the owner's phone (no awkward wrapping) | lower or raise `CARD_WIDTH` in `monitor.py` (the OPTIONS bot uses 32) |
-| Mon 23 Nov, 07:00 SGT | both digests arrive once each; `state/earnings_state.json` and `events_state.json` gain `sent_week` | read the earnings/events workflow logs and `kick_weekly:*` Script Properties |
+| Next alerts after 18 Nov | Done: the card layout was settled with Kiian (2 Dec 2026). | |
+| Mon 23 Nov, 07:00 SGT | Done: Kiian confirmed the Monday digests arrive (8 Dec 2026). | |
 | Ongoing | heartbeat stays silent; no failed-workflow emails | Diagnostics, then `DEPLOYMENT.md` recovery table |
 
-## 2. After about 30 days of data (owner decisions)
+## 2. After about 30 days of data (settled 16 Dec 2026)
+
+Settled by the 16 Dec 2026 upgrade: alerts now go only to names that matter, with the $250,000 cluster floor kept, and stake alerts stay notable filers only (Kiian). Kept below as history.
 
 | Task | Depends on | Decision by |
 |---|---|---|
 | Review alert volume by type in `data/alerts.csv`; adjust `CLUSTER_MIN_TOTAL` if wanted | 30 days of alerts | owner (said he will adjust it himself) |
 | Count first-time non-institutional 13D/13G rows logged at LOW; decide whether to widen stake alerts (`STAKES_NOTABLE_ONLY`) | 30 days of LOW rows | owner |
 
-## 3. Optional improvements (suggested order)
+## 3. Ideas only, not planned
+
+None is approved or open. Raise one only if Kiian asks (his rule of 16 Dec 2026: no outstanding items).
 
 1. **Alert-value analysis**: price move 1 day / 1 week / 1 month after each alert type, from `data/*.csv` and `data/halts.csv`. Needs a free price source. Medium effort. Depends on: a few months of data.
 2. **Congress options detail**: strike and expiry from the filer's description line, shown on the card. Medium effort, parser change: replay real PTRs (see `tests/test_modules.py` fixtures) before shipping.
@@ -39,15 +43,15 @@ Nothing critical is open. Do not implement the optional items below unless the o
 4. **Bump `actions/checkout` / `setup-python`** when GitHub stops forcing Node 24 on v4/v5, or if the owner lifts the version rule. Small; run Diagnostics after.
 5. **Remove `box()` / `BOX_WIDTH`** once `fmtest` is no longer wanted (it is the only user). Small.
 
-## 4. Awaiting the owner
+## 4. Owner decisions (all settled)
 
 | Item | Default today |
 |---|---|
 | Cluster floor | $250,000 (owner will change it himself) |
 | Widen stake alerts | no |
-| Finnhub key (market cap floor, earnings fallback) | not set |
-| Pin actions to SHAs | no |
-| Remove `kiianlow` as collaborator on `csp-scanner`; delete the fork `kiianlow/filings-monitor` | kept (useful for future work) |
+| Finnhub key (market cap floor, earnings fallback) | settled: no key (Kiian, 2 Dec 2026) |
+| Pin actions to SHAs | settled: yes, done during the repo move to kiianlow (Kiian, 2 Dec 2026). Kiian plans the move for the weekend of 19-20 Dec 2026, possibly with the Apps Script project too |
+| Remove `kiianlow` as collaborator on `csp-scanner`; delete the fork `kiianlow/filings-monitor` | settled: both go away with the repo move (the fork must be deleted before a transfer to kiianlow) |
 
 ## 5. Not possible / decided
 
