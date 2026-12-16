@@ -4,7 +4,7 @@ Newest first. One entry per deploy. Each entry says what changed, why, how it wa
 
 ## 2026-12-16 — CONGRESS upgrade: event outcomes, earnings results, names that matter, halts removed
 
-Built on branch `congress-upgrade` from Kiian's plan of 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). Not live until the pull request is merged and the two Apps Script files are pasted (see `DEPLOYMENT.md`). His choices are marked (Kiian) and are listed again in `DECISIONS.md` (D26 to D37).
+Built on branch `congress-upgrade` from Kiian's plan of 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). Live since 16 Dec 2026: pull request #10 merged (`38445dc91`), the two Apps Script files pasted and checked by Kiian (see `CURRENT_STATE.md`). His choices are marked (Kiian) and are listed again in `DECISIONS.md` (D26 to D37).
 
 | Change | What it does |
 |---|---|
