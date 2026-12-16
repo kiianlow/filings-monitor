@@ -11443,3 +11443,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:56:40+00:00,STAKE_13G,,DS SMITH PLC,DS SMITH PLC (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2145470/000110465926137953/0001104659-26-137953-index.htm,LOW
 2026-12-16T23:01:57+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $9K,8600,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000123/0001974158-26-000123-index.htm,LOW
 2026-12-16T23:01:57+00:00,FORM_144,DINO,HF Sinclair Corporation,proposed sale $86K,86101,,https://www.sec.gov/Archives/edgar/data/2145994/000119312526499699/0001193125-26-499699-index.htm,LOW
+2026-12-16T23:11:41+00:00,FORM_144,PACS,"PACS Group, Inc.",proposed sale $4.69M,4688500,,https://www.sec.gov/Archives/edgar/data/2014361/000201436126000052/0002014361-26-000052-index.htm,LOW
