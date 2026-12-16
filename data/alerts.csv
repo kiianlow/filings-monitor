@@ -11415,3 +11415,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:01:42+00:00,FORM_144,ENVA,Enova International,proposed sale $3.75M,3748000,,https://www.sec.gov/Archives/edgar/data/1529864/000162828026079799/0001628280-26-079799-index.htm,LOW
 2026-12-16T22:01:42+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,8676,,https://www.sec.gov/Archives/edgar/data/2053835/000195917326008882/0001959173-26-008882-index.htm,LOW
 2026-12-16T22:01:43+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,8113,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008881/0001959173-26-008881-index.htm,LOW
+2026-12-16T22:11:43+00:00,INSIDER_CLUSTER,LFMD,"LifeMD, Inc.",Kavthekar Atul $25K,25033,2,https://www.sec.gov/Archives/edgar/data/1703619/000091228226001682/0000912282-26-001682-index.htm,LOW
+2026-12-16T22:11:53+00:00,FORM_144,PCVX,"VAXCYTE, INC.",proposed sale $357K,357356,,https://www.sec.gov/Archives/edgar/data/1960048/000195004726012386/0001950047-26-012386-index.htm,LOW
+2026-12-16T22:11:53+00:00,FORM_144,MDT,Medtronic plc,proposed sale $3.22M,3215032,,https://www.sec.gov/Archives/edgar/data/1708062/000195917326008883/0001959173-26-008883-index.htm,LOW
+2026-12-16T22:11:54+00:00,STAKE_13G,,"TCG Crossover GP II, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1969280/000119312526499531/0001193125-26-499531-index.htm,LOW
+2026-12-16T22:11:54+00:00,STAKE_13G,,"Quantum Space, Inc.","Quantum Space, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2145371/000090883426000619/0000908834-26-000619-index.htm,LOW
