@@ -11305,3 +11305,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T18:41:34+00:00,FORM_144,KEQU,KEWAUNEE SCIENTIFIC CORP /DE/,proposed sale $74K,74000,,https://www.sec.gov/Archives/edgar/data/1657070/000195917326008866/0001959173-26-008866-index.htm,LOW
 2026-12-16T19:01:39+00:00,INSIDER_CLUSTER,LFMD,"LifeMD, Inc.",Schreiber Justin $114K,113520,1,https://www.sec.gov/Archives/edgar/data/1720512/000091228226001676/0000912282-26-001676-index.htm,LOW
 2026-12-16T19:01:41+00:00,FORM_144,ESQ,"Esquire Financial Holdings, Inc.",proposed sale $57K,56720,,https://www.sec.gov/Archives/edgar/data/1709893/000195917326008867/0001959173-26-008867-index.htm,LOW
+2026-12-16T19:06:31+00:00,FORM_144,CW,Curtiss-Wright Corporation,proposed sale $936K,936042,,https://www.sec.gov/Archives/edgar/data/1812238/000196922326001277/0001969223-26-001277-index.htm,LOW
