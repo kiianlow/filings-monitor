@@ -2,6 +2,65 @@
 
 Newest first. One entry per deploy. Each entry says what changed, why, how it was tested, and anything decided on the owner's behalf so it can be reversed.
 
+## 2026-12-16 — CONGRESS upgrade: event outcomes, earnings results, names that matter, halts removed
+
+Built on branch `congress-upgrade` from Kiian's plan of 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). Not live until the pull request is merged and the two Apps Script files are pasted (see `DEPLOYMENT.md`). His choices are marked (Kiian) and are listed again in `DECISIONS.md` (D26 to D37).
+
+| Change | What it does |
+|---|---|
+| Fear & Greed (Kiian) | The message is only the shift: bold `FEAR & GREED`, a blank line, then for example `Extreme Fear -> Fear`. No score, no history, no note, no link. Same trigger (a change of level) |
+| Weekly events digest (Kiian) | A blank line between days |
+| Event outcomes, new (Kiian) | `outcomes.py` and `outcomes.yml`. After each Fed rate decision, CPI, PPI and jobs report, one short message: the actual against the Forex Factory forecast with a word (Hotter, Cooler, As expected / Stronger, Weaker, As expected / Hike, Cut, Hold with the new range), and the S&P 500 futures move in the 15 minutes after the release labelled Bullish (+0.30% or more), Bearish (-0.30% or less) or Little reaction. Arrives about 25 minutes after the release (Yahoo's futures data runs about 10 minutes behind). Actual figures from the BLS API and the Fed's own press release feed. Sent once per release and once per reference month. Tried every run. After 3 hours without an official figure it says so once |
+| Earnings results, new (Kiian) | For the stocks in the new optional secret `MY_TICKERS`: `EARNINGS · TICKER`, `EPS $0.95 vs $0.85 expected · Beat` (Beat, Miss, In line), and `After hours +4.2%` or `Pre-market +2.1%` against the last regular close. Yahoo via yfinance (1.8.0, the STOCKS SCOUT version). Once per ticker per report |
+| Trading halts removed (Kiian) | `halts.py`, `halts.yml`, their tests and every use (heartbeat, Diagnostics, docs) are gone. `data/halts.csv` stays as history. `state/halts_seen.json` and `state/halts_state.json` stay too (code commits never touch `state/`) and are no longer read |
+| Names that matter (Kiian) | Insider buys, clusters and proposed sales reach Telegram only for S&P 500 and Nasdaq-100 members (refreshed monthly into `state/index_members.json`, seed lists in `names_seed.py`), a fixed list of big US-listed foreign names, `MY_TICKERS`, or a famous filer in any company. Everything else is still logged in `data/alerts.csv` at LOW |
+| Proposed sales (Kiian) | $100M and up (was $25M), names that matter only |
+| Why it matters (Kiian) | Insider buy alerts get one `Why:` line when there is something to say: first or biggest insider buy here in N months (from `data/buys.csv`), or the stock 30% or more below its 52-week high (Nasdaq's quote summary) |
+| Congress (Kiian) | Famous members at any size, every other member only for a single trade of $250,001 and up (was $50,001). Stocks and stock options only. The message lists only those lines and says how many were left out (`Left out   3 smaller · 2 not stocks`). A filing with none is not sent. Every trade is still logged |
+| Apps Script (to paste) | `Kick.gs`: `outcomes.yml` every 5 minutes, 06:00-20:00 New York, weekdays, instead of `halts.yml`. The options scanner block is unchanged (byte-identical to Kiian's 16 Dec 2026 paste). `Status.gs`: the HALTS row is now OUTCOMES. JSON mode kept |
+
+Privacy, because the repo is public: `MY_TICKERS` is never printed or stored in the clear. An alert sent only because a stock is on it leaves the same public trace as a name nobody follows (a LOW row), is sent without the outbox and without retry lines in the log, and its cluster cooldown is worked out from those public rows, so the filings monitor stores nothing about it. The earnings schedule is sealed (HMAC-SHA256, key from `MY_TICKERS` and the Telegram token), re-sealed only when it changes.
+
+Decided on Kiian's behalf (reversible, each in `DECISIONS.md`): the foreign list (D31), Nasdaq instead of Yahoo for the 52-week high (D32), the outcome wording and the 10K payrolls band (D29), core PPI as final demand less foods and energy (D29), yfinance only in the outcomes job (D30), outcomes kick counted like the halts kick it replaces (D34), ETFs count as funds in Congress (D33).
+
+Found and fixed before shipping: the real 9 Dec 2026 FOMC statement read as Latin-1 and its decision was missed (the Fed sends no charset). Fixed with a test. A fresh-eyes review then found eight more, all fixed with a failing test first:
+
+- `monitor.yml` did not pass `MY_TICKERS`.
+- A private-only alert could reveal the ticker (plain-text cluster cooldown, the outbox, the logged count).
+- The daily earnings read could drop a waiting report.
+- A release the feed moved to another date could be sent twice.
+- A job killed during the earnings lookups would resend an outcome.
+- A dead outcomes job looked fine outside its window.
+- Earnings timing showed in the logs and the commit history.
+- BLS was read again while waiting for the futures bars.
+
+A second review round confirmed those fixes and found three more, also fixed with tests:
+
+- A job stopped at its time limit skipped the commit step, so the early save was lost. The run step now has its own 8-minute limit and the commit step runs unless the job was cancelled.
+- Re-sealing private state on every run would have grown the repo by about 350 MB a year. The filings monitor now stores nothing private, and the earnings cache is re-sealed only when it changes (D36 explains the trade-off).
+- A report with no time (00:00 from Yahoo) gave up at 18:00 the same day. It now waits until the next morning.
+- Also: an empty Forex Factory read no longer drops the week's releases.
+
+A third and last review round confirmed those and found three more, fixed with tests:
+
+- A report Yahoo dates at 00:00 whose EPS appears only the next morning was measured from before the report. It is now measured from that day's close.
+- A private cluster's cooldown, worked out from the public rows, kept rolling forward with each silenced buy. It now runs 7 days from the alert, like a public one.
+- The private five-insider milestone counted a different window from the cluster itself, so a late filing could repeat it.
+- Also: the outcomes job limit is 12 minutes (8 for the run step), and a failed Forex Factory read is retried after 30 minutes, not every run.
+
+A fourth, fresh review of everything after round two found four more, fixed with tests:
+
+- A failed private send marked Telegram as down, which changed the log of the next public alert.
+- The private cooldown now replays the whole file and rebuilds the insider counts the public rule would have stored. A planned fifth buy, or a window sliding after the milestone, made the two differ.
+- Those counts follow the order of the rows, not their timestamps, since one cluster's filings often land in the same second.
+- The docs no longer say when a stock on the private list reported.
+
+Also fixed, an older false positive found in the replay: the famous-filer entry "tepper" (meant for David Tepper) matched an unrelated insider named Goldman Tepper Leslie and sent her $14K and $0 buys at HIGH. It is now "tepper david" and "david tepper", as was done for walton and koch on 25 Sep 2026. Appaloosa, his fund, is still covered.
+
+Tested: Python 404 of 404, `pyflakes` clean. Apps Script 153 of 153 (Node), including the options parity tests against the 16 Dec file, a parity check that Status.gs changed only its first row, and a simulated winter and summer week of 5-minute ticks (every job's kick times, no warnings, no stale row). Real-data dry runs, nothing sent: Fear & Greed, this week's digest, the 15 Dec PPI outcome, the 9 Dec Fed, 10 Dec CPI and 4 Dec jobs outcomes, an earnings result from real Yahoo data, a 30-day replay of insider alerts (416 sent become 45, of which 29 insider and sale alerts and 16 unchanged stakes) and of Congress filings (6 sent become 2). The BLS API, the Fed feed, Yahoo, Nasdaq and Wikipedia were reached from the owner's Mac only, not yet from GitHub's runners.
+
+Reverse: revert the pull request. Paste back the 16 Dec `Kick.gs` and the 22 Nov `Status.gs` (rollback copies listed in `DEPLOYMENT.md`) and redeploy Status.gs as a new version.
+
 ## 2026-11-22 — Status.gs JSON mode for Builds HQ (Apps Script only)
 
 The status link with `&format=json` added now answers with data instead of a card, for the green and red health dots on Kiian's private Builds HQ site. No Python file, alert rule, threshold, schedule, state file or CSV changed.

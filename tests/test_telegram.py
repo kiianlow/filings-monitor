@@ -269,7 +269,7 @@ def test_outbox_is_capped(tg, monkeypatch):
 
 
 def test_each_module_has_its_own_outbox_file(sandbox, monkeypatch):
-    for name in ("halts", "congress", "trump", "earnings", "events", "monitor"):
+    for name in ("congress", "trump", "earnings", "events", "monitor", "outcomes"):
         monkeypatch.setattr(monitor, "OUTBOX_NAME", name)
         assert monitor.outbox_path().name == f"outbox_{name}.json"
     monkeypatch.setattr(monitor, "OUTBOX_NAME", "something_else")
@@ -335,3 +335,14 @@ def test_telegram_check_retries_a_network_blip(tg):
 def test_body_helper_strips_header(tg):
     monitor.telegram("abc")
     assert body_of(tg.texts[0]) == "abc"
+
+
+def test_a_message_sent_without_outbox_is_never_saved_to_the_public_repo(tg, monkeypatch):
+    """Earnings results name stocks from the private MY_TICKERS list, and
+    state/ is committed to a public repo. Those go with outbox=False: a
+    failure returns False and the caller tries again on its next run."""
+    tg.script = [FakeResponse(500)] * 3
+    assert monitor.telegram("EARNINGS ZZQA", outbox=False) is False
+    assert not monitor.outbox_path().exists()
+    monkeypatch.setattr(monitor, "_telegram_down", False)
+    assert monitor.telegram("EARNINGS ZZQA", outbox=False) is True

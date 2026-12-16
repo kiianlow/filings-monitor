@@ -2,13 +2,26 @@
 
 Nothing critical is open. Do not implement the optional items below unless the owner asks.
 
+## 0. The 16 Dec 2026 upgrade (branch `congress-upgrade`)
+
+| When | Do or check | Who |
+|---|---|---|
+| Go live | Merge the pull request, add `MY_TICKERS`, run Event Outcomes once, run Diagnostics, paste `Kick.gs` and `Status.gs` (New version). Steps in `DEPLOYMENT.md` | Kiian |
+| Same release | Builds HQ: SCOUT CONGRESS reads OUTCOMES instead of HALTS, by the `stale` field | Claude, with the DROPS release |
+| Day of the merge | Diagnostics, step "Event outcomes connectivity": every source OK from GitHub (BLS, Fed, Yahoo, Nasdaq, Wikipedia were only tried from the Mac) | Claude or Kiian |
+| Next CPI, PPI, jobs or Fed release | the outcome message arrives about 25 minutes after, once | Kiian watches |
+| Next earnings of a stock on `MY_TICKERS` | one `EARNINGS · TICKER` message | Kiian watches |
+| First month | insider and sale alerts about 30 a month (replay: 29 for 16 Nov-15 Dec). Tune `FOREIGN_NAMES` or `FORM144_MIN_VALUE` only if Kiian asks | Kiian |
+| Any time | optional `BLS_API_KEY` | Kiian |
+| Any time | delete `state/halts_seen.json` and `state/halts_state.json` on GitHub if wanted (no longer read; code commits never touch `state/`) | Kiian, optional |
+
+
 ## 1. Watch (no code)
 
 | When | Check | If wrong |
 |---|---|---|
 | Next alerts after 18 Nov | the card layout reads well on the owner's phone (no awkward wrapping) | lower or raise `CARD_WIDTH` in `monitor.py` (the OPTIONS bot uses 32) |
 | Mon 23 Nov, 07:00 SGT | both digests arrive once each; `state/earnings_state.json` and `events_state.json` gain `sent_week` | read the earnings/events workflow logs and `kick_weekly:*` Script Properties |
-| First US session after 18 Nov | halts alerts arrive; `data/halts.csv` appears | halts workflow log; bot-check lines are expected occasionally |
 | Ongoing | heartbeat stays silent; no failed-workflow emails | Diagnostics, then `DEPLOYMENT.md` recovery table |
 
 ## 2. After about 30 days of data (owner decisions)

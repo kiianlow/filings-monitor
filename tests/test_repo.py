@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-import halts
 import monitor
+import outcomes
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
-STATE_WRITERS = ["monitor.yml", "halts.yml", "congress.yml", "trump.yml",
-                 "earnings.yml", "events.yml"]
+STATE_WRITERS = ["monitor.yml", "congress.yml", "trump.yml",
+                 "earnings.yml", "events.yml", "outcomes.yml"]
 
 
 def wf(name):
@@ -23,7 +23,7 @@ def wf(name):
 
 def test_the_workflow_files_kick_gs_starts_still_exist():
     """Kick.gs dispatches these by file name. A rename makes every kick 404."""
-    for name in ("monitor.yml", "halts.yml", "congress.yml", "earnings.yml", "events.yml"):
+    for name in ("monitor.yml", "outcomes.yml", "congress.yml", "earnings.yml", "events.yml"):
         assert (ROOT / ".github" / "workflows" / name).exists(), name
         assert "workflow_dispatch:" in wf(name), name
 
@@ -100,12 +100,12 @@ def test_secrets_come_only_from_the_environment():
 
 
 def test_status_contract_with_the_apps_script_card():
-    """Status.gs reads these two files from GitHub by name and by field."""
-    assert halts.STATE_FILE.name == "halts_state.json"
+    """Status.gs reads these files from GitHub by name and by field. The
+    OUTCOMES row (16 Dec 2026, replacing HALTS) reads last_ok."""
     assert monitor.HEALTH_FILE.name == "health.json"
-    src = (ROOT / "halts.py").read_text()
-    assert src.count('stamp("halts_state.json"') == 3
     assert 'health[f] = stamp' in (ROOT / "monitor.py").read_text()
+    assert outcomes.STATE_FILE.name == "outcomes_state.json"
+    assert 'state["last_ok"] =' in (ROOT / "outcomes.py").read_text()
 
 
 def test_message_format_rules():
@@ -118,7 +118,7 @@ def test_message_format_rules():
 def test_one_writer_per_state_file():
     """A state file written by two workflows collides on git push."""
     owners = {}
-    for mod in ("monitor", "halts", "congress", "trump", "earnings", "events"):
+    for mod in ("monitor", "congress", "trump", "earnings", "events", "outcomes"):
         src = (ROOT / f"{mod}.py").read_text()
         for fname in set(re.findall(r'"([a-z_]+\.json)"', src)):
             if re.search(rf'(stamp\(\s*"{fname}"|STATE_DIR / "{fname}")', src):
@@ -135,14 +135,61 @@ def test_monitor_job_limit_leaves_room_after_the_run_budget():
     assert limit * 60 - monitor.RUN_BUDGET_SECONDS >= 8 * 60
 
 
-def test_halts_history_has_one_writer_and_is_committed():
-    for mod in ("monitor", "congress", "trump", "earnings", "events"):
-        assert "halts.csv" not in (ROOT / f"{mod}.py").read_text(), mod
-    assert halts.HALTS_CSV.name == "halts.csv"
-    yml = wf("halts.yml")
-    # On its own line, so a missing file cannot stop state being added.
-    assert "git add state || true" in yml
-    assert "git add data/halts.csv 2>/dev/null || true" in yml
+def test_outcomes_workflow():
+    """Kicked by Kick.gs every 5 minutes 06:00-20:00 New York on weekdays;
+    the cron is the backup and covers the same hours in summer and winter
+    time. Earnings results need the private MY_TICKERS secret; BLS_API_KEY
+    is optional."""
+    text = wf("outcomes.yml")
+    assert "workflow_dispatch:" in text and "group: event-outcomes" in text
+    crons = re.findall(r'- cron: "([^"]+)"', text)
+    assert crons == ["*/15 10-23 * * 1-5", "*/15 0-1 * * 2-6"]
+    assert "MY_TICKERS: ${{ secrets.MY_TICKERS }}" in text
+    assert "BLS_API_KEY: ${{ secrets.BLS_API_KEY }}" in text
+    assert "pip install -r requirements.txt -r requirements-outcomes.txt" in text
+    assert "run: python outcomes.py" in text
+    # Review 3: the job leaves room after the 8-minute run step for setup
+    # and a contested commit (its retries sleep up to 75 seconds).
+    assert int(re.search(r"timeout-minutes: (\d+)", text).group(1)) == 12
+    # Review 2, 16 Dec 2026: the run step has its own, shorter limit, so a
+    # slow run fails instead of cancelling the job, and the commit step
+    # still runs: a message already sent is then recorded, not repeated.
+    run = text[text.index("- name: Send event outcomes"):text.index("- name: Commit state")]
+    assert "timeout-minutes: 8" in run
+    commit = text[text.index("- name: Commit state"):]
+    assert "if: ${{ !cancelled() }}" in commit
+
+
+def test_outcome_dependencies_are_pinned_and_kept_out_of_the_other_jobs():
+    """yfinance (and pandas with it) is installed only by the outcomes job and
+    Diagnostics, never by the 5-minute filings monitor. Same version as the
+    STOCKS SCOUT bot runs (1.8.0, read from its run log on 16 Dec 2026)."""
+    lines = [ln for ln in (ROOT / "requirements-outcomes.txt").read_text().splitlines()
+             if ln.strip() and not ln.startswith("#")]
+    assert lines == ["yfinance==1.8.0"]
+    assert "yfinance" not in (ROOT / "requirements.txt").read_text()
+    for name in ("monitor.yml", "congress.yml", "trump.yml", "earnings.yml", "events.yml"):
+        assert "requirements-outcomes" not in wf(name), name
+    assert "requirements-outcomes.txt" in wf("diagnostics.yml")
+    src = (ROOT / "outcomes.py").read_text()
+    assert "\nimport yfinance" not in src and "\nfrom yfinance" not in src   # lazy only
+
+
+def test_trading_halts_are_removed_but_their_history_is_kept():
+    """Kiian, 16 Dec 2026: halts never helped him, so the module, its
+    workflow and every use of it went. data/halts.csv stays as history
+    (code commits never touch data/), and the idea is kept in the vault."""
+    assert not (ROOT / "halts.py").exists()
+    assert not (ROOT / ".github" / "workflows" / "halts.yml").exists()
+    assert (ROOT / "data" / "halts.csv").exists()
+    assert "halts" not in monitor.OUTBOX_MODULES
+    assert "halts" not in [c[0] for c in monitor.MODULE_CHECKS]
+    assert not hasattr(monitor, "halts_limit")
+    for path in WORKFLOWS:
+        assert "halts" not in path.read_text().lower(), path.name
+    for path in ROOT.glob("*.py"):
+        assert "import halts" not in path.read_text(), path.name
+        assert "halts.py" not in path.read_text(), path.name
 
 
 def test_commit_steps_take_the_branch_from_env():

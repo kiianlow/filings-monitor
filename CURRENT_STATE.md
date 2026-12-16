@@ -1,4 +1,27 @@
-# Current state (handover, 18 Nov 2026, about 16:00 SGT)
+# Current state
+
+## 16 Dec 2026: CONGRESS upgrade built, not deployed
+
+Branch `congress-upgrade` (8 commits after `main` at `ca7d5dec7`) holds Kiian's upgrade of 16 Dec 2026. Nothing below is live until the pull request is merged, the `MY_TICKERS` secret is added and `Kick.gs` and `Status.gs` are pasted (`DEPLOYMENT.md`, "Going live with the 16 Dec 2026 upgrade").
+
+| Feature | Status | Evidence |
+|---|---|---|
+| Fear & Greed: only the shift | Built, tested | tests; dry run with the real level (Extreme Fear, 22.1) |
+| Events digest: blank line between days | Built, tested | tests; dry run of this week's real feed |
+| Event outcomes (Fed, CPI, PPI, jobs) | Built, tested, **not live** | tests; dry runs with real data: 15 Dec PPI (real forecast, BLS, ES=F), 9 Dec Fed, 10 Dec CPI, 4 Dec jobs. Sources reached from the owner's Mac only |
+| Earnings results for `MY_TICKERS` | Built, tested, **not live** | tests; dry run against real Yahoo data |
+| Names that matter, Form 144 at $100M | Built, tested, **not live** | tests; 30-day replay: 416 alerts become 45 |
+| "Why:" line on insider buys | Built, tested, **not live** | tests; replay lines in the owner's scratch folder |
+| Congress: famous members any size, others $250,001+, stocks only | Built, tested, **not live** | tests; 30-day replay: 6 filings become 2 |
+| Trading halts removed | Built, **not live** | tests; halts.py and halts.yml deleted on the branch |
+| Kick.gs (outcomes kick) and Status.gs (OUTCOMES row) | Built, tested in Node, **not pasted** | 153 of 153 Node tests, a simulated winter and summer week |
+
+Tests on the branch: 404 of 404 Python, `pyflakes` clean, 153 of 153 Apps Script. Four fresh-eyes review rounds found eighteen problems. All are fixed with tests (CHANGELOG, 16 Dec 2026). The fixes of the fourth round were not reviewed again.
+
+Known limits of the new parts: outcome messages arrive about 25 minutes after a release (Yahoo's futures data is about 10 minutes behind). A private (`MY_TICKERS`-only) message that Telegram refuses is not kept for later. Core PPI is taken as final demand less foods and energy (not checkable against the BLS page, which refuses scripts).
+
+The rest of this file describes the 18 Nov 2026 release, still live.
+
 
 "Verified" below means seen working in a live run or proven by a test result named here. Everything else is marked unverified.
 
@@ -18,9 +41,7 @@ GitHub Actions (this public repo, Python 3.11, ubuntu-24.04) + repo as database 
 | EDGAR feed paging | **Verified live** | Diagnostics 18 Nov: `paging ... OK` |
 | Form 144 sell notices, 13D/13G watchlist stakes | Tests only | no live alert observed since the changes |
 | Fear & Greed level change | Tests only | |
-| Trading halts T1/H10 | Live runs green; tests | halts runs 05:38 and 05:49 UTC read the feed; 06:17 UTC was bot-checked twice and reported it (see limitations). Market was closed: no live halt alert since the changes |
-| Market-wide circuit breakers | **Unverified** (tests only) | none since March 2020; the feed layout is unknown, the handler does not depend on it |
-| Halts history `data/halts.csv` | **Unverified** | created by the first new halt; none yet |
+| Trading halts T1/H10, market-wide circuit breakers | **Removed 16 Dec 2026** (code on branch `congress-upgrade`, live until it is merged) | Kiian found them no help. `data/halts.csv` (568 rows) stays as history |
 | Congress filings (House) | Live runs green; parser verified on 411 real filings | congress runs 05:51 and 06:21 UTC (kicked by Kick.gs), nothing new to send |
 | Congress options labels, `asset_type` column | Verified on real filings (replay); header upgrade verified live | `data/congress_trades.csv` header has `asset_type`, rows byte-identical |
 | Trump 278-T | Live run green | manual run 06:32 UTC, nothing new |

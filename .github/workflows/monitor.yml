@@ -48,6 +48,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+          # Kiian's holdings and watchlist, comma separated (16 Dec 2026):
+          # insider buys and big proposed sales in these always count as
+          # names that matter. Private: never printed or stored in the clear.
+          MY_TICKERS: ${{ secrets.MY_TICKERS }}
         run: python monitor.py
 
       - name: Commit state

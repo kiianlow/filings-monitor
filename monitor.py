@@ -7,7 +7,7 @@ sends filtered alerts to Telegram, and keeps its state in the repo.
 
 Watches: Form 4 (insider buys), Form 144 (proposed sales), Schedule 13D/13G
 (5% stakes) and the CNN Fear and Greed level. It is also the shared library
-for halts.py, congress.py, trump.py, earnings.py and events.py: message
+for congress.py, trump.py, earnings.py and events.py: message
 formatting, Telegram delivery, state helpers and the heartbeat live here.
 
 Run modes:
@@ -25,12 +25,18 @@ import csv
 import json
 import time
 import sys
+import base64
+import hashlib
+import hmac
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
+from html import unescape as html_unescape
 from xml.etree import ElementTree as ET
 
 import requests
+
+from names_seed import SP500_SEED, NDX_SEED
 
 # ---------------------------------------------------------------
 # Configuration
@@ -40,6 +46,8 @@ TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", "")
 FINNHUB_KEY = os.environ.get("FINNHUB_KEY", "")
+# Optional, for outcomes.py (16 Dec 2026). Named here so scrub() knows it.
+BLS_API_KEY = os.environ.get("BLS_API_KEY", "")
 
 # Prefixed to every outbound message. All bots post to one channel and
 # every post shows as "SCOUT", so this is the only source attribution.
@@ -78,9 +86,10 @@ MIN_MARKET_CAP = 300_000_000
 
 # Form 144 sell notices are very common and mostly routine.
 # Raised from 5M on 25 Sep 2026. At 5M, 57 notices a week would have buzzed
-# (about 8 a day). At 25M it is about 2 a day and still catches the ones that
-# matter: Broadcom 225M, CrowdStrike 125M, GitLab 104M, Snowflake 66M.
-FORM144_MIN_VALUE = 25_000_000
+# (about 8 a day). At 25M it was about 2 a day (100 in 16 Nov-15 Dec 2026).
+# Raised to 100M on 16 Dec 2026 by Kiian ("proposed sales only at $100M and
+# up"), and only in names that matter (see "Names that matter" below).
+FORM144_MIN_VALUE = 100_000_000
 
 # ---- 13D / 13G stake disclosures ----
 # These are the only filings in the system with a real timing gap. A stake
@@ -164,7 +173,8 @@ NOTABLE_FILERS = [
     "jana partners", "engine capital", "engaged capital", "sachem head",
     "corvex", "glenview capital", "marcato capital", "legion partners",
     # Well-known managers
-    "greenlight capital", "einhorn", "appaloosa", "tepper", "baupost",
+    "greenlight capital", "einhorn", "appaloosa", "tepper david",
+    "david tepper", "baupost",
     "klarman", "scion asset", "burry", "duquesne", "druckenmiller",
     "soros fund", "tiger global", "coatue", "lone pine capital",
     "viking global", "pointstate", "altimeter capital", "himalaya capital",
@@ -187,6 +197,9 @@ NOTABLE_FILERS = [
 # Hsun). Bare surnames like "walton", "koch" and "lone pine" were replaced
 # with full names because notable_in_text scans an entire filing page, where
 # a bare word can be an address or a passing mention.
+# "tepper" went the same way on 16 Dec 2026: it also matched "Goldman Tepper
+# Leslie", an insider at another company, whose $14K and $0 buys went out at
+# HIGH. David Tepper's fund is still covered by "appaloosa".
 _NOTABLE_FILER_RE = re.compile(
     r"\b(" + "|".join(re.escape(n) for n in NOTABLE_FILERS) + r")\b")
 
@@ -216,6 +229,152 @@ def notable_in_text(text):
         return ""
     m = _NOTABLE_FILER_RE.search(_norm_person(re.sub(r"<[^>]+>", " ", text)))
     return m.group(1) if m else ""
+
+
+# ---------------------------------------------------------------
+# Names that matter (16 Dec 2026)
+# ---------------------------------------------------------------
+#
+# Kiian, 16 Dec 2026: insider buys, clusters and proposed sales kept
+# reaching him for names "nobody cares about" (PDD, CMP, a Gladstone fund),
+# while turning the list down to the Nasdaq-100 alone would lose famous S&P
+# 500 names. So a stock now reaches Telegram only if it is
+#   - in the S&P 500 or the Nasdaq-100 (public lists, refreshed monthly
+#     into state/index_members.json; names_seed.py until the first refresh),
+#   - one of the big US-listed foreign names in FOREIGN_NAMES below,
+#   - or in MY_TICKERS, a GitHub secret with his holdings and watchlist,
+# or the filer is on NOTABLE_FILERS (any company). The size rules still
+# apply on top. Anything that fails this test is still written to
+# data/alerts.csv at LOW, like any other alert that stays off the phone.
+# 13D/13G stakes are not affected (they were already famous filers only).
+#
+# The repo is public. MY_TICKERS is never written to code, state or logs,
+# and an alert sent only because a stock is on it is logged at LOW, so the
+# public alerts.csv cannot be used to work out his list.
+
+def ticker_key(ticker):
+    """One spelling per share class: 'BF.B', 'BF/B', 'BF-B' and 'bfb' all
+    become 'BFB', so the lists match whatever form a filing uses."""
+    return re.sub(r"[^A-Z0-9]", "", str(ticker or "").upper())
+
+
+def parse_symbols(raw):
+    """MY_TICKERS as given in the secret: comma, semicolon, space or line
+    separated, any case. Returns the symbols as written, upper case, with a
+    share-class separator kept ('BF.B'), for lookups and messages."""
+    out = set()
+    for part in re.split(r"[,;\s]+", str(raw or "")):
+        sym = re.sub(r"[^A-Z0-9./\-]", "", part.upper()).strip("./-")
+        if sym:
+            out.add(sym)
+    return frozenset(out)
+
+
+def parse_tickers(raw):
+    """The same list as ticker_key() values, for matching filings."""
+    return frozenset(k for k in (ticker_key(s) for s in parse_symbols(raw)) if k)
+
+
+MY_TICKERS = parse_tickers(os.environ.get("MY_TICKERS", ""))
+
+# Sealed state (16 Dec 2026, after review). What outcomes.py must remember
+# about MY_TICKERS stocks (their earnings schedule and what was sent) is
+# kept in its public state file encrypted: HMAC-SHA256 as the keystream,
+# then an HMAC tag (standard library only). The key comes from MY_TICKERS
+# and the Telegram token together, so a guessed list of tickers is not
+# enough to check against it. The text is padded to a multiple of SEAL_PAD
+# bytes so its length says little. (The filings monitor stores nothing
+# about those stocks: see private_cluster_due.)
+SEAL_PAD = 2048
+
+
+def secret_key(label, tickers=None):
+    """32 bytes for one sealed field. Changes when MY_TICKERS or the
+    Telegram token changes; the field is then rebuilt from scratch."""
+    names = ",".join(sorted(MY_TICKERS if tickers is None else tickers))
+    return hashlib.sha256(f"filings-monitor {label} v2|{names}|{TELEGRAM_TOKEN}"
+                          .encode()).digest()
+
+
+def _keystream(key, nonce, n):
+    out, block = b"", 0
+    while len(out) < n:
+        out += hmac.new(key, nonce + block.to_bytes(4, "big"), hashlib.sha256).digest()
+        block += 1
+    return out[:n]
+
+
+def seal(obj, key):
+    """Base64 text for a public state file; see 'Sealed state' above."""
+    enc = hmac.new(key, b"enc", hashlib.sha256).digest()
+    mac = hmac.new(key, b"mac", hashlib.sha256).digest()
+    plain = json.dumps(obj, sort_keys=True).encode()
+    plain += b" " * (-len(plain) % SEAL_PAD)
+    nonce = os.urandom(16)
+    ct = bytes(a ^ b for a, b in zip(plain, _keystream(enc, nonce, len(plain))))
+    tag = hmac.new(mac, nonce + ct, hashlib.sha256).digest()
+    return base64.b64encode(nonce + ct + tag).decode()
+
+
+def unseal(text, key):
+    """The sealed object, or None if missing, damaged or another key."""
+    if not text:
+        return None
+    try:
+        raw = base64.b64decode(str(text), validate=True)
+    except (ValueError, TypeError):
+        return None
+    if len(raw) < 48:
+        return None
+    nonce, ct, tag = raw[:16], raw[16:-32], raw[-32:]
+    enc = hmac.new(key, b"enc", hashlib.sha256).digest()
+    mac = hmac.new(key, b"mac", hashlib.sha256).digest()
+    if not hmac.compare_digest(tag, hmac.new(mac, nonce + ct, hashlib.sha256).digest()):
+        return None
+    plain = bytes(a ^ b for a, b in zip(ct, _keystream(enc, nonce, len(ct))))
+    try:
+        return json.loads(plain)
+    except ValueError:
+        return None
+
+# Big foreign companies listed in the US (shares or ADRs) that are in
+# neither index. Chosen 16 Dec 2026: roughly the largest by market value
+# (about $40B and up). Many foreign issuers file no Form 4 at all, but some
+# do, and a few file Form 144s. A smaller foreign name that matters to Kiian
+# belongs in MY_TICKERS, which is private. Over-the-counter names are left
+# out on purpose. ASML, ARM, MELI, SHOP and PDD are Nasdaq-100 members in
+# Dec 2026 and are repeated here so a change in the index does not drop them.
+FOREIGN_NAMES = (
+    # Asia
+    "TSM", "BABA", "PDD", "JD", "BIDU", "NTES", "TCOM", "TM", "SONY",
+    "MUFG", "SMFG", "HDB", "IBN", "INFY",
+    # Europe
+    "ASML", "ARM", "SAP", "NVO", "AZN", "NVS", "SNY", "GSK", "SHEL", "BP",
+    "TTE", "UL", "DEO", "BUD", "HSBC", "UBS", "SAN", "ING", "RACE", "SPOT",
+    # Canada
+    "SHOP", "RY", "TD", "BMO", "BNS", "ENB", "CNQ", "CP", "CNI",
+    # Latin America and Australia
+    "MELI", "NU", "ITUB", "VALE", "PBR", "BHP", "RIO",
+)
+
+# Monthly refresh of the two index lists, see refresh_index_members().
+INDEX_REFRESH_DAYS = 30
+INDEX_RETRY_HOURS = 6         # after a failed refresh, not every 5 minutes
+SP500_MIN = 480               # fewer rows means the page changed, keep the old
+NDX_MIN = 95                  # the same for the Nasdaq-100 (100 or 101 rows)
+SP500_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
+# Wikipedia's Nasdaq-100 article lost its member table in 2026; Nasdaq's
+# own list answers the same plain request earnings.py already makes.
+NDX_URL = "https://api.nasdaq.com/api/quote/list-type/nasdaq100"
+# A plain description of this bot, never the SEC_USER_AGENT (which carries
+# a real name and email and is meant for the SEC only).
+LIST_USER_AGENT = "filings-monitor/1.0 (monthly index list refresh)"
+BROWSER_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                   "AppleWebKit/537.36 (KHTML, like Gecko) "
+                   "Chrome/126.0.0.0 Safari/537.36"),
+    "Accept": "application/json, text/plain, */*",
+}
 
 
 FORMS = ["4", "144"] + (["SC 13D", "SC 13G"] if STAKES_ENABLED else [])
@@ -314,6 +473,8 @@ HEALTH_FILE = STATE_DIR / "health.json"
 FIRST_SEEN_FILE = STATE_DIR / "first_seen.json"
 ALERTS_CSV = DATA_DIR / "alerts.csv"
 BUYS_CSV = DATA_DIR / "buys.csv"
+# S&P 500 and Nasdaq-100 members, refreshed monthly (16 Dec 2026).
+INDEX_FILE = STATE_DIR / "index_members.json"
 
 ALERTS_HEADER = ["timestamp", "type", "ticker", "company", "headline",
                  "value_usd", "lag_days", "link", "priority"]
@@ -339,10 +500,12 @@ def scrub(text):
     was standing between a network error and a leaked token.
     """
     s = str(text)
-    for secret in (TELEGRAM_TOKEN, FINNHUB_KEY):
+    for secret in (TELEGRAM_TOKEN, FINNHUB_KEY, BLS_API_KEY):
         if secret:
             s = s.replace(secret, "***")
     s = re.sub(r"/bot\d+:[A-Za-z0-9_-]+", "/bot***", s)
+    # The BLS key travels in a JSON body as "registrationkey" (16 Dec 2026).
+    s = re.sub(r"\b(registrationkey)[\"':=\s]+[^\s,'\"}&]+", r"\1=***", s, flags=re.I)
     return re.sub(r"\b(token|key|apikey)=[^&\s'\"]+", r"\1=***", s, flags=re.I)
 
 
@@ -652,7 +815,7 @@ def link_html(url, text):
 
 
 def card(title, rows, tag="", sub="", do="", note="", link="",
-         link_text="Open", wrap=True):
+         link_text="Open", wrap=True, why=""):
     head = f"<b>{esc(title)}</b>"
     if tag:
         head += f"{DOT}{esc(tag)}"
@@ -663,6 +826,10 @@ def card(title, rows, tag="", sub="", do="", note="", link="",
     if body:
         out.append(f'<pre><code class="language-{BOX_LANG}">{esc(body)}'
                    "</code></pre>")
+    if why:
+        # "Why it matters" (16 Dec 2026), insider buys only, when there is
+        # something to say. Same bold-label form as the Do line.
+        out.append(f"<b>Why:</b> {esc(why)}")
     if do:
         out.append(f"<b>Do:</b> {esc(do)}")
     if note:
@@ -670,6 +837,23 @@ def card(title, rows, tag="", sub="", do="", note="", link="",
     if link:
         out.append(link_html(link, link_text))
     return "\n".join(out)
+
+
+def short_message(title, lines):
+    """
+    The short form Kiian asked for on 16 Dec 2026, for Fear & Greed, event
+    outcomes and earnings results: a bold title, a blank line, then a few
+    plain lines. No block, no note, no link. Used instead of card() where
+    he wants only the fact:
+
+        <b>FEAR & GREED</b>
+
+        Extreme Fear -> Fear
+
+    telegram() still adds the CONGRESS header and the bank tag.
+    """
+    body = "\n".join(esc(ln) for ln in lines if ln)
+    return f"<b>{esc(title)}</b>\n\n{body}" if body else f"<b>{esc(title)}</b>"
 
 
 def priority_tag(priority, watchlist=False):
@@ -769,11 +953,12 @@ def fetch(url, tries=3, is_sec=True, extra_headers=None):
 TELEGRAM_TRIES = 3
 OUTBOX_MAX = 50               # messages kept per module
 OUTBOX_MAX_AGE_H = 48         # older than this is dropped, it is no longer news
-OUTBOX_MODULES = ("monitor", "halts", "congress", "trump", "earnings", "events")
+# "halts" left on 16 Dec 2026 when Kiian removed the trading halts module.
+OUTBOX_MODULES = ("monitor", "congress", "trump", "earnings", "events", "outcomes")
 SGT = timezone(timedelta(hours=8))
 
 # Which module's outbox to use. Worked out from the script that was started
-# (halts.py -> "halts"). Tests set it directly.
+# (congress.py -> "congress"). Tests set it directly.
 OUTBOX_NAME = None
 # The heartbeat workflow is read-only and never commits state, so an outbox
 # written there would simply vanish. heartbeat() turns this off.
@@ -837,8 +1022,10 @@ def _send_once(text, plain=False):
     return False, False, 0, detail
 
 
-def _deliver(text):
-    """Try to send, with retries. True only if Telegram accepted it."""
+def _deliver(text, quiet=False):
+    """Try to send, with retries. True only if Telegram accepted it.
+    quiet=True (a private message) logs nothing: in the public log even a
+    failed attempt would show that a private message was being sent."""
     global _telegram_down
     if _telegram_down:
         return False
@@ -847,22 +1034,28 @@ def _deliver(text):
         ok, retryable, pause, detail = _send_once(text)
         if ok:
             return True
-        log(f"  telegram attempt {attempt}/{TELEGRAM_TRIES} failed: {detail}")
+        if not quiet:
+            log(f"  telegram attempt {attempt}/{TELEGRAM_TRIES} failed: {detail}")
         if not retryable:
             # Telegram refused this message. If the reason is HTML it cannot
             # parse, the plain text is worth more than nothing at all.
             if "HTTP 400" in detail and "parse" in detail.lower():
                 if _send_once(_plain(text), plain=True)[0]:
-                    log("  sent as plain text instead")
+                    if not quiet:
+                        log("  sent as plain text instead")
                     return True
             # Wrong token, bot removed from the channel, and so on. Every
-            # other message in this run would fail the same way.
-            _telegram_down = True
+            # other message in this run would fail the same way. Not set by
+            # a private message (review 4, 16 Dec 2026): the next public
+            # send would then log differently and point at it.
+            if not quiet:
+                _telegram_down = True
             return False
         if attempt < TELEGRAM_TRIES:
             time.sleep(min(pause or wait, 30))
             wait *= 2
-    _telegram_down = True
+    if not quiet:
+        _telegram_down = True
     return False
 
 
@@ -917,7 +1110,7 @@ def flush_outbox():
     return sent
 
 
-def telegram(text, silent=True):
+def telegram(text, silent=True, outbox=True):
     """
     Single choke point for every outbound message.
 
@@ -928,16 +1121,26 @@ def telegram(text, silent=True):
     Returns True if the message was delivered, or was saved to the outbox
     for a later run. False means it is lost: Telegram is not configured, or
     this is the read-only heartbeat run, which has no outbox.
+
+    outbox=False (16 Dec 2026): never park this message in the outbox file.
+    State is committed to a public repo, and an earnings result names a
+    stock from the private MY_TICKERS list. The caller gets False on a
+    failure and tries again on its next run instead.
     """
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        if not outbox:
+            # A private message (it names a MY_TICKERS stock) is never
+            # printed, and nothing is logged: an unlisted name leaves no
+            # line either. The Actions log is public. Review, 16 Dec 2026.
+            return False
         log("  telegram not configured, printing instead")
         print(text)
         return False
     text = with_preview_head(f"{SOURCE_TAG} {text}")
-    if _deliver(text):
+    if _deliver(text, quiet=not outbox):
         time.sleep(0.35)
         return True
-    if OUTBOX_ENABLED:
+    if OUTBOX_ENABLED and outbox:
         _outbox_add(text)
         return True
     return False
@@ -976,7 +1179,9 @@ def send_alert(kind, ticker, company, headline, value, lag, link, message,
                priority="HIGH"):
     """
     Everything is logged to the CSV. Only alerts at or above
-    ALERT_MIN_PRIORITY are pushed to Telegram.
+    ALERT_MIN_PRIORITY are pushed to Telegram. An alert that goes out only
+    because its stock is on MY_TICKERS is logged here at LOW and sent with
+    push_private() (16 Dec 2026).
     """
     global alerts_sent
     append_csv(ALERTS_CSV, [
@@ -1426,13 +1631,292 @@ def name_to_ticker(name, refresh=False):
     return clean_ticker(_name_index.get(norm_company(name), ""))
 
 
+# ---------------------------------------------------------------
+# Index member lists (16 Dec 2026), see "Names that matter" above
+# ---------------------------------------------------------------
+
+def _cell_text(cell):
+    return html_unescape(re.sub(r"<[^>]+>", "", cell)).strip()
+
+
+def parse_sp500(page):
+    """Symbols from the constituents table of Wikipedia's S&P 500 list.
+    The column is found by its heading, so a reordered table still reads.
+    Returns [] if the table is not there."""
+    m = re.search(r'<table[^>]*id="constituents"[^>]*>(.*?)</table>',
+                  str(page or ""), re.S)
+    if not m:
+        return []
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(1), re.S)
+    if not rows:
+        return []
+    head = [_cell_text(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", rows[0], re.S)]
+    col = head.index("Symbol") if "Symbol" in head else 0
+    out = []
+    for row in rows[1:]:
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        if len(cells) > col:
+            sym = _cell_text(cells[col]).upper()
+            if re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", sym):
+                out.append(sym)
+    return out
+
+
+def parse_ndx(obj):
+    """Symbols from Nasdaq's Nasdaq-100 list (JSON). [] if not that shape."""
+    try:
+        rows = obj["data"]["data"]["rows"]
+        return [str(r["symbol"]).strip().upper() for r in rows
+                if str(r.get("symbol") or "").strip()]
+    except (KeyError, TypeError, AttributeError):
+        return []
+
+
+def fetch_sp500():
+    """Today's S&P 500 symbols, or None if the page could not be read."""
+    try:
+        r = session.get(SP500_URL, timeout=30,
+                        headers={"User-Agent": LIST_USER_AGENT})
+    except requests.RequestException as e:
+        log(f"index list: S&P 500 page unreachable ({type(e).__name__})")
+        return None
+    if r.status_code != 200:
+        log(f"index list: S&P 500 page HTTP {r.status_code}")
+        return None
+    return parse_sp500(r.text)
+
+
+def fetch_ndx():
+    """Today's Nasdaq-100 symbols, or None if Nasdaq could not be read."""
+    try:
+        r = session.get(NDX_URL, timeout=30, headers=BROWSER_HEADERS)
+    except requests.RequestException as e:
+        log(f"index list: Nasdaq-100 list unreachable ({type(e).__name__})")
+        return None
+    if r.status_code != 200:
+        log(f"index list: Nasdaq-100 list HTTP {r.status_code}")
+        return None
+    try:
+        return parse_ndx(r.json())
+    except ValueError:
+        log("index list: Nasdaq-100 list was not JSON")
+        return None
+
+
+def index_lists():
+    """{'sp500': [...], 'ndx': [...]}: the saved lists, or the seed copies
+    in names_seed.py for any list the file does not hold."""
+    st = load_json(INDEX_FILE, {})
+    st = st if isinstance(st, dict) else {}
+    out = {}
+    for key, seed in (("sp500", SP500_SEED), ("ndx", NDX_SEED)):
+        got = st.get(key)
+        ok = isinstance(got, list) and all(isinstance(x, str) for x in got) and got
+        out[key] = list(got) if ok else list(seed)
+    return out
+
+
+def refresh_index_members():
+    """
+    Read both index lists again, once every INDEX_REFRESH_DAYS. Each list
+    is replaced only by a fresh copy of plausible size; a failed or short
+    read keeps the last good list (the seed before the first refresh) and
+    is recorded, so the heartbeat reports it after three failures in a row.
+    After a failure it tries again in INDEX_RETRY_HOURS, not every run.
+    Returns True when both lists were refreshed.
+    """
+    if not due("index_members", INDEX_REFRESH_DAYS * 24 * 60, mark=False):
+        return False
+    if not due("index_members_try", INDEX_RETRY_HOURS * 60):
+        return False
+    lists = index_lists()
+    fresh, problems = dict(lists), []
+    for key, fetcher, minimum in (("sp500", fetch_sp500, SP500_MIN),
+                                  ("ndx", fetch_ndx, NDX_MIN)):
+        try:
+            got = fetcher()
+        except Exception as e:                 # never take the run down
+            got = None
+            log(f"index list: {key} failed ({type(e).__name__})")
+        if not got:
+            problems.append(f"{key} unreadable")
+        elif len(got) < minimum:
+            problems.append(f"{key} only {len(got)} rows")
+        else:
+            fresh[key] = got
+    if fresh != lists:
+        fresh["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        save_json(INDEX_FILE, fresh)
+        log(f"index list: S&P 500 {len(fresh['sp500'])}, "
+            f"Nasdaq-100 {len(fresh['ndx'])}")
+    if problems:
+        record_error("index_members", "; ".join(problems))
+        return False
+    mark_done("index_members")
+    clear_error("index_members")
+    return True
+
+
+def public_names():
+    """ticker_key() of every name that matters except MY_TICKERS."""
+    lists = index_lists()
+    return {ticker_key(t) for t in
+            lists["sp500"] + lists["ndx"] + list(FOREIGN_NAMES)} - {""}
+
+
+def name_reach(ticker, names=None):
+    """'public' if the stock is on a public list, 'private' if only on
+    MY_TICKERS, '' if it is a name nobody follows."""
+    key = ticker_key(ticker)
+    if not key:
+        return ""
+    if key in (public_names() if names is None else names):
+        return "public"
+    return "private" if key in MY_TICKERS else ""
+
+
+# ---------------------------------------------------------------
+# Why it matters (16 Dec 2026)
+# ---------------------------------------------------------------
+#
+# Kiian asked for one short line on insider buy alerts saying why the buy
+# matters, only when there is something to say. Up to two reasons, one line:
+#   First insider buy here in N months     no other buy of the stock in buys.csv
+#   Biggest insider buy here in N months   bigger than every other one there
+#   Stock 34% below its 52-week high       from Nasdaq's quote summary
+# N is the history buys.csv really holds, up to WHY_LOOKBACK_DAYS: the file
+# keeps 180 days but only started on 28 Aug 2026, so nothing claims "6
+# months" before it has them, and nothing is claimed with under
+# WHY_MIN_MONTHS of history.
+#
+# The 52-week figures come from Nasdaq, not Yahoo. On 16 Dec 2026 Yahoo's
+# chart endpoint answered plain requests (and curl) with HTTP 429 "Edge: Too
+# Many Requests"; only a browser imitation (curl_cffi, which yfinance uses)
+# got through. The filings monitor runs every 5 minutes and should not
+# depend on that. Nasdaq's quote summary answers a plain request and is the
+# host earnings.py already reads from GitHub.
+WHY_LOOKBACK_DAYS = 180       # buys.csv is pruned to 180 days
+WHY_MIN_MONTHS = 2            # less history than this: say nothing about firsts
+WHY_DRAWDOWN_PCT = 30         # "Stock 34% below its 52-week high" at 30% or more
+QUOTE_URL = "https://api.nasdaq.com/api/quote/{symbol}/summary?assetclass=stocks"
+
+
+def _price(text):
+    try:
+        return float(str(text).replace("$", "").replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_quote(obj):
+    """(previous close, 52-week high) from Nasdaq's quote summary, or None."""
+    try:
+        s = obj["data"]["summaryData"]
+        close = _price(s["PreviousClose"]["value"])
+        high = _price(str(s["FiftTwoWeekHighLow"]["value"]).split("/")[0])
+    except (KeyError, TypeError, AttributeError):
+        return None
+    if not close or not high or close <= 0 or high <= 0:
+        return None
+    return close, high
+
+
+def fetch_quote(ticker, quiet=False):
+    """
+    (previous close, 52-week high) for a ticker, or None. Never logs the
+    ticker: an alert can be for a stock on the private MY_TICKERS list and
+    the Actions logs of this repo are public. quiet=True (a MY_TICKERS
+    alert) logs nothing at all, so no line ties the run to a private send.
+    """
+    symbol = re.sub(r"[/\-]", ".", clean_ticker(ticker))
+    if not symbol:
+        return None
+    url = QUOTE_URL.format(symbol=requests.utils.quote(symbol, safe="."))
+    try:
+        r = session.get(url, timeout=20, headers=BROWSER_HEADERS)
+        if r.status_code != 200:
+            if not quiet:
+                log(f"why line: quote HTTP {r.status_code}")
+            return None
+        return parse_quote(r.json())
+    except (requests.RequestException, ValueError) as e:
+        if not quiet:
+            log(f"why line: quote unavailable ({type(e).__name__})")
+        return None
+
+
+def _when(row, *keys):
+    for key in keys:
+        try:
+            d = datetime.fromisoformat(str(row.get(key) or "")[:25])
+        except ValueError:
+            continue
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    return None
+
+
+def buy_history_reason(ticker, accession, value):
+    """'First insider buy here in N months', 'Biggest ...', or ''."""
+    if not ticker or not BUYS_CSV.exists():
+        return ""
+    with BUYS_CSV.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    logged = [d for d in (_when(r, "timestamp") for r in rows) if d]
+    if not logged:
+        return ""
+    now = datetime.now(timezone.utc)
+    covered = min(WHY_LOOKBACK_DAYS, (now - min(logged)).days)
+    months = covered // 30
+    if months < WHY_MIN_MONTHS:
+        return ""
+    cutoff = now - timedelta(days=months * 30)
+    key = ticker_key(ticker)
+    others = []
+    for r in rows:
+        if ticker_key(clean_ticker(r.get("ticker"))) != key:
+            continue
+        if r.get("accession") == accession:
+            continue                           # this filing itself
+        d = _when(r, "trade_date", "timestamp")
+        if d is None or d < cutoff:
+            continue
+        try:
+            others.append(float(r.get("value_usd") or 0))
+        except ValueError:
+            others.append(0.0)
+    if not others:
+        return f"First insider buy here in {months} months"
+    if value > max(others):
+        return f"Biggest insider buy here in {months} months"
+    return ""
+
+
+def drawdown_reason(ticker, quiet=False):
+    """'Stock 34% below its 52-week high' at WHY_DRAWDOWN_PCT or more."""
+    q = fetch_quote(ticker, quiet=quiet)
+    if not q:
+        return ""
+    close, high = q
+    pct = (1 - close / high) * 100
+    # int(), not round(): the number shown is never under the threshold.
+    return f"Stock {int(pct)}% below its 52-week high" if pct >= WHY_DRAWDOWN_PCT else ""
+
+
+def why_it_matters(ticker, accession, value, quiet=False):
+    """One short line, or '' when there is nothing to say."""
+    parts = [p for p in (buy_history_reason(ticker, accession, value),
+                         drawdown_reason(ticker, quiet=quiet)) if p]
+    return ". ".join(parts) + "." if parts else ""
+
+
 CLUSTER_STATE_FILE = STATE_DIR / "cluster_alerts.json"
 
 
 def cluster_should_alert(ticker, insiders):
     """
     True if this cluster is new, or has grown enough to be worth a second
-    alert. Records the alert when it returns True.
+    alert. Records the alert when it returns True. Public names only: a
+    MY_TICKERS cluster uses private_cluster_due() and stores nothing.
     """
     st = load_json(CLUSTER_STATE_FILE, {})
     now = datetime.now(timezone.utc)
@@ -1460,6 +1944,105 @@ def cluster_should_alert(ticker, insiders):
             pass
     save_json(CLUSTER_STATE_FILE, keep)
     return True
+
+
+def private_cluster_due(ticker, insiders, accession, trade_date):
+    """
+    The cluster cooldown for a stock that is on MY_TICKERS only, worked out
+    from public files instead of stored (review 2, 16 Dec 2026: a sealed
+    copy re-sealed every run grew the repo by about 225 MB a year). Call it
+    before this buy's own LOW row is written. Mirrors cluster_should_alert:
+
+    - Every cluster buy leaves an INSIDER_CLUSTER row in alerts.csv, the
+      silenced ones too. Replayed over the whole file, a row is an alert
+      when no earlier alert falls in the CLUSTER_COOLDOWN_DAYS before it
+      (review 3). Due when the last alert is that old.
+    - Inside the cooldown, due once when the cluster reaches
+      CLUSTER_BIG_MILESTONE insiders: the count at the last alert was
+      under it and no later row reached it. Counts are rebuilt from
+      buys.csv as cluster_check made them, each row's window running from
+      its own trade date (review 4).
+
+    A failure here returns False quietly: it must never cost the filing its
+    public LOW row or add a log line an unlisted name would not have.
+    """
+    try:
+        return _private_cluster_due(ticker, insiders)
+    except Exception:
+        return False
+
+
+def _private_cluster_due(ticker, insiders):
+    now = datetime.now(timezone.utc)
+    cooldown = timedelta(days=CLUSTER_COOLDOWN_DAYS)
+    key = ticker_key(ticker)
+    rows = []                                   # (logged, accession)
+    if ALERTS_CSV.exists():
+        with ALERTS_CSV.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("type") != "INSIDER_CLUSTER" or ticker_key(r.get("ticker")) != key:
+                    continue
+                d = _when(r, "timestamp")
+                acc = re.search(r"(\d{10}-\d{2}-\d{6})", r.get("link") or "")
+                if d:
+                    rows.append((d, acc.group(1) if acc else ""))
+    rows.sort()
+    last = None
+    for i, (d, _) in enumerate(rows):
+        if last is None or d - rows[last][0] >= cooldown:
+            last = i
+    if last is None or now - rows[last][0] >= cooldown:
+        return True
+    if insiders < CLUSTER_BIG_MILESTONE:
+        return False
+
+    # In file order: both files are append-only, and several filings of one
+    # cluster are often handled within the same second, so the order of the
+    # rows, not their timestamps, says which buys came first.
+    buys = []                                   # (logged, trade date, insider)
+    where = {}                                  # accession -> its position
+    if BUYS_CSV.exists():
+        with BUYS_CSV.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if clean_ticker(r.get("ticker")) != ticker:
+                    continue
+                try:
+                    td = datetime.strptime(str(r.get("trade_date"))[:10], "%Y-%m-%d").date()
+                except ValueError:
+                    continue
+                where[r.get("accession", "")] = len(buys)
+                buys.append((_when(r, "timestamp"), td, r.get("insider", "")))
+
+    def count_at(logged, acc):
+        """Insiders cluster_check counted when this row was written: the
+        buys up to this filing's own, within the window of its trade date.
+        By time only if the filing's buy row was pruned."""
+        if acc in where:
+            seen = buys[:where[acc] + 1]
+            td = buys[where[acc]][1]
+        else:
+            seen = [b for b in buys if b[0] and b[0] <= logged]
+            td = logged.date()
+        cutoff = td - timedelta(days=CLUSTER_WINDOW_DAYS)
+        return len({b[2] for b in seen if b[1] >= cutoff})
+
+    if count_at(*rows[last]) >= CLUSTER_BIG_MILESTONE:
+        return False
+    return not any(count_at(*rows[j]) >= CLUSTER_BIG_MILESTONE
+                   for j in range(last + 1, len(rows)))
+
+
+def push_private(text, priority):
+    """
+    Send an alert that reaches the phone only because its stock is on
+    MY_TICKERS (review, 16 Dec 2026). Nothing public may differ from a name
+    nobody follows: no CSV row beyond the LOW one already written, never
+    the outbox (a failed send is lost, on purpose), not counted in the run
+    total that the public log prints, never printed.
+    """
+    if PRIORITY_RANK.get(priority, 1) < PRIORITY_RANK[ALERT_MIN_PRIORITY]:
+        return False
+    return telegram(text, outbox=False)
 
 
 def cluster_check(ticker, trade_date):
@@ -1599,10 +2182,31 @@ def handle_form4(item):
         if cap is not None and cap < MIN_MARKET_CAP:
             return False
 
+    # Names that matter (16 Dec 2026, Kiian): a famous filer counts in any
+    # company; otherwise the stock must be on a list. A name nobody follows
+    # is logged at LOW and does not start a cluster cooldown, so the record
+    # stays complete for later review.
+    reach = "public" if notable else name_reach(ticker)
+    private = reach == "private"
+    # Worked out before this buy's own row is written (it reads alerts.csv).
+    private_cluster_ok = (private and cluster_ok
+                          and private_cluster_due(ticker, cluster["insiders"],
+                                                  item["accession"], trade_date))
+    if reach != "public":
+        # The public record of a MY_TICKERS stock is exactly that of a name
+        # nobody follows: a LOW row for every buy, no cluster cooldown in
+        # plain text (review, 16 Dec 2026).
+        send_alert("INSIDER_CLUSTER" if cluster_ok else "INSIDER_BUY",
+                   ticker, company, f"{insider} {money(value)}", value, lag,
+                   item["link"], "", "LOW")
+        if not reach:
+            return False
+
     # Start the cooldown clock only now, when an alert is really going out.
     # It used to start before the market cap check above, so a cluster that
     # check then dropped still silenced the next seven days.
-    if cluster_ok and not cluster_should_alert(ticker, cluster["insiders"]):
+    if cluster_ok and not (private_cluster_ok if private else
+                           cluster_should_alert(ticker, cluster["insiders"])):
         # Already alerted this cluster recently and it has not grown enough.
         # The buy is still logged to buys.csv above.
         cluster_ok = False
@@ -1646,13 +2250,19 @@ def handle_form4(item):
                  ("Together", money(cluster["total"]))]
     sub = (f"{company}{DOT}{cluster['insiders']} insiders buying"
            if cluster["fires"] else f"{company}{DOT}open-market buy")
+    # Only for alerts that reach the phone: the quote is a web request.
+    sends = PRIORITY_RANK.get(priority, 1) >= PRIORITY_RANK[ALERT_MIN_PRIORITY]
+    why = (why_it_matters(ticker, item["accession"], value, quiet=private)
+           if sends else "")
     text = card(f"{kind}{DOT}{ticker}" if ticker else kind, rows,
-                tag=priority_tag(priority, notable), sub=sub,
+                tag=priority_tag(priority, notable), sub=sub, why=why,
                 note=("Pre-scheduled 10b5-1 plan: not a conviction signal."
                       if planned else "Bought on the open market with "
                                       "their own money."),
                 link=item["link"], link_text="Open SEC filing")
 
+    if private:
+        return push_private(text, priority)
     return send_alert(
         "INSIDER_CLUSTER" if cluster["fires"] else "INSIDER_BUY",
         ticker, company, f"{insider} {money(value)}", value, lag,
@@ -1685,9 +2295,13 @@ def handle_form144(item):
 
     if not units and not value:
         return False
-    priority = "MEDIUM" if value >= FORM144_MIN_VALUE else "LOW"
+    # 16 Dec 2026 (Kiian): $100M and up, and only in names that matter (or
+    # a famous seller, any company). Logged at LOW otherwise.
+    reach = "public" if is_notable(person) else name_reach(ticker)
+    priority = "MEDIUM" if value >= FORM144_MIN_VALUE and reach else "LOW"
     if REQUIRE_TICKER and not ticker:
         priority = "LOW"
+    private = reach == "private" and priority != "LOW"
 
     rows = [
         ("Ticker", "" if ticker else "not in filing"),
@@ -1699,16 +2313,20 @@ def handle_form144(item):
         ("Filed", dmy(item["filed"])),
     ]
 
+    text = card(f"SELL NOTICE{DOT}{ticker}" if ticker else "SELL NOTICE",
+                rows, tag=priority,
+                sub=f"{company}{DOT}Form 144, proposed sale",
+                note="Filed BEFORE the sale happens. Intent to sell, not a "
+                     "completed trade.",
+                link=item["link"], link_text="Open SEC filing")
+    if private:
+        # Logged as a name nobody follows, sent privately (review 16 Dec 2026).
+        send_alert("FORM_144", ticker, company, f"proposed sale {money(value)}",
+                   value, "", item["link"], "", "LOW")
+        return push_private(text, priority)
     return send_alert("FORM_144", ticker, company,
                       f"proposed sale {money(value)}", value, "",
-                      item["link"],
-                      card(f"SELL NOTICE{DOT}{ticker}" if ticker
-                           else "SELL NOTICE", rows, tag=priority,
-                           sub=f"{company}{DOT}Form 144, proposed sale",
-                           note="Filed BEFORE the sale happens. Intent to "
-                                "sell, not a completed trade.",
-                           link=item["link"], link_text="Open SEC filing"),
-                      priority)
+                      item["link"], text, priority)
 
 
 # ---------------------------------------------------------------
@@ -1937,6 +2555,11 @@ def fng_level(score):
     return "extreme greed"
 
 
+def fng_label(rating):
+    """'extreme fear' -> 'Extreme Fear', as Kiian wrote the levels."""
+    return str(rating or "").strip().title()
+
+
 def fetch_fng():
     try:
         r = session.get(FNG_URL, timeout=25, headers={
@@ -1997,29 +2620,13 @@ def check_fear_greed():
         log(f"fear & greed unchanged: {now['rating']} ({now['score']})")
         return
 
-    old_i = FNG_LEVELS.index(last_rating) if last_rating in FNG_LEVELS else -1
-    new_i = FNG_LEVELS.index(now["rating"])
-    direction = "toward greed" if new_i > old_i else "toward fear"
-
-    def past(key):
-        v = now.get(key)
-        return str(round(float(v), 1)) if v is not None else ""
-
-    rows = [
-        ("Now", f"{now['rating'].upper()} ({now['score']})"),
-        ("Was", last_rating.upper()),
-        None,
-        ("Prev close", past("prev_close")),
-        ("Week ago", past("week_ago")),
-        ("Month ago", past("month_ago")),
-    ]
-
-    telegram(card("FEAR & GREED", rows, tag="HIGH",
-                  sub=f"Level change{DOT}moved {direction}",
-                  note="Sentiment gauge, not a trade signal. Extremes are "
-                       "read as contrarian more often than as confirmation.",
-                  link="https://edition.cnn.com/markets/fear-and-greed",
-                  link_text="Open CNN Fear & Greed"))
+    # Kiian, 16 Dec 2026: "i only want to know the shift". The message is
+    # the title, a blank line and "Extreme Fear -> Fear", nothing else: no
+    # score, no history block, no note, no link. Same trigger as before (a
+    # change of level). Was a full card with the score, the previous close,
+    # week and month, a note and a CNN link.
+    telegram(short_message("FEAR & GREED", [
+        f"{fng_label(last_rating)} -> {fng_label(now['rating'])}"]))
     log(f"fear & greed: {last_rating} -> {now['rating']}")
 
 
@@ -2184,11 +2791,11 @@ def self_heal():
 #
 #   label          state file              limit (hours)
 MODULE_CHECKS = [
-    ("halts",      "halts_state.json",     3),     # every 5 min, see halts_limit()
     ("fear-greed", "fear_greed.json",      6),     # hourly
     ("trump",      "trump_state.json",     48),    # daily
     ("earnings",   "earnings_state.json",  192),   # weekly
     ("us-events",  "events_state.json",    192),   # weekly
+    ("outcomes",   "outcomes_state.json",  3),     # window hours, see outcomes_window_hours()
 ]
 
 # How each check is named in a heartbeat message. Display only: state files
@@ -2196,23 +2803,51 @@ MODULE_CHECKS = [
 # Form 4 feed used to show as a bare "4".
 HEALTH_NAMES = {
     "4": "Form 4", "144": "Form 144", "SC 13D": "13D", "SC 13G": "13G",
-    "congress-house": "Congress", "halts": "Halts",
+    "congress-house": "Congress", "outcomes": "Outcomes",
     "fear-greed": "Fear & Greed", "trump": "Trump",
     "earnings": "Earnings", "us-events": "US events",
     # module errors recorded inside monitor.py
     "fear_greed": "Fear & Greed", "sec_companies": "SEC tickers",
     "filings_unreadable": "SEC filings", "prune": "Housekeeping",
+    "index_members": "Index lists",
 }
 
-# ---- halts staleness is market aware ----
-# GitHub throttles scheduled runs hard when load is high, mostly nights and
-# weekends. Measured 12-27 Sep 2026: worst gap inside US hours was 24 min,
-# but closed-market gaps ran 3-7.5h and fired false alarms on Sun 27 Sep.
-# Halts only happen while the market is open, so hold the tight limit there
-# and relax it otherwise. 12h still catches a genuinely broken workflow.
+# New York time, for the market calendar below. The halts staleness rule
+# that used it went on 16 Dec 2026 with the halts module.
 NY_TZ = ZoneInfo("America/New_York")
-HALTS_OPEN_LIMIT_H = 3
-HALTS_CLOSED_LIMIT_H = 12
+
+# ---- event outcomes staleness counts window time (16 Dec 2026) ----
+# outcomes.yml runs only 06:00-20:00 New York on weekdays (Kick.gs every 5
+# minutes, the cron as backup) and writes last_ok at least hourly while it
+# runs. It is stale once more than OUTCOMES_STALE_HOURS of that window have
+# passed since its last good run: quiet through a normal night or weekend,
+# yet a job that died stays red at any hour. (First version, same day:
+# never stale outside the window; the review found a dead job then looked
+# fine whenever the 09:00 Singapore check ran.)
+OUTCOMES_WINDOW_NY = (6 * 60, 20 * 60)        # minutes after midnight
+OUTCOMES_STALE_HOURS = 3
+OUTCOMES_MAX_DAYS = 14                        # beyond this, simply stale
+
+
+def outcomes_window_hours(last_ok, now):
+    """Hours of weekday 06:00-20:00 New York time between last_ok and now."""
+    if last_ok >= now:
+        return 0.0
+    day, last = last_ok.astimezone(NY_TZ).date(), now.astimezone(NY_TZ).date()
+    if (last - day).days > OUTCOMES_MAX_DAYS:
+        return float(OUTCOMES_MAX_DAYS * 24)
+    start, end = OUTCOMES_WINDOW_NY
+    total = 0.0
+    while day <= last:
+        if day.weekday() < 5:
+            ws = datetime(day.year, day.month, day.day, start // 60, start % 60, tzinfo=NY_TZ)
+            we = datetime(day.year, day.month, day.day, end // 60, end % 60, tzinfo=NY_TZ)
+            lo, hi = max(ws, last_ok), min(we, now)
+            if hi > lo:
+                total += (hi - lo).total_seconds() / 3600
+        day += timedelta(days=1)
+    return total
+
 
 # How stale the SEC feeds and the House index may get before the heartbeat
 # reports them. Both were 96 hours "to cover weekends", but EDGAR's feed
@@ -2298,10 +2933,6 @@ def us_market_open(now):
     return 9 * 60 + 30 <= mins <= 16 * 60 + 30
 
 
-def halts_limit(now):
-    return HALTS_OPEN_LIMIT_H if us_market_open(now) else HALTS_CLOSED_LIMIT_H
-
-
 # Older state files used other key names. Read whichever is present.
 OK_KEYS = ("last_ok", "at", "last_sent", "sent")
 
@@ -2337,7 +2968,7 @@ def seed_first_seen():
         save_json(FIRST_SEEN_FILE, first_seen)
 
 
-def heartbeat():
+def heartbeat(now=None):
     """
     Silent when healthy. Any message means go and look.
 
@@ -2357,7 +2988,7 @@ def heartbeat():
         log(f"heartbeat: TELEGRAM CHECK FAILED: {tg_detail}")
 
     health = load_json(HEALTH_FILE, {})
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     problems, ok = [], []
 
     # First-seen ledger drives the grace period. Seeded by the regular
@@ -2393,8 +3024,6 @@ def heartbeat():
 
     # ---- modules with their own state files ----
     for label, fname, limit in MODULE_CHECKS:
-        if label == "halts":
-            limit = halts_limit(now)
         st = load_json(STATE_DIR / fname, {})
         ts = next((st[k] for k in OK_KEYS if k in st), None)
         age = _age_hours(ts, now)
@@ -2404,7 +3033,9 @@ def heartbeat():
                 problems.append((label, "never reported"
                                  + (f", {err[:34]}" if err else "")))
             continue
-        if age > limit:
+        counted = (outcomes_window_hours(now - timedelta(hours=age), now)
+                   if label == "outcomes" else age)
+        if counted > limit:
             detail = f"last ok {round(age)}h ago (limit {limit}h)"
             if err:
                 detail += f", {err[:30]}"
@@ -2676,6 +3307,12 @@ def main():
             check_fear_greed()
         except Exception as e:
             record_error("fear_greed", str(e))
+
+    # Monthly: the S&P 500 and Nasdaq-100 member lists (16 Dec 2026).
+    try:
+        refresh_index_members()
+    except Exception as e:
+        record_error("index_members", str(e))
 
     seen = load_json(SEEN_FILE, [])
     seen_set = set(seen)

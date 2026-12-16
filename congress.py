@@ -43,8 +43,13 @@ from monitor import (
 USER_AGENT = os.environ.get("SEC_USER_AGENT", "FilingsMonitor")
 
 # Disclosure bands. Members report ranges, never exact figures.
-PUSH_MIN_AMOUNT = 50_001       # below this, log only
-HIGH_MIN_AMOUNT = 500_001      # at or above this, always push
+# 16 Dec 2026 (Kiian): a member who is not on NOTABLE_MEMBERS reaches the
+# phone only for a single trade whose band starts at $250,001 or more (was
+# $50,001). The famous members below alert at any size, as before. In the
+# month to 15 Dec 2026, 375 trade lines in 37 filings were disclosed; the
+# useful filter is who traded, not what.
+PUSH_MIN_AMOUNT = 250_001      # below this, log only (ordinary members)
+HIGH_MIN_AMOUNT = 500_001      # at or above this, the filing is HIGH
 
 MAX_FILINGS_PER_RUN = 25
 MAX_ALERTS_PER_RUN = 15
@@ -207,6 +212,33 @@ def is_equity(trade):
     return True
 
 
+# Stocks and stock options only (16 Dec 2026, Kiian: "funds and bonds
+# dropped"). The filer's own code decides when the PDF prints one: ST
+# (stocks, including ADRs) and OP (options) are kept; every other code is
+# left out: mutual funds (MF), ETFs (EF), government (GS) and corporate (CS)
+# debt, private stock (PS), hedge and private equity funds (HE, HN), real
+# estate and the rest. Older PDFs print no code; then a trade counts only if
+# is_equity() passes, its name says nothing like fund or ETF, and its ticker
+# is not shaped like a mutual fund's (five letters ending in X, e.g. KRSOX).
+STOCK_TAGS = {"ST", "OP"}
+FUND_NAME_RE = re.compile(r"\b(fund|funds|etf|etn|portfolio)\b", re.IGNORECASE)
+FUND_TICKER_RE = re.compile(r"^[A-Z]{4}X$")
+
+
+def is_stock(trade):
+    """True for a listed stock or a stock option, the only trades sent."""
+    if not trade.get("ticker"):
+        return False
+    code = trade.get("asset_type") or ""
+    if code:
+        return code in STOCK_TAGS
+    if FUND_NAME_RE.search(trade.get("asset", "")):
+        return False
+    if FUND_TICKER_RE.match(trade["ticker"]):
+        return False
+    return is_equity(trade)
+
+
 def kind_label(trade):
     """'calls', 'puts' or 'options' for an option trade, else ''."""
     if trade.get("asset_type") != "OP":
@@ -361,10 +393,14 @@ def send_filing(chamber, member, party_state, filed_date, link, trades):
     global alerts_sent
 
     notable_member = is_notable_member(member)
-    above = [t for t in trades
-             if t["priority"] != "LOW" or notable_member]
-    pushable = [t for t in above if is_equity(t)] if EQUITY_ONLY else above
-    skipped_non_equity = len(above) - len(pushable)
+    # 16 Dec 2026 (Kiian): famous members at any size, everyone else only
+    # for a trade of $250,001 or more; stocks and stock options only. The
+    # message lists just those lines and says how many were left out; a
+    # filing with none is not sent (every trade is already in the CSV).
+    stocks = [t for t in trades if is_stock(t)] if EQUITY_ONLY else list(trades)
+    pushable = [t for t in stocks if t["priority"] != "LOW" or notable_member]
+    not_stocks = len(trades) - len(stocks)
+    smaller = len(stocks) - len(pushable)
 
     if not pushable or alerts_sent >= MAX_ALERTS_PER_RUN:
         return False
@@ -381,10 +417,10 @@ def send_filing(chamber, member, party_state, filed_date, link, trades):
     header = [
         ("Filed", dmy(filed_date)),
         ("Lag", lag_txt),
-        ("Stocks", f"{len(pushable)} above threshold"),
-        ("Skipped", [
-            f"{skipped_non_equity} bonds/funds" if skipped_non_equity else "",
-            f"{len(trades) - len(above)} small" if len(trades) > len(above) else "",
+        ("Left out", [
+            f"{smaller} smaller" if smaller else "",
+            (f"{not_stocks} not a stock" if not_stocks == 1
+             else f"{not_stocks} not stocks") if not_stocks else "",
         ]),
     ]
 

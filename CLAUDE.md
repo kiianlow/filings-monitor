@@ -12,8 +12,8 @@ Owner: not a developer. He deploys by merging pull requests on GitHub and by pas
 
 ```
 Apps Script "Filings monitor" (Google)          GitHub Actions (this repo, public)
-  Kick.gs   every 5 min ── workflow_dispatch ──►  monitor.yml (always), halts.yml (US market hours),
-            also kicks congress.yml every 30 min,   congress.yml, earnings.yml / events.yml (Mon 07:00 SGT)
+  Kick.gs   every 5 min ── workflow_dispatch ──►  monitor.yml (always), outcomes.yml (06:00-20:00 New York,
+            also kicks congress.yml every 30 min,   weekdays), congress.yml, earnings.yml / events.yml (Mon 07:00 SGT)
             the Monday digests, and csp-scanner     every workflow also has a cron as a backup
   Status.gs SCOUT STATUS card (status link,       each run commits state/*.json and data/*.csv to main
             daily 09:00 if stale) + stamp endpoint + JSON mode for Builds HQ
@@ -23,48 +23,50 @@ Apps Script "Filings monitor" (Google)          GitHub Actions (this repo, publi
 
 - **The repository is the database.** `state/` = JSON (seen lists, queues, health stamps, caches, outboxes). `data/` = CSV history. Each workflow commits only its own files (one writer per file).
 - **GitHub cron drifts 5 to 60+ minutes**, so the Apps Script clock (`Kick.gs`) starts workflows on time; crons stay as backup.
-- The Apps Script code is **not in this repo** (`Config.gs` holds the private chat id). Live project: "Filings monitor" in the kiianwanted Google account. Last known-good copies: owner's local folder `~/Desktop/Claude Audits/CONGRESS/apps-script/new/` (with a Node test suite in `apps-script/tests/`).
+- The Apps Script code is **not in this repo** (`Config.gs` holds the private chat id). Live project: "Filings monitor" in the kiianwanted Google account. Newest copies (16 Dec 2026): owner's local folder `~/congress-upgrade/apps-script/`: `new/` to paste, `live-16dec/` as live before this upgrade, Node tests in `tests/`. Older audit copies: `~/Desktop/Claude Audits/CONGRESS/apps-script/`.
 
 ## Stack
 
-Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesseract` + `pdf2image` (OCR for Trump PDFs), exact pins in `requirements.txt`. Tests: `pytest`, `pyflakes` (`requirements-dev.txt`). Apps Script (V8). Telegram Bot API `sendMessage` (HTML mode).
+Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesseract` + `pdf2image` (OCR for Trump PDFs), exact pins in `requirements.txt`. `yfinance` (Yahoo, which refuses plain requests) only for outcomes.py, pinned in `requirements-outcomes.txt` and installed only by outcomes.yml and Diagnostics. Tests: `pytest`, `pyflakes` (`requirements-dev.txt`). Apps Script (V8). Telegram Bot API `sendMessage` (HTML mode).
 
 ## Files
 
 | File | Responsibility |
 |---|---|
-| `monitor.py` | SEC EDGAR: Form 4 insider buys and clusters, Form 144, 13D/13G stakes; CNN Fear & Greed; the heartbeat. **Also the shared library**: `card()` message layout, `telegram()` delivery with retries and per-module outbox, state helpers (`load_json`, `save_json`, `Ledger`, `stamp`, `due`), `dmy()`, `money()`, NYSE calendar |
-| `halts.py` | Nasdaq Trader halts RSS: T1, H10 and market-wide circuit breakers (MWC0-3, MWCQ); `data/halts.csv` history |
+| `monitor.py` | SEC EDGAR: Form 4 insider buys and clusters, Form 144, 13D/13G stakes, the names-that-matter filter and its monthly index lists, the "Why:" line; CNN Fear & Greed; the heartbeat. **Also the shared library**: `card()` and `short_message()` layouts, `telegram()` delivery with retries and per-module outbox, state helpers (`load_json`, `save_json`, `Ledger`, `stamp`, `due`), sealing for private state (`seal`, `unseal`, `secret_key`), `dmy()`, `money()`, NYSE calendar |
+| `names_seed.py` | the S&P 500 and Nasdaq-100 member lists of 16 Dec 2026, used until the first monthly refresh |
+| `outcomes.py` | event outcomes after the Fed, CPI, PPI and jobs releases (Forex Factory, BLS API, Fed feed, Yahoo ES=F); earnings results for `MY_TICKERS` (Yahoo via yfinance) |
 | `congress.py` | House Clerk PTR index ZIP + PDFs (pdfplumber): one message per filing; `data/congress_trades.csv` |
 | `trump.py` | OGE Form 278-T PDFs found via open-cabinet.org, downloaded only from `*.oge.gov`, OCR; `data/trump_trades.csv` |
 | `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback if a key is set) |
 | `events.py` | Monday digest: high-impact US economic events in Singapore time (Forex Factory JSON) |
-| `tests/` | 291 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
-| `.github/workflows/` | monitor, halts, congress, trump, earnings, events, heartbeat, diagnostics, tests |
+| `tests/` | 404 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
+| `.github/workflows/` | monitor, outcomes, congress, trump, earnings, events, heartbeat, diagnostics, tests |
 
 ## Data (repo-as-database)
 
 | File | Writer | Holds |
 |---|---|---|
-| `state/seen.json`, `queue.json`, `first_seen.json`, `cluster_alerts.json`, `sec_companies.json`, `fear_greed.json`, `schedule.json`, `health.json` | monitor.yml | SEC seen keys (cap 20,000), retry queue, feed grace, cluster cooldowns, ticker map, F&G level, job timers, health stamps |
-| `state/halts_seen.json`, `halts_state.json` | halts.yml | seen halt keys (cap 4,000; market-wide = one `MW|code|date` key), health stamp read by Status.gs |
+| `state/seen.json`, `queue.json`, `first_seen.json`, `cluster_alerts.json`, `sec_companies.json`, `fear_greed.json`, `schedule.json`, `health.json`, `index_members.json` | monitor.yml | SEC seen keys (cap 20,000), retry queue, feed grace, cluster cooldowns (public names only), ticker map, F&G level, job timers, health stamps, S&P 500 and Nasdaq-100 lists (monthly) |
+| `state/outcomes_state.json` | outcomes.yml | Forex Factory calendar copy, sent and given-up release keys, actual figures waiting to go out, `last_ok` read by Status.gs, the sealed earnings cache (`earnings`) |
+| `state/halts_seen.json`, `halts_state.json` | none since 16 Dec 2026 | left from the removed halts module, no longer read |
 | `state/congress_seen.json`, `congress_health.json`, `congress_retry.json` | congress.yml | seen filings, health, PDF retry counts |
 | `state/trump_seen.json`, `trump_state.json` | trump.yml | seen documents, health |
 | `state/earnings_state.json`, `events_state.json` | earnings.yml / events.yml | `sent_week` / `sent_at` (send once per week), failure flags |
-| `state/outbox_<module>.json` | that module | undelivered messages, max 50, dropped after 48 h. Absent when empty |
+| `state/outbox_<module>.json` | that module | undelivered messages, max 50, dropped after 48 h. Absent when empty. Never holds a `MY_TICKERS` message |
 | `data/alerts.csv`, `buys.csv` | monitor.yml | every SEC alert (365 days), every insider buy (180 days) |
 | `data/congress_trades.csv` | congress.yml | every parsed trade, last column `asset_type` (`ST`, `OP`, `GS`...) |
 | `data/trump_trades.csv` | trump.yml | every equity row |
-| `data/halts.csv` | halts.yml | new halts except LUDP/LUDS, rolling year (created by the first new halt) |
+| `data/halts.csv` | none since 16 Dec 2026 | halts history up to 16 Dec 2026, kept |
 
 ## Configuration (names only, never values)
 
-GitHub repository secrets: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `SEC_USER_AGENT` (required); `FINNHUB_KEY` (optional, not set: market cap floor and earnings fallback off). Env flag `SENATE_ENABLED` (off: the Senate site blocks GitHub). Apps Script Script Properties: `TELEGRAM_TOKEN`, `GH_DISPATCH_TOKEN` (fine-grained, Actions on filings-monitor and csp-scanner, no expiry by owner's choice), `STATUS_KEY`, `SPREADSHEET_ID`. Thresholds are named constants at the top of each module with a comment saying why (see README "dials").
+GitHub repository secrets: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `SEC_USER_AGENT` (required); `FINNHUB_KEY` (optional, not set: market cap floor and earnings fallback off); `MY_TICKERS` (optional, private: Kiian's holdings and watchlist, comma separated, read by monitor.yml and outcomes.yml; not set means no earnings results and no private names); `BLS_API_KEY` (optional: BLS limit 500 a day instead of 25). Env flag `SENATE_ENABLED` (off: the Senate site blocks GitHub). Apps Script Script Properties: `TELEGRAM_TOKEN`, `GH_DISPATCH_TOKEN` (fine-grained, Actions on filings-monitor and csp-scanner, no expiry by owner's choice), `STATUS_KEY`, `SPREADSHEET_ID`. Thresholds are named constants at the top of each module with a comment saying why (see README "dials").
 
 ## Messages
 
-Every alert is built with `monitor.card()`, the same shape as the OPTIONS bot:
-`<b>TITLE · TICKER</b> · PRIORITY` / plain subtitle / plaintext number block (32 wide, 11-char label column, wraps under its column) / optional `<b>Do:</b>` / `<i>note</i>` / short tappable link. `telegram()` adds the `CONGRESS` chat-list header and the 🏛️ tag. Apps Script messages use the `WARNINGS` header and 🩺.
+Fear & Greed, event outcomes and earnings results use `monitor.short_message()` (Kiian, 16 Dec 2026): a bold title, a blank line, a few plain lines, no block, no note, no link. Every other alert is built with `monitor.card()`, the same shape as the OPTIONS bot:
+`<b>TITLE · TICKER</b> · PRIORITY` / plain subtitle / plaintext number block (32 wide, 11-char label column, wraps under its column) / optional `<b>Why:</b>` (insider buys) / optional `<b>Do:</b>` / `<i>note</i>` / short tappable link. `telegram()` adds the `CONGRESS` chat-list header and the 🏛️ tag. Apps Script messages use the `WARNINGS` header and 🩺.
 
 ## Conventions
 
@@ -79,16 +81,17 @@ Every alert is built with `monitor.card()`, the same shape as the OPTIONS bot:
 
 ```bash
 pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest -q                      # 291 tests, ~2 s, no network
+pip install -r requirements-outcomes.txt  # only for dry runs of outcomes.py
+python -m pytest -q                      # 404 tests, ~1 s, no network
 python -m pyflakes *.py tests/*.py       # prints nothing when clean
 ```
-Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block wrapping; `rows_of()` gives block lines. For a threshold or parser change, replay the committed CSVs (or real filings) old vs new before shipping. The Tests workflow runs pytest + pyflakes on every pull request. Apps Script: `cd apps-script && node --test tests/*.test.js` in the owner's local folder (70 tests incl. an options-scanner parity test).
+Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block wrapping; `rows_of()` gives block lines. For a threshold or parser change, replay the committed CSVs (or real filings) old vs new before shipping. The Tests workflow runs pytest + pyflakes on every pull request. Apps Script: `cd ~/congress-upgrade/apps-script && node --test tests/*.test.js` (153 tests, 16 Dec 2026: options parity against the 16 Dec file, Status.gs changed only in its first row, a simulated winter and summer week of kicks).
 
 ## Deployment
 
 - Python: pull request → green **Tests** → merge. The `gh` login on the owner's Mac is **kiianlow** (read-only here): push a branch to the fork `kiianlow/filings-monitor` (its Actions are off) and open a PR. Merging needs the owner's account (kiianwanted-byte), e.g. the desktop app's browser pane when he has signed in there and asked you to merge.
 - Apps Script: owner pastes whole files (put one on his clipboard with `LANG=en_US.UTF-8 pbcopy < file`, then verify the saved copy by fingerprint). After any `Status.gs` change: Deploy > Manage deployments > pencil > **New version**. Never "New deployment" (new URL, SNKRS/TCG/CSP go stale silently). Never type code into the Apps Script editor (it auto-inserts characters). Then run `testStatusJson` (prints the JSON mode, posts nothing). Every new `Status.gs` keeps the JSON mode: Builds HQ reads it (`DEPLOYMENT.md`, "Status.gs JSON mode").
-- After a Python deploy: watch the next Filings Monitor run; run **Diagnostics** and **Filings Heartbeat** by hand.
+- After a Python deploy: watch the next Filings Monitor run; run **Diagnostics** and **Filings Heartbeat** by hand. After the 16 Dec 2026 upgrade also run **Event Outcomes** once by hand: it creates `state/outcomes_state.json`, which the OUTCOMES row of Status.gs reads.
 - Full procedure, checks and rollback: `DEPLOYMENT.md`.
 
 ## Constraints (each has broken production before)
@@ -97,13 +100,23 @@ Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block
 2. One writer per state/data file; separate concurrency groups; checkout uses `ref: ${{ github.ref_name }}` so a queued run starts from the newest state.
 3. A failed state commit never fails a job (`continue-on-error`, rebase retries, `exit 0`).
 4. Keep `ubuntu-24.04`, Python 3.11, `actions/checkout@v4`, `actions/setup-python@v5`, and the workflow **file names** (Kick.gs dispatches by name).
-5. Status contract: `halts.py` writes `state/halts_state.json`, `monitor.py` writes ISO stamps to `state/health.json`; `Status.gs` reads both.
+5. Status contract: `outcomes.py` writes `last_ok` to `state/outcomes_state.json` (the OUTCOMES row, which replaced HALTS on 16 Dec 2026), `monitor.py` writes ISO stamps to `state/health.json`; `Status.gs` reads both. Builds HQ reads the OUTCOMES, FILINGS and KICK rows for SCOUT CONGRESS.
 6. Heartbeat silent when healthy; a red heartbeat run means Telegram refused the bot (that red run is what emails the owner).
-7. Every message keeps the CONGRESS header, 🏛️ tag, plaintext block, and buzzes (`disable_notification: false`).
+7. Every message keeps the CONGRESS header and 🏛️ tag, and buzzes (`disable_notification: false`). Every card keeps its plaintext block. The short messages (Fear & Greed, event outcomes, earnings results) have no block, by Kiian's choice (16 Dec 2026).
 8. No token or key in code, docs or logs (`scrub()` redacts log lines). The chat id is private too.
-9. `Kick.gs` is shared with the OPTIONS bot (`csp-scanner`): its CSP block must stay byte-identical (parity test).
+9. `Kick.gs` is shared with the OPTIONS bot (`csp-scanner`, now STOCKS SCOUT): its CSP block must stay byte-identical to the one Kiian pasted on 16 Dec 2026 (`live-16dec/Kick.gs`, the brief kicked at 07:30 Singapore; parity test).
 10. Never run or recreate the removed `setup()` / `deleteTriggers()`; use `checkTriggers` / `repairTriggers`.
 11. Audit reports (incl. a security report) stay out of this public repo; they are in the owner's local `audit/` folder.
+12. `MY_TICKERS` (Kiian's holdings and watchlist) never appears in code, tests, docs, commits, logs or state in the clear. A `MY_TICKERS`-only alert leaves the same public trace as a name nobody follows, never uses the outbox and logs no send attempt. The filings monitor stores nothing about those stocks. The earnings cache in `outcomes_state.json` is sealed (`monitor.seal`). Tests use made-up tickers. Keep tickers from his list out of comments and docs too.
+
+## Open items (16 Dec 2026)
+
+| Item | Owner | When |
+|---|---|---|
+| Go live: merge the `congress-upgrade` pull request, add the `MY_TICKERS` secret, paste `Kick.gs` and `Status.gs` (Status.gs as a New version), run Event Outcomes once (`DEPLOYMENT.md`) | Kiian | when he says ship it |
+| Builds HQ: map SCOUT CONGRESS to the OUTCOMES row instead of HALTS, and use each row's `stale` field | Claude, with the Builds HQ ship after DROPS | same release |
+| First live check from GitHub's runners: BLS API, Fed feed, Yahoo (yfinance), Nasdaq quote and list, Wikipedia. Run Diagnostics after the merge | Claude or Kiian | the day of the merge |
+| Optional `BLS_API_KEY` (free, about 2 minutes to register) | Kiian | any time |
 
 ## Documents
 

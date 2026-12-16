@@ -1,0 +1,7 @@
+# Only for outcomes.py (event outcomes and earnings results, 16 Dec 2026)
+# and the Diagnostics workflow. The filings monitor and the other jobs never
+# install it, so a bad yfinance release or a Yahoo change cannot touch them.
+# Same version the STOCKS SCOUT bot runs on GitHub (read from its run log
+# on 16 Dec 2026). yfinance reaches Yahoo the way a browser does; plain
+# requests got HTTP 429 from Yahoo that day. It brings pandas and numpy.
+yfinance==1.8.0

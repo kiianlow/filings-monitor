@@ -1,5 +1,7 @@
 # Project handover
 
+Since this was written: the CONGRESS upgrade of 16 Dec 2026 (event outcomes, earnings results, names that matter, trading halts removed). See `CHANGELOG.md` and `DECISIONS.md` D26 to D37.
+
 The story of this project up to 18 Nov 2026: what it was for, what it looked like, what the November 2026 audit found, and what changed. For the state today see `CURRENT_STATE.md`; for the reasons behind each choice see `DECISIONS.md`.
 
 ## Objectives

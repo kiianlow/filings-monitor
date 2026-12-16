@@ -116,14 +116,21 @@ def clean_title(t):
 
 
 def build(events):
-    """One line per event: day date time - event name."""
-    rows = []
+    """
+    One line per event: day date time - event name. A blank line (a None
+    row, which card() draws as an empty line) between days: Kiian asked
+    for it on 16 Dec 2026 so the week does not look cluttered.
+    """
+    rows, last_day = [], None
     for ev in sorted(events, key=lambda x: to_sgt(x)[0] or datetime.max
                      .replace(tzinfo=SGT)):
         when, all_day = to_sgt(ev)
         if when is None:
             continue
         label = when.strftime("%a %d %b").replace(" 0", " ")
+        if last_day is not None and label != last_day:
+            rows.append(None)
+        last_day = label
         time_ = "all day" if all_day else when.strftime("%H:%M")
         rows.append((label, f"{time_}  {clean_title(ev.get('title'))[:38]}"))
     return rows
