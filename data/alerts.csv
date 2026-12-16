@@ -11271,3 +11271,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T12:21:41+00:00,INSIDER_BUY,BRSL,Brightstar Lottery PLC,Drago Enrico $3.94M,3943799,1,https://www.sec.gov/Archives/edgar/data/1967798/000161976226000087/0001619762-26-000087-index.htm,LOW
 2026-12-16T12:36:53+00:00,INSIDER_CLUSTER,MTDR,Matador Resources Co,Ehrman Monika U $18K,18245,2,https://www.sec.gov/Archives/edgar/data/1786877/000178687726000009/0001786877-26-000009-index.htm,LOW
 2026-12-16T12:36:54+00:00,INSIDER_CLUSTER,MTDR,Matador Resources Co,Foran Joseph Wm $190K,190475,2,https://www.sec.gov/Archives/edgar/data/1540655/000154065526000047/0001540655-26-000047-index.htm,LOW
+2026-12-16T12:51:48+00:00,FORM_144,FVRR,Fiverr International Ltd.,proposed sale $136K,135702,,https://www.sec.gov/Archives/edgar/data/2113552/000197640826001054/0001976408-26-001054-index.htm,LOW
+2026-12-16T12:51:48+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $53K,53160,,https://www.sec.gov/Archives/edgar/data/1728659/000197640826001053/0001976408-26-001053-index.htm,LOW
