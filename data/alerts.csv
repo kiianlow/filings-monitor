@@ -11268,3 +11268,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T02:51:36+00:00,FORM_144,CYPH,CYPHERPUNK TECHNOLOGIES INC.,proposed sale $913K,912760,,https://www.sec.gov/Archives/edgar/data/2092424/000110465926137500/0001104659-26-137500-index.htm,LOW
 2026-12-16T11:16:39+00:00,INSIDER_CLUSTER,BZUN,Baozun Inc.,Qiu Wenbin $40K,39627,2,https://www.sec.gov/Archives/edgar/data/1975717/000110465926137550/0001104659-26-137550-index.htm,LOW
 2026-12-16T12:16:44+00:00,INSIDER_CLUSTER,OPAL,OPAL Fuels Inc.,Comora Mark S $20K,19513,2,https://www.sec.gov/Archives/edgar/data/1842279/000162828026079454/0001628280-26-079454-index.htm,LOW
+2026-12-16T12:21:41+00:00,INSIDER_BUY,BRSL,Brightstar Lottery PLC,Drago Enrico $3.94M,3943799,1,https://www.sec.gov/Archives/edgar/data/1967798/000161976226000087/0001619762-26-000087-index.htm,LOW
