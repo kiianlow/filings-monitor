@@ -4334,3 +4334,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-16T14:21:31+00:00,2026-12-14,APCX,AppTech Payments Corp.,LORD ALBERT L,Director,80000,,0,5.2,0001683168-26-009560
 2026-12-16T14:21:32+00:00,2026-12-10,AMCI,AMC Robotics Corp,Da Shengwei (Sean),"Director, CEO, 10% owner",19598,1.07,21065,9.6,0001094891-26-000344
 2026-12-16T14:21:32+00:00,2026-12-15,CLF,CLEVELAND-CLIFFS INC.,Goncalves Celso L Jr,"Director, President and CFO",50000,10.22,510874,17.6,0000764065-26-000127
+2026-12-16T14:50:59+00:00,2026-12-14,EDRY,EuroDry Ltd.,Pittas Aristeidis P,Director,900,35.12,31607,1.1,0002127484-26-000028
