@@ -11296,3 +11296,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T16:21:41+00:00,STAKE_13G,,Baiya International Group Inc.,Baiya International Group Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/0001851416-26-000038-index.htm,LOW
 2026-12-16T16:26:40+00:00,FORM_144,KMI,"KINDER MORGAN, INC.",proposed sale $143K,143150,,https://www.sec.gov/Archives/edgar/data/2080127/000196530126000202/0001965301-26-000202-index.htm,LOW
 2026-12-16T16:56:37+00:00,FORM_144,PACS,"PACS Group, Inc.",proposed sale $3.99M,3990257,,https://www.sec.gov/Archives/edgar/data/2014361/000201436126000049/0002014361-26-000049-index.htm,LOW
+2026-12-16T17:01:41+00:00,FORM_144,KEQU,KEWAUNEE SCIENTIFIC CORP /DE/,proposed sale $546K,546193,,https://www.sec.gov/Archives/edgar/data/1775052/000195917326008863/0001959173-26-008863-index.htm,LOW
+2026-12-16T17:01:42+00:00,STAKE_13G,,Heartland A/S,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2090555/000110465926137753/0001104659-26-137753-index.htm,LOW
