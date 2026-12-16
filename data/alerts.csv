@@ -11278,3 +11278,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T13:11:43+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $29K,28939,,https://www.sec.gov/Archives/edgar/data/1888484/000188848426000002/0001888484-26-000002-index.htm,LOW
 2026-12-16T13:11:44+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $17K,17365,,https://www.sec.gov/Archives/edgar/data/1887442/000188744226000003/0001887442-26-000003-index.htm,LOW
 2026-12-16T13:21:48+00:00,FORM_144,TDW,TIDEWATER INC,proposed sale $26.35M,26346088,,https://www.sec.gov/Archives/edgar/data/1105838/000110583826000012/0001105838-26-000012-index.htm,LOW
+2026-12-16T14:21:32+00:00,INSIDER_CLUSTER,CLF,CLEVELAND-CLIFFS INC.,Goncalves Celso L Jr $511K,510874,1,https://www.sec.gov/Archives/edgar/data/1880965/000076406526000127/0000764065-26-000127-index.htm,LOW
