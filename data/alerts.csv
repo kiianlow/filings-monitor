@@ -11347,3 +11347,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:17:13+00:00,FORM_144,GRMN,GARMIN LTD,proposed sale $662K,662409,,https://www.sec.gov/Archives/edgar/data/1450652/000196922326001282/0001969223-26-001282-index.htm,LOW
 2026-12-16T21:17:13+00:00,FORM_144,GRMN,GARMIN LTD,proposed sale $1.43M,1428662,,https://www.sec.gov/Archives/edgar/data/1264835/000196922326001281/0001969223-26-001281-index.htm,LOW
 2026-12-16T21:17:14+00:00,STAKE_13G,,"Concord Innovation Fund II, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1842109/000119312526499380/0001193125-26-499380-index.htm,LOW
+2026-12-16T21:21:44+00:00,FORM_144,GRMN,GARMIN LTD,proposed sale $852K,852165,,https://www.sec.gov/Archives/edgar/data/1598254/000196922326001283/0001969223-26-001283-index.htm,LOW
+2026-12-16T21:22:03+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $165K,165065,,https://www.sec.gov/Archives/edgar/data/2018050/000195004726012349/0001950047-26-012349-index.htm,LOW
+2026-12-16T21:22:03+00:00,FORM_144,INTU,INTUIT INC.,proposed sale $6.38M,6379760,,https://www.sec.gov/Archives/edgar/data/1990298/000195004726012348/0001950047-26-012348-index.htm,LOW
+2026-12-16T21:22:04+00:00,FORM_144,PBLS,Parabilis Medicines Inc.,proposed sale $656K,656250,,https://www.sec.gov/Archives/edgar/data/1798735/000196858226001276/0001968582-26-001276-index.htm,LOW
+2026-12-16T21:22:04+00:00,FORM_144,AI,C3 AI INC,proposed sale $95K,95000,,https://www.sec.gov/Archives/edgar/data/2014154/000162828026079745/0001628280-26-079745-index.htm,LOW
+2026-12-16T21:22:05+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $813K,812657,,https://www.sec.gov/Archives/edgar/data/1569345/000195004726012347/0001950047-26-012347-index.htm,LOW
+2026-12-16T21:22:05+00:00,FORM_144,BBNX,"Beta Bionics, INC",proposed sale $121K,121411,,https://www.sec.gov/Archives/edgar/data/2048593/000162828026079742/0001628280-26-079742-index.htm,LOW
