@@ -11243,3 +11243,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-15T23:51:44+00:00,FORM_144,ANET,"Arista Networks, Inc.",proposed sale $57.14M,57144000,,https://www.sec.gov/Archives/edgar/data/1596532/000195824426000801/0001958244-26-000801-index.htm,MEDIUM
 2026-12-15T23:56:41+00:00,FORM_144,GRAB,Grab Holdings Limited,proposed sale $420K,420000,,https://www.sec.gov/Archives/edgar/data/1976718/000196858226001272/0001968582-26-001272-index.htm,LOW
 2026-12-15T23:56:42+00:00,FORM_144,WSE,Wise Group plc,proposed sale $781K,781329,,https://www.sec.gov/Archives/edgar/data/2131390/000195824426000803/0001958244-26-000803-index.htm,LOW
+2026-12-16T00:17:02+00:00,FORM_144,WELL,Welltower Inc.,proposed sale $402K,402208,,https://www.sec.gov/Archives/edgar/data/1204117/000195824426000804/0001958244-26-000804-index.htm,LOW
