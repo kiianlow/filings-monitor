@@ -11399,3 +11399,12 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:41:56+00:00,FORM_144,TER,"TERADYNE, INC",proposed sale $192K,192000,,https://www.sec.gov/Archives/edgar/data/1618274/000195917326008876/0001959173-26-008876-index.htm,LOW
 2026-12-16T21:41:56+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $881K,881033,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001339/0001921094-26-001339-index.htm,LOW
 2026-12-16T21:41:56+00:00,FORM_144,CHYM,"CHIME FINANCIAL, INC.",proposed sale $6.34M,6343872,,https://www.sec.gov/Archives/edgar/data/1795586/000195004726012378/0001950047-26-012378-index.htm,LOW
+2026-12-16T21:51:57+00:00,INSIDER_CLUSTER,XRN,Chiron Real Estate Inc.,HAWKINS PHILIP L $1K,1102,2,https://www.sec.gov/Archives/edgar/data/1533615/000162828026079783/0001628280-26-079783-index.htm,LOW
+2026-12-16T21:52:05+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $668K,667753,,https://www.sec.gov/Archives/edgar/data/2007932/000195004726012384/0001950047-26-012384-index.htm,LOW
+2026-12-16T21:52:06+00:00,FORM_144,RSKD,Riskified Ltd.,proposed sale $1.80M,1803071,,https://www.sec.gov/Archives/edgar/data/1955807/000195004726012383/0001950047-26-012383-index.htm,LOW
+2026-12-16T21:52:06+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,8773,,https://www.sec.gov/Archives/edgar/data/2063400/000195917326008878/0001959173-26-008878-index.htm,LOW
+2026-12-16T21:52:06+00:00,FORM_144,OKTA,"OKTA, INC",proposed sale $11.77M,11772780,,https://www.sec.gov/Archives/edgar/data/1865084/000195004726012382/0001950047-26-012382-index.htm,LOW
+2026-12-16T21:52:07+00:00,FORM_144,AXGN,"AXOGEN, INC.",proposed sale $4.17M,4170104,,https://www.sec.gov/Archives/edgar/data/1172346/000195004726012381/0001950047-26-012381-index.htm,LOW
+2026-12-16T21:52:07+00:00,FORM_144,IOT,Samsara Inc.,proposed sale $63.00M,63000000,,https://www.sec.gov/Archives/edgar/data/1642896/000197407826000447/0001974078-26-000447-index.htm,LOW
+2026-12-16T21:52:08+00:00,FORM_144,INSM,INSMED INC,proposed sale $2.72M,2720108,,https://www.sec.gov/Archives/edgar/data/2162177/000162828026079777/0001628280-26-079777-index.htm,LOW
+2026-12-16T21:52:08+00:00,FORM_144,AGL,"agilon health, inc.",proposed sale $1.19M,1188212,,https://www.sec.gov/Archives/edgar/data/1855843/000195917326008877/0001959173-26-008877-index.htm,LOW
