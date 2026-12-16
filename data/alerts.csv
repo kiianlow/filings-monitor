@@ -11319,3 +11319,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T20:36:36+00:00,FORM_144,RBC,RBC Bearings Inc.,proposed sale $2.08M,2085000,,https://www.sec.gov/Archives/edgar/data/1324948/000162828026079644/0001628280-26-079644-index.htm,LOW
 2026-12-16T20:46:42+00:00,FORM_144,CLH,CLEAN HARBORS INC,proposed sale $245K,245000,,https://www.sec.gov/Archives/edgar/data/1211558/000197407826000446/0001974078-26-000446-index.htm,LOW
 2026-12-16T20:56:36+00:00,FORM_144,TDW,TIDEWATER INC,proposed sale $25.55M,25549795,,https://www.sec.gov/Archives/edgar/data/1105838/000110583826000013/0001105838-26-000013-index.htm,LOW
+2026-12-16T21:01:49+00:00,FORM_144,LOOP,"Loop Industries, Inc.",proposed sale $55K,54933,,https://www.sec.gov/Archives/edgar/data/1649149/000121390026130121/0001213900-26-130121-index.htm,LOW
+2026-12-16T21:01:49+00:00,FORM_144,CON,"Concentra Group Holdings Parent, Inc.",proposed sale $137K,136791,,https://www.sec.gov/Archives/edgar/data/2029835/000195917326008872/0001959173-26-008872-index.htm,LOW
