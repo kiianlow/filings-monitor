@@ -11248,3 +11248,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T00:21:55+00:00,INSIDER_BUY,FLG,"FLAGSTAR BANK, NATIONAL ASSOCIATION",Liberty 77 Capital L.P. $50.08M,50081935,4,https://www.sec.gov/Archives/edgar/data/2015237/000095014226003295/0000950142-26-003295-index.htm,HIGH
 2026-12-16T00:21:56+00:00,INSIDER_BUY,ILPT,Industrial Logistics Properties Trust,PORTNOY ADAM D. $887K,887014,4,https://www.sec.gov/Archives/edgar/data/1717307/000110465926137464/0001104659-26-137464-index.htm,MEDIUM
 2026-12-16T00:26:31+00:00,STAKE_13D,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000119312526498009/0001193125-26-498009-index.htm,LOW
+2026-12-16T00:36:41+00:00,FORM_144,KDK,"Kodiak AI, Inc.",proposed sale $6K,5701,,https://www.sec.gov/Archives/edgar/data/2084546/000196858226001274/0001968582-26-001274-index.htm,LOW
