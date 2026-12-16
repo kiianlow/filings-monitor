@@ -11354,3 +11354,13 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:22:04+00:00,FORM_144,AI,C3 AI INC,proposed sale $95K,95000,,https://www.sec.gov/Archives/edgar/data/2014154/000162828026079745/0001628280-26-079745-index.htm,LOW
 2026-12-16T21:22:05+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $813K,812657,,https://www.sec.gov/Archives/edgar/data/1569345/000195004726012347/0001950047-26-012347-index.htm,LOW
 2026-12-16T21:22:05+00:00,FORM_144,BBNX,"Beta Bionics, INC",proposed sale $121K,121411,,https://www.sec.gov/Archives/edgar/data/2048593/000162828026079742/0001628280-26-079742-index.htm,LOW
+2026-12-16T21:26:48+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $169K,169209,,https://www.sec.gov/Archives/edgar/data/2092487/000195004726012355/0001950047-26-012355-index.htm,LOW
+2026-12-16T21:26:49+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $27K,27238,,https://www.sec.gov/Archives/edgar/data/1866802/000195004726012354/0001950047-26-012354-index.htm,LOW
+2026-12-16T21:26:49+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $539K,539109,,https://www.sec.gov/Archives/edgar/data/2093505/000195004726012353/0001950047-26-012353-index.htm,LOW
+2026-12-16T21:26:50+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $190K,190277,,https://www.sec.gov/Archives/edgar/data/1820664/000195004726012352/0001950047-26-012352-index.htm,LOW
+2026-12-16T21:26:50+00:00,FORM_144,COHN,Cohen & Co Inc.,proposed sale $13K,12906,,https://www.sec.gov/Archives/edgar/data/1478247/000195779926000226/0001957799-26-000226-index.htm,LOW
+2026-12-16T21:26:51+00:00,FORM_144,LFST,"LifeStance Health Group, Inc.",proposed sale $776K,776004,,https://www.sec.gov/Archives/edgar/data/1845257/000195917326008875/0001959173-26-008875-index.htm,LOW
+2026-12-16T21:26:52+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $39K,38644,,https://www.sec.gov/Archives/edgar/data/1748979/000195004726012351/0001950047-26-012351-index.htm,LOW
+2026-12-16T21:26:52+00:00,FORM_144,CXM,"SPRINKLR, INC.",proposed sale $153K,152629,,https://www.sec.gov/Archives/edgar/data/1967575/000195004726012350/0001950047-26-012350-index.htm,LOW
+2026-12-16T21:26:53+00:00,FORM_144,PED,PEDEVCO CORP,proposed sale $158K,157560,,https://www.sec.gov/Archives/edgar/data/1748134/000010362326000052/0000103623-26-000052-index.htm,LOW
+2026-12-16T21:26:54+00:00,STAKE_13G,,AZUL SA,AZUL SA 5.6%,,,https://www.sec.gov/Archives/edgar/data/1432364/000090514826005360/0000905148-26-005360-index.htm,HIGH
