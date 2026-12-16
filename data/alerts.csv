@@ -11321,3 +11321,14 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T20:56:36+00:00,FORM_144,TDW,TIDEWATER INC,proposed sale $25.55M,25549795,,https://www.sec.gov/Archives/edgar/data/1105838/000110583826000013/0001105838-26-000013-index.htm,LOW
 2026-12-16T21:01:49+00:00,FORM_144,LOOP,"Loop Industries, Inc.",proposed sale $55K,54933,,https://www.sec.gov/Archives/edgar/data/1649149/000121390026130121/0001213900-26-130121-index.htm,LOW
 2026-12-16T21:01:49+00:00,FORM_144,CON,"Concentra Group Holdings Parent, Inc.",proposed sale $137K,136791,,https://www.sec.gov/Archives/edgar/data/2029835/000195917326008872/0001959173-26-008872-index.htm,LOW
+2026-12-16T21:07:20+00:00,INSIDER_CLUSTER,CAPL,CrossAmerica Partners LP,Topper Joseph V. Jr. $290K,290298,1,https://www.sec.gov/Archives/edgar/data/1556587/000155658726000004/0001556587-26-000004-index.htm,LOW
+2026-12-16T21:07:28+00:00,FORM_144,QCOM,QUALCOMM INCORPORATED,proposed sale $1.24M,1241411,,https://www.sec.gov/Archives/edgar/data/1888491/000195004726012340/0001950047-26-012340-index.htm,LOW
+2026-12-16T21:07:30+00:00,FORM_144,GAME,"GameSquare Holdings, Inc.",proposed sale $81K,80874,,https://www.sec.gov/Archives/edgar/data/1972219/000149315226057028/0001493152-26-057028-index.htm,LOW
+2026-12-16T21:07:31+00:00,FORM_144,NET,"CLOUDFLARE, INC.",proposed sale $286K,285608,,https://www.sec.gov/Archives/edgar/data/1786926/000195004726012339/0001950047-26-012339-index.htm,LOW
+2026-12-16T21:07:32+00:00,FORM_144,CRDO,CREDO TECHNOLOGY GROUP HOLDING LTD,proposed sale $1.78M,1780698,,https://www.sec.gov/Archives/edgar/data/1896170/000195004726012338/0001950047-26-012338-index.htm,LOW
+2026-12-16T21:07:33+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $3.00M,2995867,,https://www.sec.gov/Archives/edgar/data/2141210/000197449426000386/0001974494-26-000386-index.htm,LOW
+2026-12-16T21:07:34+00:00,FORM_144,RPRX,Royalty Pharma plc,proposed sale $917K,916818,,https://www.sec.gov/Archives/edgar/data/2096372/000196430626000546/0001964306-26-000546-index.htm,LOW
+2026-12-16T21:07:35+00:00,FORM_144,QCOM,QUALCOMM INCORPORATED,proposed sale $2.57M,2572505,,https://www.sec.gov/Archives/edgar/data/1687791/000195004726012337/0001950047-26-012337-index.htm,LOW
+2026-12-16T21:07:36+00:00,FORM_144,ALKS,Alkermes plc.,proposed sale $1.33M,1330087,,https://www.sec.gov/Archives/edgar/data/1524823/000196430626000545/0001964306-26-000545-index.htm,LOW
+2026-12-16T21:07:45+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $21.85M,21845547,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008873/0001959173-26-008873-index.htm,LOW
+2026-12-16T21:07:46+00:00,STAKE_13G,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000117266126005498/0001172661-26-005498-index.htm,LOW
