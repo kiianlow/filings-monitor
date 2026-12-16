@@ -11275,3 +11275,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T12:51:48+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $53K,53160,,https://www.sec.gov/Archives/edgar/data/1728659/000197640826001053/0001976408-26-001053-index.htm,LOW
 2026-12-16T13:01:41+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $16K,15535,,https://www.sec.gov/Archives/edgar/data/1961707/000196170726000003/0001961707-26-000003-index.htm,LOW
 2026-12-16T13:06:42+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $122K,121520,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001055/0001976408-26-001055-index.htm,LOW
+2026-12-16T13:11:43+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $29K,28939,,https://www.sec.gov/Archives/edgar/data/1888484/000188848426000002/0001888484-26-000002-index.htm,LOW
+2026-12-16T13:11:44+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $17K,17365,,https://www.sec.gov/Archives/edgar/data/1887442/000188744226000003/0001887442-26-000003-index.htm,LOW
