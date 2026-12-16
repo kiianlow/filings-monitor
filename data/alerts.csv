@@ -11340,3 +11340,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:12:01+00:00,FORM_144,LOW,"LOWE'S COMPANIES, INC.",proposed sale $6.91M,6909745,,https://www.sec.gov/Archives/edgar/data/1749656/000195004726012342/0001950047-26-012342-index.htm,LOW
 2026-12-16T21:12:01+00:00,FORM_144,KLIC,"KULICKE AND SOFFA INDUSTRIES, INC.",proposed sale $179K,178659,,https://www.sec.gov/Archives/edgar/data/1848475/000195004726012341/0001950047-26-012341-index.htm,LOW
 2026-12-16T21:12:02+00:00,FORM_144,COOK,"Traeger, Inc.",proposed sale $6.56M,6563246,,https://www.sec.gov/Archives/edgar/data/1872224/000187222426000004/0001872224-26-000004-index.htm,LOW
+2026-12-16T21:16:54+00:00,INSIDER_CLUSTER,TFIN,"Triumph Financial, Inc.",Anderson Charles Albert $702K,702288,2,https://www.sec.gov/Archives/edgar/data/1609406/000162828026079735/0001628280-26-079735-index.htm,LOW
+2026-12-16T21:16:56+00:00,INSIDER_BUY,APA,APA Corp,Joung Chansoo $1.14M,1142700,0,https://www.sec.gov/Archives/edgar/data/1841666/000135579926000010/0001355799-26-000010-index.htm,MEDIUM
+2026-12-16T21:17:08+00:00,FORM_144,FICO,FAIR ISAAC CORPORATION,proposed sale $2.43M,2434637,,https://www.sec.gov/Archives/edgar/data/1675736/000195004726012346/0001950047-26-012346-index.htm,LOW
+2026-12-16T21:17:13+00:00,FORM_144,ESTC,ELASTIC N.V.,proposed sale $780K,780444,,https://www.sec.gov/Archives/edgar/data/1829070/000195004726012345/0001950047-26-012345-index.htm,LOW
+2026-12-16T21:17:13+00:00,FORM_144,GRMN,GARMIN LTD,proposed sale $662K,662409,,https://www.sec.gov/Archives/edgar/data/1450652/000196922326001282/0001969223-26-001282-index.htm,LOW
+2026-12-16T21:17:13+00:00,FORM_144,GRMN,GARMIN LTD,proposed sale $1.43M,1428662,,https://www.sec.gov/Archives/edgar/data/1264835/000196922326001281/0001969223-26-001281-index.htm,LOW
+2026-12-16T21:17:14+00:00,STAKE_13G,,"Concord Innovation Fund II, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1842109/000119312526499380/0001193125-26-499380-index.htm,LOW
