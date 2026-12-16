@@ -11332,3 +11332,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:07:36+00:00,FORM_144,ALKS,Alkermes plc.,proposed sale $1.33M,1330087,,https://www.sec.gov/Archives/edgar/data/1524823/000196430626000545/0001964306-26-000545-index.htm,LOW
 2026-12-16T21:07:45+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $21.85M,21845547,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008873/0001959173-26-008873-index.htm,LOW
 2026-12-16T21:07:46+00:00,STAKE_13G,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000117266126005498/0001172661-26-005498-index.htm,LOW
+2026-12-16T21:11:36+00:00,FORM_144,NEGG,"Newegg Commerce, Inc.",proposed sale $122K,121542,,https://www.sec.gov/Archives/edgar/data/1971269/000196922326001280/0001969223-26-001280-index.htm,LOW
+2026-12-16T21:11:45+00:00,INSIDER_BUY,NXGL,"NEXGEL, INC.",Kieser Brian Joseph $1.11M,1114811,2,https://www.sec.gov/Archives/edgar/data/2133654/000149315226057031/0001493152-26-057031-index.htm,LOW
+2026-12-16T21:11:59+00:00,FORM_144,COHR,COHERENT CORP.,proposed sale $250K,250165,,https://www.sec.gov/Archives/edgar/data/1902257/000195004726012344/0001950047-26-012344-index.htm,LOW
+2026-12-16T21:12:00+00:00,FORM_144,EVCM,EverCommerce Inc.,proposed sale $149K,148758,,https://www.sec.gov/Archives/edgar/data/1856906/000195917326008874/0001959173-26-008874-index.htm,LOW
+2026-12-16T21:12:00+00:00,FORM_144,PTGX,"PROTAGONIST THERAPEUTICS, INC.",proposed sale $2.92M,2915000,,https://www.sec.gov/Archives/edgar/data/1553338/000195004726012343/0001950047-26-012343-index.htm,LOW
+2026-12-16T21:12:01+00:00,FORM_144,LOW,"LOWE'S COMPANIES, INC.",proposed sale $6.91M,6909745,,https://www.sec.gov/Archives/edgar/data/1749656/000195004726012342/0001950047-26-012342-index.htm,LOW
+2026-12-16T21:12:01+00:00,FORM_144,KLIC,"KULICKE AND SOFFA INDUSTRIES, INC.",proposed sale $179K,178659,,https://www.sec.gov/Archives/edgar/data/1848475/000195004726012341/0001950047-26-012341-index.htm,LOW
+2026-12-16T21:12:02+00:00,FORM_144,COOK,"Traeger, Inc.",proposed sale $6.56M,6563246,,https://www.sec.gov/Archives/edgar/data/1872224/000187222426000004/0001872224-26-000004-index.htm,LOW
