@@ -11250,3 +11250,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T00:26:31+00:00,STAKE_13D,,Talawar Tx Inc.,Talawar Tx Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2140859/000119312526498009/0001193125-26-498009-index.htm,LOW
 2026-12-16T00:36:41+00:00,FORM_144,KDK,"Kodiak AI, Inc.",proposed sale $6K,5701,,https://www.sec.gov/Archives/edgar/data/2084546/000196858226001274/0001968582-26-001274-index.htm,LOW
 2026-12-16T00:46:48+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $24K,23899,,https://www.sec.gov/Archives/edgar/data/2144890/000214489026000010/0002144890-26-000010-index.htm,LOW
+2026-12-16T00:51:38+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $110K,109647,,https://www.sec.gov/Archives/edgar/data/1920475/000192047526000024/0001920475-26-000024-index.htm,LOW
