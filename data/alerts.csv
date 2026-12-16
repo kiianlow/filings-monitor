@@ -11280,3 +11280,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T13:21:48+00:00,FORM_144,TDW,TIDEWATER INC,proposed sale $26.35M,26346088,,https://www.sec.gov/Archives/edgar/data/1105838/000110583826000012/0001105838-26-000012-index.htm,LOW
 2026-12-16T14:21:32+00:00,INSIDER_CLUSTER,CLF,CLEVELAND-CLIFFS INC.,Goncalves Celso L Jr $511K,510874,1,https://www.sec.gov/Archives/edgar/data/1880965/000076406526000127/0000764065-26-000127-index.htm,LOW
 2026-12-16T15:06:56+00:00,FORM_144,SMA,"SmartStop Self Storage REIT, Inc.",proposed sale $16K,16141,,https://www.sec.gov/Archives/edgar/data/1672825/000195917326008853/0001959173-26-008853-index.htm,LOW
+2026-12-16T15:11:45+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $844K,843694,,https://www.sec.gov/Archives/edgar/data/1979088/000195917326008854/0001959173-26-008854-index.htm,LOW
