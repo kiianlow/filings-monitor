@@ -1,26 +1,26 @@
 # Current state
 
-## 16 Dec 2026: CONGRESS upgrade built, not deployed
+## 16 Dec 2026: CONGRESS upgrade live
 
-Branch `congress-upgrade` (8 commits after `main` at `ca7d5dec7`) holds Kiian's upgrade of 16 Dec 2026. Nothing below is live until the pull request is merged, the `MY_TICKERS` secret is added and `Kick.gs` and `Status.gs` are pasted (`DEPLOYMENT.md`, "Going live with the 16 Dec 2026 upgrade").
+Live since 16 Dec 2026, Singapore late morning. Pull request #10 (one commit, `upgrade`) merged by Kiian at 02:50 UTC (merge `38445dc91`); Tests green on the pull request and on `main`. Kiian added the `MY_TICKERS` secret. Event Outcomes run by hand: green, created `state/outcomes_state.json`, and sent the 15 Dec PPI outcome (late, with its Released line). Diagnostics run by hand: green, and every line of "Event outcomes connectivity" said OK from GitHub's machines (Forex Factory, BLS API v1 without a key, Fed feed, Yahoo ES=F, earnings dates); earnings connectivity found MU and NKE reporting 17 Dec. Kiian pasted the new `Kick.gs` (578 lines) and `Status.gs` (683 lines), deployed `Status.gs` as a new version, and reported `checkTriggers`, `testKick` (monitor.yml and outcomes.yml 204) and `testStatusJson` (six rows, OUTCOMES first, none stale) all correct. Not yet seen live: a scheduled outcome (next tracked release: jobs report, 8 Jan 2027), an earnings result (MU, 17 Dec after the US close), a Fear & Greed shift in the new format, and the next Monday digest (21 Dec). Builds HQ still maps SCOUT CONGRESS to the old HALTS row until its next release.
 
 | Feature | Status | Evidence |
 |---|---|---|
-| Fear & Greed: only the shift | Built, tested | tests; dry run with the real level (Extreme Fear, 22.1) |
-| Events digest: blank line between days | Built, tested | tests; dry run of this week's real feed |
-| Event outcomes (Fed, CPI, PPI, jobs) | Built, tested, **not live** | tests; dry runs with real data: 15 Dec PPI (real forecast, BLS, ES=F), 9 Dec Fed, 10 Dec CPI, 4 Dec jobs. Sources reached from the owner's Mac only |
-| Earnings results for `MY_TICKERS` | Built, tested, **not live** | tests; dry run against real Yahoo data |
-| Names that matter, Form 144 at $100M | Built, tested, **not live** | tests; 30-day replay: 416 alerts become 45 |
-| "Why:" line on insider buys | Built, tested, **not live** | tests; replay lines in the owner's scratch folder |
-| Congress: famous members any size, others $250,001+, stocks only | Built, tested, **not live** | tests; 30-day replay: 6 filings become 2 |
-| Trading halts removed | Built, **not live** | tests; halts.py and halts.yml deleted on the branch |
-| Kick.gs (outcomes kick) and Status.gs (OUTCOMES row) | Built, tested in Node, **not pasted** | 153 of 153 Node tests, a simulated winter and summer week |
+| Fear & Greed: only the shift | Built, tested, live 16 Dec 2026 | tests; dry run with the real level (Extreme Fear, 22.1) |
+| Events digest: blank line between days | Built, tested, live 16 Dec 2026 | tests; dry run of this week's real feed |
+| Event outcomes (Fed, CPI, PPI, jobs) | Built, tested, live 16 Dec 2026 | tests; dry runs with real data: 15 Dec PPI (real forecast, BLS, ES=F), 9 Dec Fed, 10 Dec CPI, 4 Dec jobs. Sources reached from the owner's Mac only |
+| Earnings results for `MY_TICKERS` | Built, tested, live 16 Dec 2026 | tests; dry run against real Yahoo data |
+| Names that matter, Form 144 at $100M | Built, tested, live 16 Dec 2026 | tests; 30-day replay: 416 alerts become 45 |
+| "Why:" line on insider buys | Built, tested, live 16 Dec 2026 | tests; replay lines in the owner's scratch folder |
+| Congress: famous members any size, others $250,001+, stocks only | Built, tested, live 16 Dec 2026 | tests; 30-day replay: 6 filings become 2 |
+| Trading halts removed | Built, live 16 Dec 2026 | tests; halts.py and halts.yml deleted on the branch |
+| Kick.gs (outcomes kick) and Status.gs (OUTCOMES row) | Built, tested in Node, pasted 16 Dec 2026 | 153 of 153 Node tests, a simulated winter and summer week |
 
 Tests on the branch: 404 of 404 Python, `pyflakes` clean, 153 of 153 Apps Script. Four fresh-eyes review rounds found eighteen problems. All are fixed with tests (CHANGELOG, 16 Dec 2026). The fixes of the fourth round were not reviewed again.
 
 Known limits of the new parts: outcome messages arrive about 25 minutes after a release (Yahoo's futures data is about 10 minutes behind). A private (`MY_TICKERS`-only) message that Telegram refuses is not kept for later. Core PPI is taken as final demand less foods and energy (not checkable against the BLS page, which refuses scripts).
 
-The rest of this file describes the 18 Nov 2026 release, still live.
+The rest of this file describes the 18 Nov 2026 release, which the 16 Dec 2026 upgrade builds on.
 
 
 "Verified" below means seen working in a live run or proven by a test result named here. Everything else is marked unverified.

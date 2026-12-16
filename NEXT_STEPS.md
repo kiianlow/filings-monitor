@@ -2,15 +2,15 @@
 
 Nothing critical is open. Do not implement the optional items below unless the owner asks.
 
-## 0. The 16 Dec 2026 upgrade (branch `congress-upgrade`)
+## 0. The 16 Dec 2026 upgrade (live since 16 Dec 2026)
 
 | When | Do or check | Who |
 |---|---|---|
-| Go live | Merge the pull request, add `MY_TICKERS`, run Event Outcomes once, run Diagnostics, paste `Kick.gs` and `Status.gs` (New version). Steps in `DEPLOYMENT.md` | Kiian |
+| Go live | Done 16 Dec 2026: pull request #10 merged, `MY_TICKERS` added, Event Outcomes and Diagnostics green, `Kick.gs` and `Status.gs` pasted (New version), checkTriggers, testKick and testStatusJson correct | Kiian, done |
 | Same release | Builds HQ: SCOUT CONGRESS reads OUTCOMES instead of HALTS, by the `stale` field | Claude, with the DROPS release |
-| Day of the merge | Diagnostics, step "Event outcomes connectivity": every source OK from GitHub (BLS, Fed, Yahoo, Nasdaq, Wikipedia were only tried from the Mac) | Claude or Kiian |
-| Next CPI, PPI, jobs or Fed release | the outcome message arrives about 25 minutes after, once | Kiian watches |
-| Next earnings of a stock on `MY_TICKERS` | one `EARNINGS · TICKER` message | Kiian watches |
+| Day of the merge | Done 16 Dec 2026: Diagnostics, "Event outcomes connectivity", every source OK from GitHub (Forex Factory, BLS v1, Fed feed, Yahoo ES=F, earnings dates). Nasdaq and Wikipedia list refreshes are seen on the first monthly refresh | done |
+| Next CPI, PPI, jobs or Fed release (first: jobs report, Fri 8 Jan 2027, 21:30 SGT) | the outcome message arrives about 25 minutes after, once | Kiian watches |
+| Next earnings of a stock on `MY_TICKERS` (one reports 17 Dec after the US close) | one `EARNINGS · TICKER` message | Kiian watches |
 | First month | insider and sale alerts about 30 a month (replay: 29 for 16 Nov-15 Dec). Tune `FOREIGN_NAMES` or `FORM144_MIN_VALUE` only if Kiian asks | Kiian |
 | Any time | optional `BLS_API_KEY` | Kiian |
 | Any time | delete `state/halts_seen.json` and `state/halts_state.json` on GitHub if wanted (no longer read; code commits never touch `state/`) | Kiian, optional |
