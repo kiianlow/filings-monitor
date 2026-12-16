@@ -11310,3 +11310,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T19:21:52+00:00,FORM_144,CW,Curtiss-wright Corporation,proposed sale $936K,936161,,https://www.sec.gov/Archives/edgar/data/1836007/000196922326001278/0001969223-26-001278-index.htm,LOW
 2026-12-16T19:36:38+00:00,FORM_144,CW,Curtiss-Wright Coproration,proposed sale $1.19M,1191938,,https://www.sec.gov/Archives/edgar/data/1621241/000196922326001279/0001969223-26-001279-index.htm,LOW
 2026-12-16T19:42:01+00:00,FORM_144,CARL,"CARLSMED, INC.",proposed sale $54K,54048,,https://www.sec.gov/Archives/edgar/data/1794546/000195917326008868/0001959173-26-008868-index.htm,LOW
+2026-12-16T19:56:34+00:00,FORM_144,DORM,DORMAN  PRODUCTS INC,proposed sale $9.45M,9450000,,https://www.sec.gov/Archives/edgar/data/1206109/000162828026079632/0001628280-26-079632-index.htm,LOW
+2026-12-16T19:56:39+00:00,FORM_144,IBEX,IBEX Ltd,proposed sale $170K,170400,,https://www.sec.gov/Archives/edgar/data/1973678/000100027526000144/0001000275-26-000144-index.htm,LOW
