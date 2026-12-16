@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-outcomes.txt
       - name: Congress connectivity
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
@@ -45,15 +45,17 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python trump.py test
         continue-on-error: true
-      - name: Trading halts connectivity
-        env:
-          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python halts.py test
-        continue-on-error: true
       - name: US events connectivity
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python events.py test
+        continue-on-error: true
+      - name: Event outcomes connectivity
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MY_TICKERS: ${{ secrets.MY_TICKERS }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+        run: python outcomes.py test
         continue-on-error: true
       - name: Earnings connectivity
         env:

@@ -9,7 +9,7 @@ import pytest
 import earnings
 import events
 import monitor
-from conftest import body_of, flat
+from conftest import body_of, flat, rows_of
 
 ROOT = Path(__file__).resolve().parent.parent
 SGT = timezone(timedelta(hours=8))
@@ -261,6 +261,34 @@ def test_events_digest_is_sent_once_per_week_in_singapore_time(ff, tg):
     assert "German" not in msg and msg.split("\n")[1] == "All times Singapore"
     events.run_digest(force=True)
     assert len(tg.sent) == 2
+
+
+def test_events_digest_has_a_blank_line_between_days(ff, tg):
+    """Kiian, 16 Dec 2026: an empty line between days so the week reads
+    less cluttered. Events on the same day stay together."""
+    ff["data"] = [ev("CPI m/m", "2026-11-12T08:30:00-05:00"),
+                  ev("FOMC Member Daly Speaks", "2026-11-17T11:00:00-05:00"),
+                  ev("Core CPI m/m", "2026-11-12T08:30:00-05:00"),
+                  ev("Retail Sales m/m", "2026-11-17T08:30:00-05:00"),
+                  ev("Unemployment Claims", "2026-11-13T08:30:00-05:00")]
+    events.run_digest()
+    assert rows_of(flat(body_of(tg.texts[0]))) == [
+        "Thu 12 Nov 21:30  CPI m/m",
+        "Thu 12 Nov 21:30  Core CPI m/m",
+        "",
+        "Fri 13 Nov 21:30  Unemployment Claims",
+        "",
+        "Tue 17 Nov 21:30  Retail Sales m/m",
+        "",
+        "Wed 18 Nov 00:00  FOMC Member Daly Speaks",
+    ]
+
+
+def test_events_digest_with_one_day_has_no_blank_line(ff, tg):
+    ff["data"] = [ev("CPI m/m", "2026-11-12T08:30:00-05:00"),
+                  ev("Core CPI m/m", "2026-11-12T08:30:00-05:00")]
+    events.run_digest()
+    assert "" not in rows_of(body_of(tg.texts[0]))
 
 
 def test_events_feed_failure_is_announced_once_then_recovers(ff, tg):

@@ -19,11 +19,11 @@ sys.path.insert(0, str(ROOT))
 os.environ.setdefault("SEC_USER_AGENT", "Test Suite tests@example.org")
 
 import monitor  # noqa: E402
-import halts  # noqa: E402
 import congress  # noqa: E402
 import trump  # noqa: E402
 import earnings  # noqa: E402
 import events  # noqa: E402
+import outcomes  # noqa: E402
 
 FAKE_TOKEN = "1234567890:TESTtoken_notreal_abcdefghijklmnopqrs"
 FAKE_CHAT = "-1000000000001"
@@ -99,12 +99,9 @@ def sandbox(tmp_path, monkeypatch):
         m(monitor, name, state / fname)
     m(monitor, "ALERTS_CSV", data / "alerts.csv")
     m(monitor, "BUYS_CSV", data / "buys.csv")
+    m(monitor, "INDEX_FILE", state / "index_members.json")
+    m(monitor, "MY_TICKERS", frozenset())
 
-    m(halts, "STATE_DIR", state)
-    m(halts, "SEEN_FILE", state / "halts_seen.json")
-    m(halts, "STATE_FILE", state / "halts_state.json")
-    m(halts, "DATA_DIR", data)
-    m(halts, "HALTS_CSV", data / "halts.csv")
     m(congress, "STATE_DIR", state)
     m(congress, "DATA_DIR", data)
     m(congress, "SEEN_FILE", state / "congress_seen.json")
@@ -119,6 +116,10 @@ def sandbox(tmp_path, monkeypatch):
     m(earnings, "STATE_FILE", state / "earnings_state.json")
     m(events, "STATE_DIR", state)
     m(events, "STATE_FILE", state / "events_state.json")
+    m(outcomes, "STATE_DIR", state)
+    m(outcomes, "STATE_FILE", state / "outcomes_state.json")
+    m(outcomes, "MY_TICKERS", frozenset())
+    m(outcomes, "BLS_API_KEY", "")
 
     # Per-run globals and caches.
     m(monitor, "alerts_sent", 0)

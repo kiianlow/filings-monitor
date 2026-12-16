@@ -1,4 +1,4 @@
-"""halts.py, congress.py and trump.py."""
+"""congress.py and trump.py."""
 
 import csv
 import json
@@ -7,281 +7,11 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 import congress
-import halts
 import monitor
 import trump
-from conftest import FakeResponse, body_of, flat, rows_of
+from conftest import FakeResponse, body_of
 
 UTC = timezone.utc
-
-
-# ================================================================== halts
-
-def halt_item(symbol, code, time="09:41:23", date="11/17/2026", name="Acme Corp",
-              rdate="", rtime=""):
-    return (f"<item><title>{symbol}</title><ndm:IssueSymbol>{symbol}</ndm:IssueSymbol>"
-            f"<ndm:IssueName>{name}</ndm:IssueName><ndm:ReasonCode>{code}</ndm:ReasonCode>"
-            f"<ndm:HaltDate>{date}</ndm:HaltDate><ndm:HaltTime>{time}</ndm:HaltTime>"
-            f"<ndm:Market>NASDAQ</ndm:Market><ndm:ResumptionDate>{rdate}</ndm:ResumptionDate>"
-            f"<ndm:ResumptionTradeTime>{rtime}</ndm:ResumptionTradeTime>"
-            f"<ndm:PauseThresholdPrice></ndm:PauseThresholdPrice></item>")
-
-
-def halts_feed(*items):
-    return ('<?xml version="1.0" encoding="utf-8"?><rss version="2.0" '
-            'xmlns:ndm="http://www.nasdaqtrader.com/"><channel>'
-            + "".join(items) + "</channel></rss>")
-
-
-@pytest.fixture
-def feed(tg, monkeypatch):
-    monkeypatch.setattr(monitor, "OUTBOX_NAME", "halts")
-    holder = {"xml": halts_feed()}
-    monkeypatch.setattr(halts, "fetch_feed", lambda tries=2: holder["xml"])
-    return holder
-
-
-def test_parse_copes_with_the_mis_decoded_byte_order_mark():
-    xml = "ï»¿" + halts_feed(halt_item("ABC", "t1"))
-    rows = halts.parse(xml)
-    assert rows[0]["symbol"] == "ABC" and rows[0]["code"] == "T1"
-    assert halts.parse(b"\xef\xbb\xbf" + halts_feed(halt_item("ABC", "T1")).encode())[0]["symbol"] == "ABC"
-    assert halts.parse("<html>blocked</html") is None
-
-
-def test_alert_codes_are_news_suspensions_and_the_real_market_wide_ones():
-    assert halts.ALERT_ON == {"T1", "H10", "MWC0", "MWC1", "MWC2", "MWC3", "MWCQ"}
-    assert "M" not in halts.ALERT_ON and "LUDP" not in halts.ALERT_ON
-    assert "market" not in halts.HALT_CODES["M"].lower().replace("nyse", "")
-    assert all(c in halts.HALT_CODES for c in halts.ALERT_ON)
-
-
-def test_single_stock_volatility_pauses_no_longer_alert(feed, tg):
-    feed["xml"] = halts_feed(halt_item("AAA", "M"), halt_item("BBB", "LUDP"),
-                             halt_item("CCC", "T2"), halt_item("DDD", "D"))
-    halts.run()
-    assert tg.sent == []
-    assert len(json.loads(halts.SEEN_FILE.read_text())) == 4      # still recorded
-
-
-def test_news_pending_halt_alerts_once_with_new_york_and_singapore_time(feed, tg):
-    feed["xml"] = halts_feed(halt_item("ABC", "T1", time="09:41:23", date="11/17/2026"))
-    halts.run()
-    halts.run()                                                   # same feed again
-    assert len(tg.sent) == 1
-    msg = body_of(tg.texts[0])
-    head, sub = msg.split("\n")[:2]
-    assert head.startswith("<b>TRADING HALT · ABC</b>")
-    assert sub.endswith("T1, news pending")                       # was the EVENT row
-    assert ("Halted     22:41 SGT 17 Nov\n"
-            "           09:41 New York 17 Nov") in msg
-    assert "Resumes    not yet announced" in msg
-    assert "T1 means news is pending." in msg
-    st = json.loads(halts.STATE_FILE.read_text())
-    assert st["items_in_feed"] == 1 and st["fail_count"] == 0 and "last_ok" in st
-
-
-@pytest.mark.parametrize("d,t,want", [
-    ("11/17/2026", "09:41:23", "09:41 ET 17 Nov (22:41 SGT)"),             # winter, UTC-5
-    ("07/15/2026", "09:41:23", "09:41 ET 15 Jul (21:41 SGT)"),             # summer, UTC-4
-    ("11/17/2026", "15:50:00", "15:50 ET 17 Nov (04:50 SGT 18 Nov)"),      # next day in SG
-    ("", "", ""), ("11/17/2026", "", "11/17/2026"), ("bad", "09:41:23", "09:41:23 bad"),
-])
-def test_when_label(d, t, want):
-    assert halts.when_label(d, t) == want
-
-
-def test_more_than_three_halts_are_grouped_into_one_message(feed, tg):
-    feed["xml"] = halts_feed(*[halt_item(f"S{i}", "T1", time=f"10:0{i}:00") for i in range(5)])
-    halts.run()
-    assert len(tg.sent) == 1
-    msg = body_of(tg.texts[0])
-    assert msg.startswith("<b>5 TRADING HALTS</b>") and "S0" in msg and "S4" in msg
-
-
-def test_market_wide_circuit_breaker_is_one_message_however_many_rows(feed, tg):
-    rows = [halt_item(f"S{i}", "MWC1", time="13:05:00") for i in range(40)]
-    feed["xml"] = halts_feed(halt_item("ABC", "T1"), *rows)
-    halts.run()
-    titles = [body_of(t).split("</b>")[0] for t in tg.texts]
-    assert titles == ["<b>MARKET-WIDE TRADING HALT", "<b>TRADING HALT · ABC"]
-    mw = flat(body_of(tg.texts[0]))
-    assert "Event      MWC1 · level 1" in mw
-    assert "Feed rows  40" in rows_of(mw)
-    assert "13:05 New York" in mw and "S17" not in mw
-
-
-CHALLENGE = ('<html>\n<head>\n<META NAME="robots" CONTENT="noindex,nofollow">\n'
-             '<script src="/_Incapsula_Resource?x=1">\n</script>\n<body>\n</body></html>')
-
-
-class FakeSession:
-    def __init__(self, answers):
-        self.answers = list(answers)
-        self.calls = 0
-        self.cookies = type("Jar", (), {"clear": lambda self: None})()
-
-    def get(self, url, **kw):
-        self.calls += 1
-        return self.answers.pop(0)
-
-
-def test_a_bot_check_page_is_retried_instead_of_ending_the_run(monkeypatch):
-    s = FakeSession([FakeResponse(200, CHALLENGE), FakeResponse(200, halts_feed(halt_item("A", "T1")))])
-    monkeypatch.setattr(halts, "session", s)
-    monkeypatch.setattr(halts.time, "sleep", lambda _: None)
-    text = halts.fetch_feed()
-    assert s.calls == 2 and halts.parse(text)[0]["symbol"] == "A"
-
-
-def test_a_bot_check_on_every_try_is_still_reported_as_unparseable(monkeypatch):
-    s = FakeSession([FakeResponse(200, CHALLENGE)] * 3)
-    monkeypatch.setattr(halts, "session", s)
-    pauses = []
-    monkeypatch.setattr(halts.time, "sleep", pauses.append)
-    text = halts.fetch_feed()
-    # one retry only, after a pause: hammering the filter makes it worse
-    assert s.calls == 2 and pauses == [8]
-    assert text == CHALLENGE and halts.parse(text) is None
-
-
-def test_the_real_feed_with_its_byte_order_mark_counts_as_the_feed():
-    assert halts.looks_like_feed("﻿" + halts_feed())
-    assert halts.looks_like_feed("ï»¿" + halts_feed())
-    assert not halts.looks_like_feed(CHALLENGE) and not halts.looks_like_feed(None)
-
-
-def read_halts_csv():
-    with halts.HALTS_CSV.open(newline="", encoding="utf-8") as f:
-        return list(csv.reader(f))
-
-
-def test_new_halts_are_recorded_once_without_volatility_pauses(feed, tg):
-    feed["xml"] = halts_feed(halt_item("AAA", "T1"), halt_item("BBB", "M"),
-                             halt_item("CCC", "LUDP"), halt_item("DDD", "LUDS"))
-    halts.run()
-    halts.run()                                                   # same feed again
-    rows = read_halts_csv()
-    assert rows[0] == halts.HALTS_HEADER
-    assert [(r[1], r[3], r[8]) for r in rows[1:]] == [("AAA", "T1", "yes"),
-                                                      ("BBB", "M", "no")]
-    assert rows[1][4] == "News pending" and rows[1][5] == "09:41 ET 17 Nov (22:41 SGT)"
-
-
-def test_no_history_file_until_there_is_something_to_record(feed, tg):
-    feed["xml"] = halts_feed(halt_item("CCC", "LUDP"))
-    halts.run()
-    assert not halts.HALTS_CSV.exists()
-
-
-def test_history_failure_never_stops_the_seen_list_being_saved(feed, tg, monkeypatch):
-    def boom(_):
-        raise OSError("disk full")
-    monkeypatch.setattr(halts, "record_history", boom)
-    feed["xml"] = halts_feed(halt_item("AAA", "T1"))
-    halts.run()
-    halts.run()
-    assert len(tg.sent) == 1                                      # not re-sent
-    assert len(json.loads(halts.SEEN_FILE.read_text())) == 1
-
-
-def test_history_is_trimmed_to_a_year_only_when_the_oldest_row_expires(feed, tg):
-    old = (datetime.now(UTC) - timedelta(days=400)).isoformat(timespec="seconds")
-    recent = (datetime.now(UTC) - timedelta(days=10)).isoformat(timespec="seconds")
-    with halts.HALTS_CSV.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(halts.HALTS_HEADER)
-        w.writerow([old, "OLD", "x", "T1", "", "", "", "", "yes"])
-        w.writerow([recent, "MID", "x", "T1", "", "", "", "", "yes"])
-    feed["xml"] = halts_feed(halt_item("NEW", "T1"))
-    halts.run()
-    assert [r[1] for r in read_halts_csv()[1:]] == ["MID", "NEW"]
-    before = halts.HALTS_CSV.read_bytes()
-    halts.prune_history()                                         # nothing expired
-    assert halts.HALTS_CSV.read_bytes() == before
-
-
-def test_a_whole_market_halt_alerts_once_whatever_the_row_count(feed, tg):
-    rows = [halt_item(f"S{i}", "MWC1", time="13:05:00") for i in range(5000)]
-    feed["xml"] = halts_feed(halt_item("ABC", "T1"), *rows)
-    for _ in range(3):
-        halts.run()
-    titles = [body_of(t).split("</b>")[0] for t in tg.texts]
-    assert titles.count("<b>MARKET-WIDE TRADING HALT") == 1 and titles.count("<b>TRADING HALT · ABC") == 1
-    assert "Feed rows  5000" in rows_of(body_of(tg.texts[0]))
-    seen = json.loads(halts.SEEN_FILE.read_text())
-    assert len(seen) == 2 and "MW|MWC1|11/17/2026" in seen
-    assert len(read_halts_csv()) == 3                     # header, T1, one MWC1 row
-
-
-def test_a_halt_that_began_and_ended_between_runs_says_it_ended(feed, tg):
-    feed["xml"] = halts_feed(halt_item("S1", "MWC1", time="13:05:00"),
-                             halt_item("S1", "MWCQ", time="13:20:00"))
-    halts.run()
-    msg = body_of(tg.texts[0])
-    assert len(tg.sent) == 1 and msg.startswith("<b>MARKET-WIDE HALT, ALREADY ENDED</b>")
-    assert "pause all US stock trading" not in msg
-
-
-def test_market_wide_history_row_is_labelled_market_not_a_stock(feed, tg):
-    feed["xml"] = halts_feed(*[halt_item(f"S{i}", "MWC1", time="13:05:00") for i in range(3)])
-    halts.run()
-    row = read_halts_csv()[1]
-    assert row[1] == "MARKET" and row[2] == "All listed securities (3 rows)" and row[3] == "MWC1"
-
-
-def test_a_market_wide_halt_without_a_symbol_still_alerts(feed, tg):
-    item = halt_item("", "MWC1", time="13:05:00")
-    feed["xml"] = halts_feed(item, halt_item("", "T1"))   # symbol-less T1 is still dropped
-    halts.run()
-    assert len(tg.sent) == 1 and body_of(tg.texts[0]).startswith("<b>MARKET-WIDE TRADING HALT</b>")
-
-
-def test_a_higher_circuit_breaker_level_alerts_again_the_same_day(feed, tg):
-    feed["xml"] = halts_feed(halt_item("S1", "MWC1", time="13:05:00"))
-    halts.run()
-    feed["xml"] = halts_feed(halt_item("S1", "MWC1", time="13:05:00"),
-                             halt_item("S1", "MWC2", time="14:10:00"))
-    halts.run()
-    assert len(tg.sent) == 2 and "MWC2" in body_of(tg.texts[1])
-
-
-def test_market_wide_resumption_has_its_own_title(feed, tg):
-    feed["xml"] = halts_feed(halt_item("ALL", "MWCQ", time="13:20:00"))
-    halts.run()
-    assert body_of(tg.texts[0]).startswith("<b>MARKET-WIDE HALT ENDED</b>")
-
-
-def test_feed_failure_is_stamped_and_keeps_the_last_good_time(feed, tg, monkeypatch):
-    feed["xml"] = halts_feed(halt_item("ABC", "T1"))
-    halts.run()
-    good = json.loads(halts.STATE_FILE.read_text())["last_ok"]
-    monkeypatch.setattr(halts, "fetch_feed", lambda tries=2: None)
-    halts.run()
-    monkeypatch.setattr(halts, "fetch_feed", lambda tries=2: "<html>block page</html")
-    halts.run()
-    st = json.loads(halts.STATE_FILE.read_text())
-    assert st["last_ok"] == good and st["fail_count"] == 2
-    assert st["last_error"] == "feed not parseable as XML"
-
-
-def test_halt_that_cannot_be_sent_is_delivered_by_the_next_run(feed, tg, monkeypatch):
-    feed["xml"] = halts_feed(halt_item("ABC", "T1"))
-    tg.script = [FakeResponse(503)] * 3
-    halts.run()
-    assert tg.sent == [] and (monitor.STATE_DIR / "outbox_halts.json").exists()
-    monkeypatch.setattr(monitor, "_telegram_down", False)          # next run
-    halts.run()
-    assert len(tg.sent) == 1
-    assert "TRADING HALT" in tg.texts[0] and "Delayed delivery" in tg.texts[0]
-    assert not (monitor.STATE_DIR / "outbox_halts.json").exists()
-
-
-def test_seen_ledger_is_capped(feed, tg, monkeypatch):
-    monkeypatch.setattr(halts, "SEEN_MAX", 3)
-    feed["xml"] = halts_feed(*[halt_item(f"S{i}", "LUDP") for i in range(6)])
-    halts.run()
-    assert len(json.loads(halts.SEEN_FILE.read_text())) == 3
 
 
 # =============================================================== congress
@@ -432,7 +162,10 @@ def test_amounts_and_bands():
     assert congress.parse_amount("$1,001 - $15,000") == (1001, 15000)
     assert congress.parse_amount("Over $50,000,000") == (50000000, 50000000)
     assert congress.parse_amount("none") == (0, 0)
-    assert [congress.classify(x) for x in (15001, 50001, 500001)] == ["LOW", "MEDIUM", "HIGH"]
+    # 16 Dec 2026 (Kiian): an ordinary member's trade must start at $250,001.
+    assert [congress.classify(x) for x in (15001, 50001, 100001, 250001, 500001)] == [
+        "LOW", "LOW", "LOW", "MEDIUM", "HIGH"]
+    assert congress.PUSH_MIN_AMOUNT == 250_001
     assert congress.amount_label(0, 0) == "not disclosed"
 
 
@@ -511,7 +244,7 @@ def test_one_message_per_filing_and_every_trade_logged(house, tg):
     assert head.startswith("<b>CONGRESS FILING</b>")
     assert head.endswith("</b> · HIGH · ★ WATCHLIST") and sub.startswith("Nancy Pelosi · ")
     assert "BUY NVDA" in msg and "SELL SML" in msg            # watchlist: small trades too
-    assert "Treasury" not in msg and "1 bonds/funds" in msg
+    assert "Treasury" not in msg and "Left out   1 not a stock" in msg
     assert "ptr-pdfs" in msg and "/20001.pdf" in msg
     rows = list(csv.DictReader(congress.TRADES_CSV.open()))
     assert len(rows) == 3
@@ -524,6 +257,84 @@ def test_ordinary_member_only_pushes_trades_over_the_floor(house, tg):
     run_house()
     assert tg.sent == []
     assert len(list(csv.DictReader(congress.TRADES_CSV.open()))) == 1
+
+
+def trade(ticker, low, high, asset_type="ST", asset=None, action="BUY", day="2026-11-20"):
+    return {"asset": asset or f"{ticker} Inc - Common Stock", "ticker": ticker,
+            "action": action, "low": low, "high": high, "trade_date": day,
+            "asset_type": asset_type, "option_side": ""}
+
+
+def test_ordinary_member_needs_a_single_trade_of_250k(house, tg):
+    """Kiian, 16 Dec 2026: every member who is not famous only for one
+    trade whose band starts at $250,001. Smaller ones are logged only."""
+    house["index"] = [filing("20031", member="Jane Ordinary"),
+                      filing("20032", member="John Ordinary")]
+    house["pdf"]["20031"] = [trade("ZZQA", 100001, 250000), trade("ZZQB", 50001, 100000)]
+    house["pdf"]["20032"] = [trade("ZZQC", 250001, 500000), trade("ZZQD", 1001, 15000),
+                             trade("ZZQE", 15001, 50000)]
+    run_house()
+    assert len(tg.sent) == 1                                  # 20031 had none: not sent
+    msg = body_of(tg.texts[0])
+    assert "John Ordinary" in msg and "BUY ZZQC" in msg
+    assert "ZZQD" not in msg and "ZZQE" not in msg            # only qualifying lines
+    assert "Left out   2 smaller" in msg
+    assert len(list(csv.DictReader(congress.TRADES_CSV.open()))) == 5   # all logged
+    seen = json.loads(congress.SEEN_FILE.read_text())
+    assert "H|20031" in seen and "H|20032" in seen            # handled, not retried
+
+
+def test_famous_member_alerts_at_any_size(house, tg):
+    house["index"] = [filing("20033", member="Nancy Pelosi")]
+    house["pdf"]["20033"] = [trade("ZZQA", 1001, 15000)]
+    run_house()
+    assert len(tg.sent) == 1 and "BUY ZZQA" in body_of(tg.texts[0])
+
+
+def test_only_stocks_and_stock_options_reach_the_phone(house, tg):
+    house["index"] = [filing("20034", member="Nancy Pelosi")]
+    house["pdf"]["20034"] = [
+        trade("ZZQA", 1000001, 5000000),                                  # stock
+        trade("ZZQB", 250001, 500000, asset_type="OP"),                   # options
+        trade("ZZQFX", 1000001, 5000000, asset_type="MF", asset="Zzq Growth Fund"),
+        trade("ZZQE", 1000001, 5000000, asset_type="EF", asset="Zzq Sector ETF"),
+        trade("", 1000001, 5000000, asset_type="GS", asset="U.S. Treasury Note"),
+        trade("", 250001, 500000, asset_type="CS", asset="Zzq Inc Note 5% MAT 2030"),
+        trade("ZZQO", 250001, 500000, asset_type="OT", asset="Zzq Credit Fund"),
+        trade("", 1000001, 5000000, asset_type="PS", asset="Private Zzq Holdings"),
+    ]
+    run_house()
+    msg = body_of(tg.texts[0])
+    assert "BUY ZZQA" in msg and "BUY ZZQB" in msg
+    for gone in ("ZZQFX", "ZZQE", "Treasury", "ZZQO", "Private"):
+        assert gone not in msg, gone
+    assert "Left out   6 not stocks" in msg
+
+
+def test_funds_and_bonds_alone_are_not_sent_even_for_a_famous_member(house, tg):
+    house["index"] = [filing("20035", member="Nancy Pelosi")]
+    house["pdf"]["20035"] = [trade("", 5000001, 25000000, asset_type="GS",
+                                   asset="U.S. Treasury Bill")]
+    run_house()
+    assert tg.sent == []
+    assert len(list(csv.DictReader(congress.TRADES_CSV.open()))) == 1
+
+
+@pytest.mark.parametrize("row,stock", [
+    (trade("ZZQN", 1, 2, asset_type="ST"), True),
+    (trade("ZZQN", 1, 2, asset_type="OP"), True),
+    (trade("ZZQN", 1, 2, asset_type="EF"), False),
+    (trade("APHKX", 1, 2, asset_type="MF"), False),
+    (trade("", 1, 2, asset_type="ST"), False),                # no ticker, nothing to show
+    # Older PDFs print no type code: judged by name and ticker shape.
+    (trade("ZZQN", 1, 2, asset_type="", asset="Zzqn Corporation - Common Stock"), True),
+    (trade("KRSOX", 1, 2, asset_type="", asset="KKR Real Estate Select Trust Class U"), False),
+    (trade("SPY", 1, 2, asset_type="", asset="SPDR S&P 500 ETF Trust"), False),
+    (trade("ZZQF", 1, 2, asset_type="", asset="Zzq Income Fund Class I"), False),
+    (trade("ET", 1, 2, asset_type="", asset="Energy Transfer LP Common Units"), True),
+])
+def test_is_stock(row, stock):
+    assert congress.is_stock(row) is stock
 
 
 def test_house_stops_when_out_of_time_and_leaves_the_rest_unseen(house, tg, monkeypatch):

@@ -40,7 +40,7 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 ### D7. Halts: no `M`; market-wide codes; one key per level per day
 - **Problem:** `M` was mislabelled and 65% of halt pings; real market-wide halts were not watched; a whole-market halt would overflow the 4,000-key seen list.
 - **Chosen:** `ALERT_ON = T1, H10, MWC0-3, MWCQ`; market-wide rows keyed `MW|code|date`. **Reverse M:** add `"M"` to `ALERT_ON`.
-- **Status:** Permanent (the feed's market-wide layout is unobserved since March 2020; the code does not depend on it).
+- **Status:** Retired 16 Dec 2026: trading halts were removed (D34). Kept here for the history.
 
 ### D8. Heartbeat limits 12 h (SEC feeds), 48 h (congress); a red run when Telegram refuses the bot
 - **Problem:** 96 h limits hid a dead monitor for four days; a revoked token was invisible.
@@ -87,7 +87,7 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 ### D17. Halts: one gentle retry on Nasdaq's bot-check page, cookies kept
 - **Problem:** about 1 in 80 runs gets a challenge page. Three quick tries escalated to a harder block.
 - **Trade-offs:** a blocked run delays the halt about 5 minutes (next run, different machine). Nothing is lost.
-- **Status:** Review if the block rate rises.
+- **Status:** Retired 16 Dec 2026 with the halts module (D34).
 
 ### D18. Events digest: a feed counts only if it holds the digest's week
 - **Problem:** falling back to next week's feed on a Monday sent the following week as "this week" and recorded it as sent.
@@ -104,7 +104,7 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 ### D20. Halts history in its own file `data/halts.csv`
 - **Problem:** the planned alert-value analysis needs halts; `alerts.csv` belongs to monitor.yml (one writer per file).
 - **Chosen:** halts.yml writes `data/halts.csv` (skip LUDP/LUDS, rolling year).
-- **Status:** Permanent.
+- **Status:** Retired 16 Dec 2026. The file stays in the repo as history with no writer (D34).
 
 ### D21. Audit reports stay out of the public repo
 - **Problem:** one is a security report.
@@ -122,3 +122,77 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 
 ### D25. "OPTIONS KICK FAILED" warning left as it is
 - **Problem:** it lives in the OPTIONS bot's block of the shared `Kick.gs`, which must stay byte-identical (parity test). **Status:** Review only together with the OPTIONS bot.
+
+---
+
+## The CONGRESS upgrade of 16 Dec 2026
+
+Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "Kiian" marks his own choices: follow them. "Claude" marks details decided on his behalf: reversible, and listed in the CHANGELOG.
+
+### D26. Fear & Greed sends only the shift (Kiian)
+- **Problem:** the card carried the score, three past values, a note and a link. He only wants the change.
+- **Chosen:** bold `FEAR & GREED`, a blank line, `Extreme Fear -> Fear`. Same trigger: a change of level.
+- **Status:** Owner.
+
+### D27. A blank line between days in the weekly events digest (Kiian)
+- **Status:** Owner.
+
+### D28. Event outcomes after the Fed, CPI, PPI and jobs releases (Kiian)
+- **Problem:** the Monday digest says what is coming, not what came out.
+- **Chosen:** one short message per release: actual against expected with a word, then the S&P 500 futures move in the 15 minutes after it. Bullish at +0.30% or more, Bearish at -0.30% or less, otherwise Little reaction. He agreed to label by the market's measured first reaction, not by a fixed rule of what the numbers mean. Expected from the Forex Factory feed events.py reads. Actual from the BLS API and the Fed's own press release feed. Futures from Yahoo (ES=F, 5-minute bars). The Fed message buzzes like every other (Kiian).
+- **Trade-offs:** Yahoo's futures data runs about 10 minutes behind, so the message comes about 25 minutes after the release, not 15. The BLS API without a key allows 25 requests a day per address. The bot reads each release once, so this is enough. A free key (`BLS_API_KEY`) raises it to 500.
+- **Status:** Owner. Review the ±0.30% threshold after a few months of messages.
+
+### D29. How outcomes are worded and timed (Claude)
+- Figures are month on month, seasonally adjusted, as Forex Factory lists them. Headline and core in one CPI and one PPI message. Payrolls and the jobless rate in one JOBS message.
+- Core PPI is BLS "final demand less foods and energy" (WPSFD49104), the measure Forex Factory's "Core PPI m/m" describes. BLS also publishes "less foods, energy, and trade services" (WPSFD49116). The BLS website refuses scripts, so the match could not be checked against the release text.
+- Inflation and the jobless rate compare at the 0.1 shown. Payrolls within 10K of the forecast read "As expected" (the monthly figure's sampling error is about ±100K).
+- The Fed line: Hike, Cut or Hold with the new range. "Expected a hike" comes from the forecast against the previous rate (Forex Factory gives the top of the range). "As expected" when the actual top matches the forecast, else "Surprise".
+- Each release is tried on every run until the official figure appears. After 3 hours without one, a single message says so. A release first seen over 24 hours late is dropped quietly. One reference month is sent once only. A message more than an hour late says when the release came out (Singapore time).
+- **Status:** Review.
+
+### D30. yfinance only in the outcomes job (Claude)
+- **Problem:** Yahoo answered plain requests with HTTP 429 on 16 Dec 2026. Only a browser imitation (curl_cffi, which yfinance uses) got through.
+- **Chosen:** `yfinance==1.8.0` (the version STOCKS SCOUT runs, read from its run log) in `requirements-outcomes.txt`, installed only by outcomes.yml and Diagnostics, imported only when needed. The 5-minute filings monitor never loads it.
+- **Status:** Permanent. Update the pin together with STOCKS SCOUT.
+
+### D31. Names that matter (Kiian, list details Claude)
+- **Problem:** about 14 SEC alerts a day across about 300 tickers, many in names nobody follows (PDD, CMP, a Gladstone fund). The Nasdaq-100 alone would lose famous S&P 500 names.
+- **Chosen (Kiian):** insider buys, clusters and proposed sales reach Telegram only for the S&P 500, the Nasdaq-100, the biggest US-listed foreign names, his holdings and watchlist (`MY_TICKERS`, a secret), or a famous filer in any company. Proposed sales also need $100M (was $25M). Clusters keep their $250K floor. Stakes are unchanged (famous filers only).
+- **Chosen (Claude):** S&P 500 from Wikipedia's list, Nasdaq-100 from Nasdaq's own list (Wikipedia's Nasdaq-100 article lost its member table in 2026). Refreshed monthly by monitor.yml into `state/index_members.json`, a list of implausible size refused, the last good list kept, retried after 6 hours, seed copies of 16 Dec 2026 in `names_seed.py`. The foreign list (`FOREIGN_NAMES`) is about 50 names of roughly $40B and up, over-the-counter names left out. A smaller foreign name that matters to Kiian goes in `MY_TICKERS`. Filtered alerts are still logged at LOW.
+- **Replay, 16 Nov-15 Dec 2026:** 416 alerts sent become 45: 29 insider and sale alerts and 16 stakes.
+- **Status:** Owner. Review the foreign list once a year.
+
+### D32. A "Why:" line on insider buys, figures from Nasdaq (Kiian asked, source Claude)
+- **Chosen:** one line, only when there is something to say: first or biggest insider buy here in N months (`data/buys.csv`), the stock 30% or more below its 52-week high. N is the history the file really holds, up to 6 months (it started on 28 Aug 2026), and nothing is said with under 2 months.
+- **Why Nasdaq:** the plan said Yahoo's chart, but Yahoo refuses plain requests (D30). Nasdaq's quote summary answers them and is the host earnings.py already reads from GitHub. It gives the previous close and the 52-week high.
+- **Status:** Review.
+
+### D33. Congress: who, then size, stocks only (Kiian, fund reading Claude)
+- **Chosen (Kiian):** members on `NOTABLE_MEMBERS` at any size. Everyone else only for a single trade whose band starts at $250,001. Funds and bonds dropped.
+- **Chosen (Claude):** only the filer's own codes ST (stocks, including ADRs) and OP (options) count. ETFs (EF) count as funds. Older PDFs without a code count only if the name has no fund or ETF wording and the ticker is not shaped like a mutual fund's (five letters ending in X). The message lists only the qualifying lines and says how many were left out. A filing with none is not sent. Every trade is still logged.
+- **Replay, 16 Nov-15 Dec 2026:** 6 filings sent become 2 (both famous members). The old rule also let a mutual fund through.
+- **Status:** Owner.
+
+### D34. Trading halts removed (Kiian)
+- **Problem:** he found the halt alerts no help. The idea is kept in the vault.
+- **Chosen:** halts.py, halts.yml, their tests and every reference removed. `data/halts.csv` stays as history. The two halts state files stay in `state/` (code commits never touch it) and are no longer read.
+- **Kick (Claude):** the outcomes kick takes the halts kick's place in `Kick.gs`, so a refused outcomes kick counts towards FILINGS KICK FAILING and the KICK row, as the halts kick did.
+- **Status:** Owner.
+
+### D35. The outcomes job's health counts window time (Claude)
+- **Problem:** the job runs only 06:00-20:00 New York on weekdays. Its last run is always hours old at night and over the weekend.
+- **Chosen:** the heartbeat and the Status.gs OUTCOMES row call it stale once more than 3 hours of weekday 06:00-20:00 New York time have passed since its last good run. A normal night or weekend stays quiet, and a dead job stays red at any hour, including the 09:00 Singapore daily check. The job writes `last_ok` at least hourly while it runs.
+- **Status:** Permanent.
+
+### D36. `MY_TICKERS` never shows in the public repo (Kiian's rule, method Claude)
+- **Problem:** the repo, its `state/` and `data/` files and its Actions logs are public. His holdings and watchlist must not be readable there.
+- **Chosen:** the list is a GitHub secret. No code path logs a ticker from it, prints a message that names one, or writes one in the clear. An alert sent only because a stock is on the list leaves the same public trace as a name nobody follows: a LOW row in `alerts.csv`, no count in the run log, no send-attempt line, never the outbox. The cooldown of such a cluster is worked out from those public LOW rows (replayed so it runs 7 days from the alert, like a public one), so the filings monitor stores nothing about the list. The earnings cache (schedule and what was sent) is sealed in `outcomes_state.json`: HMAC-SHA256 keystream and tag, key from `MY_TICKERS` and the Telegram token, padded to 2 KB.
+- **Trade-offs:** a private message that Telegram refuses is not kept for a later run. Changing `MY_TICKERS` or the Telegram token resets the sealed cache: a result already sent that day could come again. The sealed cache is re-sealed only when it changes, so a commit at an odd time can hint that a private result went out then. Re-sealing on every run hides that but grew the repo by about 125 MB a year (random bytes do not compress), so it is off. Kiian can ask for it, or for results sent only on a fixed 15-minute rhythm (about 35 MB a year, up to 15 minutes later). Run durations in the public Actions list remain a faint signal either way.
+- **Status:** Permanent. The timing trade-off is Kiian's to revisit.
+
+### D37. Earnings results for his holdings and watchlist (Kiian)
+- **Chosen:** their own CONGRESS message: `EARNINGS · TICKER`, EPS against the estimate (Beat, Miss, In line to the cent), and the after-hours or pre-market move against the last regular close. Dates and EPS from Yahoo through yfinance, read once per New York day and checked every run on a report day.
+- **Details (Claude):** a report with no time (Yahoo writes 00:00) belongs to the session in which its EPS first shows. A weekend report is sent on Monday with Monday's pre-market move. No EPS 18 hours after the report (weekends excepted): given up quietly, since Yahoo's future dates can be estimates.
+- **Status:** Owner.
+

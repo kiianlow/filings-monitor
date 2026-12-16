@@ -114,14 +114,14 @@ def test_new_feed_gets_a_grace_period(fleet):
 
 
 def test_alerts_stuck_in_an_outbox_for_over_an_hour_are_reported(fleet):
-    monitor.save_json(monitor.STATE_DIR / "outbox_halts.json",
+    monitor.save_json(monitor.STATE_DIR / "outbox_trump.json",
                       [{"text": "a", "at": iso(3)}, {"text": "b", "at": iso(0.2)}])
     monitor.save_json(monitor.STATE_DIR / "outbox_congress.json",
                       [{"text": "c", "at": iso(0.5)}])              # under an hour
     monitor.heartbeat()
     msg = body_of(fleet.texts[0])
     msg = flat(msg)
-    assert "halts send" in msg and "2 alert(s) undelivered, oldest 3h" in msg
+    assert "trump send" in msg and "2 alert(s) undelivered, oldest 3h" in msg
     assert "congress send" not in msg.lower()
 
 
@@ -180,7 +180,6 @@ def test_holidays_for_other_years():
 def test_us_market_open(when, is_open):
     now = datetime.fromisoformat(when)
     assert monitor.us_market_open(now) is is_open
-    assert monitor.halts_limit(now) == (3 if is_open else 12)
 
 
 # ------------------------------------------------------------ state files
@@ -296,11 +295,29 @@ def test_fear_and_greed_alerts_only_when_the_level_changes(tg):
     monitor.check_fear_greed()                                # same level
     assert tg.sent == []
     monitor.check_fear_greed()
-    msg = body_of(tg.texts[0])
-    head, sub = msg.split("\n")[:2]
-    assert head.startswith("<b>FEAR &amp; GREED</b>")
-    assert "Now        NEUTRAL (50.2)" in msg and "Was        FEAR" in msg
-    assert sub == "Level change · moved toward greed"
+    assert len(tg.sent) == 1
+    # Kiian, 16 Dec 2026: only the shift. Bold title, a blank line, the
+    # two levels with an arrow. No block, no score, no note, no link.
+    assert body_of(tg.texts[0]) == "<b>FEAR &amp; GREED</b>\n\nFear -&gt; Neutral"
+
+
+def test_fear_and_greed_message_is_exactly_the_shift_kiian_asked_for(tg):
+    tg.get_script = [fng(10.0, "extreme fear"), fng(30.0, "fear"),
+                     fng(80.0, "extreme greed")]
+    monitor.check_fear_greed()
+    monitor.check_fear_greed()
+    monitor.check_fear_greed()
+    full = tg.texts[0]
+    assert full == (monitor.PREVIEW_HEAD + "\n" + monitor.PREVIEW_BLANK * 56 + "\n"
+                    + monitor.SOURCE_TAG + " <b>FEAR &amp; GREED</b>\n\n"
+                    "Extreme Fear -&gt; Fear")
+    assert body_of(tg.texts[1]) == "<b>FEAR &amp; GREED</b>\n\nFear -&gt; Extreme Greed"
+    for text in tg.texts:
+        assert "<pre>" not in text and "<a " not in text and "<i>" not in text
+        assert "30" not in body_of(text) and "80" not in body_of(text)
+    # Phone shows the arrow as typed; the plain-text fallback keeps it too.
+    assert monitor._plain(body_of(tg.texts[0])).endswith("Extreme Fear -> Fear")
+    assert tg.sent[0]["disable_notification"] is False
 
 
 def test_fear_and_greed_failure_is_recorded_not_raised(tg):
@@ -314,3 +331,58 @@ def test_fear_and_greed_failure_is_recorded_not_raised(tg):
                                          (75, "greed"), (76, "extreme greed")])
 def test_fng_level_bands(score, level):
     assert monitor.fng_level(score) == level
+
+
+# ------------------------------------------------ event outcomes (16 Dec 2026)
+
+from zoneinfo import ZoneInfo  # noqa: E402
+
+NYZ = ZoneInfo("America/New_York")
+
+
+def at_ny(y, mo, d, h, mi=0):
+    return datetime(y, mo, d, h, mi, tzinfo=NYZ).astimezone(UTC)
+
+
+@pytest.mark.parametrize("now,last_ok,stale", [
+    (at_ny(2026, 12, 16, 12), at_ny(2026, 12, 16, 8, 30), True),    # Wed, 3.5 h inside
+    (at_ny(2026, 12, 16, 12), at_ny(2026, 12, 16, 9, 30), False),   # 2.5 h
+    (at_ny(2026, 12, 16, 21), at_ny(2026, 12, 16, 18), False),      # 2 h of window, then night
+    (at_ny(2026, 12, 16, 21), at_ny(2026, 12, 16, 12), True),       # dead since noon: stays red
+    (at_ny(2026, 12, 19, 12), at_ny(2026, 12, 18, 19, 55), False),  # Saturday after a normal Friday
+    (at_ny(2026, 12, 19, 12), at_ny(2026, 12, 18, 10), True),       # Saturday, dead since Friday
+    (at_ny(2026, 12, 21, 6, 30), at_ny(2026, 12, 18, 19, 55), False),  # Monday, just opened
+    (at_ny(2026, 12, 21, 9, 5), at_ny(2026, 12, 18, 19, 55), True),    # Monday, 3 h in
+    (at_ny(2026, 12, 17, 21, 30), at_ny(2026, 12, 14, 10), True),   # dead 3 days, checked at night
+    (at_ny(2026, 7, 15, 7), at_ny(2026, 7, 14, 19, 0), False),      # summer: 1 h + 1 h
+])
+def test_outcomes_staleness_counts_only_window_time(now, last_ok, stale):
+    """The outcomes job runs 06:00-20:00 New York on weekdays. It is stale
+    once more than 3 hours of that window have passed since its last good
+    run: quiet through a normal night or weekend, but a dead job stays red
+    (review 16 Dec 2026: it used to read fine at any hour outside the
+    window, so the 09:00 Singapore check could never see it)."""
+    assert (monitor.outcomes_window_hours(last_ok, now) > monitor.OUTCOMES_STALE_HOURS) is stale
+
+
+def stamp_fleet_at(now, outcomes_ok):
+    """Every module fresh at `now`, the outcomes job last ok at outcomes_ok."""
+    monitor.save_json(monitor.HEALTH_FILE, {f: now.isoformat() for f in monitor.FORMS})
+    monitor.save_json(monitor.STATE_DIR / "congress_health.json", {"house": now.isoformat()})
+    for _, fname, _ in monitor.MODULE_CHECKS:
+        key = "at" if fname == "fear_greed.json" else "last_ok"
+        when = outcomes_ok if fname == "outcomes_state.json" else now
+        monitor.save_json(monitor.STATE_DIR / fname, {key: when.isoformat()})
+
+
+def test_heartbeat_reports_a_stale_outcomes_job_inside_its_window(fleet):
+    wed = at_ny(2026, 12, 16, 12)
+    stamp_fleet_at(wed, wed - timedelta(hours=5))
+    monitor.heartbeat(now=wed)
+    msg = flat(body_of(fleet.texts[0]))
+    assert "Outcomes" in msg and "last ok 5h ago (limit 3h)" in msg
+    fleet.sent.clear()
+    sat = at_ny(2026, 12, 19, 12)
+    stamp_fleet_at(sat, at_ny(2026, 12, 18, 19, 55))        # last run Friday evening
+    assert monitor.heartbeat(now=sat) is True
+    assert fleet.sent == []

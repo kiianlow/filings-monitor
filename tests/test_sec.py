@@ -2,12 +2,16 @@
 
 import csv
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from pathlib import Path
+
 import monitor
 from conftest import body_of, flat
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 NOW = datetime.now(timezone.utc)
 TODAY = NOW.strftime("%Y-%m-%d")
@@ -101,6 +105,17 @@ def alerts_csv():
 def buys_csv():
     with monitor.BUYS_CSV.open(newline="") as f:
         return list(csv.DictReader(f))
+
+
+@pytest.fixture(autouse=True)
+def listed(sandbox):
+    """The filings in these tests are in made-up companies. Since 16 Dec 2026
+    only names that matter reach the phone (S&P 500, Nasdaq-100, big foreign
+    listings, MY_TICKERS, famous filers), so list the test tickers the way
+    the monthly index file would."""
+    monitor.save_json(monitor.INDEX_FILE, {
+        "sp500": ["ACME", "HEI", "ZZQ.B"], "ndx": ["NDXQ"],
+        "updated": NOW.isoformat(timespec="seconds")})
 
 
 # -------------------------------------------------------------- discovery
@@ -425,10 +440,10 @@ def test_same_person_buying_twice_is_not_a_cluster(sec, tg):
 
 # --------------------------------------------------------------- Form 144
 
-def form144(value, cik="0000111111"):
+def form144(value, cik="0000111111", person="Doe Jane"):
     return f"""<edgarSubmission><issuerInfo><issuerCik>{cik}</issuerCik>
       <issuerName>Acme Corp</issuerName>
-      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Doe Jane</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>{person}</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
       </issuerInfo><securitiesInformation><unitsToBeSold>500000</unitsToBeSold>
       <aggregateMarketValue>{value}</aggregateMarketValue>
       <approxSaleDate>11/20/2026</approxSaleDate><brokerName>Big Broker LLC</brokerName>
@@ -439,12 +454,12 @@ def test_large_proposed_sale_alerts_with_the_ticker_found_from_the_cik(sec, tg):
     monitor.save_json(monitor.SEC_COMPANIES_FILE, [["111111", "ACME", "Acme Corp"]])
     monitor.save_json(monitor.SCHEDULE_FILE, {"sec_companies": NOW.isoformat()})
     it = item(form="144")
-    sec.filing(it, form144(40_000_000), form_type="144")
+    sec.filing(it, form144(150_000_000), form_type="144")
     assert monitor.handle_form144(it) is True
     msg = body_of(tg.texts[0])
     head, sub = msg.split("\n")[:2]
     assert head.startswith("<b>SELL NOTICE · ACME</b>") and "Form 144" in sub
-    assert "Value      $40.00M" in msg
+    assert "Value      $150.00M" in msg
     assert "Filed BEFORE the sale happens." in msg
 
 
@@ -453,7 +468,7 @@ def test_small_or_tickerless_proposed_sale_is_csv_only(sec, tg):
     monitor.save_json(monitor.SCHEDULE_FILE, {"sec_companies": NOW.isoformat()})
     a, b = item(form="144", n=1), item(form="144", n=2)
     sec.filing(a, form144(5_000_000), form_type="144")
-    sec.filing(b, form144(90_000_000, cik="0000999999"), form_type="144")
+    sec.filing(b, form144(190_000_000, cik="0000999999"), form_type="144")
     monitor.handle_form144(a)
     monitor.handle_form144(b)
     assert tg.sent == []
@@ -533,6 +548,17 @@ def test_watchlist_matches_whole_names_only():
     assert monitor.notable_in_text("1 Walton Street, Koch Road") == ""
 
 
+def test_tepper_means_david_tepper_only():
+    """16 Dec 2026: the bare surname "tepper" (meant for David Tepper of
+    Appaloosa) also matched "Goldman Tepper Leslie", an insider at another
+    company, and sent her $14K and $0 buys at HIGH."""
+    assert not monitor.is_notable("Goldman Tepper Leslie")
+    assert monitor.is_notable("Tepper David A")
+    assert monitor.is_notable("David Tepper")
+    assert monitor.is_notable("Appaloosa LP")
+    assert monitor.notable_in_text("Reporting owner: Goldman Tepper Leslie") == ""
+
+
 def test_name_to_ticker_is_exact_and_drops_ambiguous_names(sandbox):
     monitor.save_json(monitor.SEC_COMPANIES_FILE, [
         ["1", "BKNG", "Booking Holdings Inc."], ["2", "GOOGL", "Alphabet Inc."],
@@ -556,3 +582,592 @@ def test_company_list_refresh_clock_restarts_only_after_a_good_download(sandbox,
         {"0": {"cik_str": 7, "ticker": "new", "title": "New Co"}}))
     assert monitor.load_sec_companies() == [["7", "NEW", "New Co"]]
     assert "sec_companies" in monitor.load_json(monitor.SCHEDULE_FILE, {})
+
+
+# ------------------------------------------- names that matter (16 Dec 2026)
+
+def companies(*rows):
+    monitor.save_json(monitor.SEC_COMPANIES_FILE, [list(r) for r in rows])
+    monitor.save_json(monitor.SCHEDULE_FILE, {"sec_companies": NOW.isoformat()})
+
+
+def test_buy_in_a_name_nobody_follows_is_logged_low_not_pushed(sec, tg):
+    """Kiian, 16 Dec 2026: only names people care about. A buy that clears
+    every size rule in a stock outside the lists is kept for the record."""
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    assert monitor.handle_form4(it) is False
+    assert tg.sent == []
+    row = alerts_csv()[0]
+    assert (row["type"], row["ticker"], row["priority"]) == ("INSIDER_BUY", "ZZQX", "LOW")
+    assert len(buys_csv()) == 1
+
+
+def test_buy_in_a_nasdaq_100_name_alerts(sec, tg):
+    it = item()
+    sec.filing(it, form4_xml(ticker="NDXQ", shares=10000, price=30.0, after=40000))
+    assert monitor.handle_form4(it) is True
+    assert body_of(tg.texts[0]).startswith("<b>INSIDER BUY · NDXQ</b> · MEDIUM")
+
+
+def test_big_foreign_listings_count_as_names_that_matter(sec, tg, monkeypatch):
+    assert len(monitor.FOREIGN_NAMES) >= 40
+    assert all(not (len(s) == 5 and s[-1] in "YF") for s in monitor.FOREIGN_NAMES)  # no OTC
+    monkeypatch.setattr(monitor, "FOREIGN_NAMES", monitor.FOREIGN_NAMES + ("ZZQF",))
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQF", shares=10000, price=30.0, after=40000))
+    assert monitor.handle_form4(it) is True
+
+
+def test_famous_filer_alerts_in_any_company(sec, tg):
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", owner="Buffett Warren E", shares=10,
+                             price=10, after=1000))
+    assert monitor.handle_form4(it) is True
+    assert body_of(tg.texts[0]).startswith("<b>WATCHLIST BUY · ZZQX</b> · HIGH")
+
+
+def test_size_rules_still_apply_inside_the_lists(sec, tg):
+    it = item()
+    sec.filing(it, form4_xml(ticker="ACME", shares=100, price=30.0, after=40000))
+    assert monitor.handle_form4(it) is False and tg.sent == []
+
+
+def test_share_class_spellings_match_the_index_list(sec, tg):
+    for n, raw in enumerate(("ZZQ/B", "ZZQ-B", "ZZQB"), start=1):
+        it = item(n=n)
+        sec.filing(it, form4_xml(ticker=raw, owner=f"Owner {n}", shares=10000,
+                                 price=30.0, after=40000))
+        assert monitor.handle_form4(it) is True, raw
+
+
+def test_cluster_in_an_unlisted_name_is_logged_low_and_starts_no_cooldown(sec, tg):
+    buy(sec, 1, "Alpha A", 10000, 30, ticker="ZZQX", after=50000)
+    buy(sec, 2, "Beta B", 10000, 30, ticker="ZZQX", after=50000)
+    assert tg.sent == []
+    assert [(r["type"], r["priority"]) for r in alerts_csv()] == [
+        ("INSIDER_BUY", "LOW"), ("INSIDER_CLUSTER", "LOW")]
+    assert "ZZQX" not in monitor.load_json(monitor.CLUSTER_STATE_FILE, {})
+
+
+def test_my_tickers_name_alerts_but_the_public_log_does_not_reveal_it(sec, tg, monkeypatch):
+    """MY_TICKERS (a secret) holds Kiian's holdings and watchlist. The repo
+    and its data/ files are public, so an alert sent only because a stock
+    is on his list is written to alerts.csv at LOW, exactly like a name
+    that was filtered out."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("zzqx, qqzz"))
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    assert monitor.handle_form4(it) is True
+    assert body_of(tg.texts[0]).startswith("<b>INSIDER BUY · ZZQX</b> · MEDIUM")
+    assert alerts_csv()[0]["priority"] == "LOW"
+    # A listed name keeps its real priority in the log.
+    it2 = item(n=2)
+    sec.filing(it2, form4_xml(ticker="ACME", shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it2)
+    assert alerts_csv()[1]["priority"] == "MEDIUM"
+
+
+def test_parse_tickers():
+    p = monitor.parse_tickers
+    assert p(" zzqx, brk.b ,,  ABC-D ;QQ/Z\nXYZ ") == frozenset(
+        {"ZZQX", "BRKB", "ABCD", "QQZ", "XYZ"})
+    assert p("") == frozenset() and p(None) == frozenset()
+
+
+def test_proposed_sale_needs_100_million_in_a_name_that_matters(sec, tg):
+    """Kiian, 16 Dec 2026: proposed sales only at $100M and up, in the
+    names that matter. Was $25M in any company."""
+    companies(["111111", "ACME", "Acme Corp"], ["222222", "ZZQX", "Zzqx Inc"])
+    cases = [(99_900_000, "0000111111", "Doe Jane", "LOW"),
+             (100_000_000, "0000111111", "Doe Jane", "MEDIUM"),
+             (500_000_000, "0000222222", "Doe Jane", "LOW"),
+             (150_000_000, "0000222222", "Bezos Jeffrey P", "MEDIUM")]
+    for n, (value, cik, person, _) in enumerate(cases, start=1):
+        it = item(form="144", n=n)
+        sec.filing(it, form144(value, cik=cik, person=person), form_type="144")
+        monitor.handle_form144(it)
+    assert [r["priority"] for r in alerts_csv()] == [c[3] for c in cases]
+    assert len(tg.sent) == 2
+    assert monitor.FORM144_MIN_VALUE == 100_000_000
+
+
+def test_proposed_sale_in_a_my_tickers_name_is_sent_but_logged_low(sec, tg, monkeypatch):
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    companies(["222222", "ZZQX", "Zzqx Inc"])
+    it = item(form="144")
+    sec.filing(it, form144(150_000_000, cik="0000222222"), form_type="144")
+    assert monitor.handle_form144(it) is True
+    assert alerts_csv()[0]["priority"] == "LOW"
+
+
+# ------------------------------------------------------- index member lists
+
+WIKI_SP500 = """<html><table class="wikitable sortable" id="constituents">
+<tbody><tr><th>Symbol</th><th>Security</th><th>GICS Sector</th></tr>
+<tr><td id="a"><a href="https://www.nyse.com/quote/XNYS:MMM">MMM</a></td><td>3M</td><td>Industrials</td></tr>
+<tr><td><a href="x">ZZQ.B</a></td><td>Zzq Class B</td><td>Financials</td></tr>
+<tr><td><a href="y">ZZQA</a>
+</td><td>Zzqa &amp; Co</td><td>Tech</td></tr>
+</tbody></table><table id="changes"><tr><td>OLDX</td></tr></table></html>"""
+
+NDX_JSON = {"data": {"data": {"rows": [{"symbol": "ZZQA"}, {"symbol": "ZZQB"},
+                                       {"symbol": "ZZQC"}]}}}
+
+
+def test_sp500_list_is_read_from_the_wikipedia_table():
+    assert monitor.parse_sp500(WIKI_SP500) == ["MMM", "ZZQ.B", "ZZQA"]
+    assert monitor.parse_sp500("<html>no table</html>") == []
+
+
+def test_nasdaq_100_list_is_read_from_nasdaqs_own_list():
+    assert monitor.parse_ndx(NDX_JSON) == ["ZZQA", "ZZQB", "ZZQC"]
+    assert monitor.parse_ndx({"data": None}) == [] and monitor.parse_ndx("junk") == []
+
+
+def test_until_the_first_refresh_the_seed_lists_in_code_are_used(sandbox):
+    monitor.INDEX_FILE.unlink(missing_ok=True)
+    names = monitor.public_names()
+    assert len(monitor.SP500_SEED) >= monitor.SP500_MIN
+    assert len(monitor.NDX_SEED) >= monitor.NDX_MIN
+    assert monitor.ticker_key(monitor.SP500_SEED[0]) in names
+    assert monitor.ticker_key(monitor.NDX_SEED[-1]) in names
+
+
+@pytest.fixture
+def index_sources(sandbox, monkeypatch):
+    world = {"sp": [f"S{i:03d}" for i in range(monitor.SP500_MIN)],
+             "ndx": [f"N{i:02d}" for i in range(monitor.NDX_MIN)], "calls": 0}
+
+    def sp():
+        world["calls"] += 1
+        return world["sp"]
+
+    def ndx():
+        world["calls"] += 1
+        return world["ndx"]
+    monkeypatch.setattr(monitor, "fetch_sp500", sp)
+    monkeypatch.setattr(monitor, "fetch_ndx", ndx)
+    monitor.INDEX_FILE.unlink(missing_ok=True)
+    return world
+
+
+def test_index_refresh_saves_both_lists_then_waits_a_month(index_sources):
+    assert monitor.refresh_index_members() is True
+    saved = json.loads(monitor.INDEX_FILE.read_text())
+    assert saved["sp500"][0] == "S000" and saved["ndx"][0] == "N00"
+    calls = index_sources["calls"]
+    assert monitor.refresh_index_members() is False           # not due
+    assert index_sources["calls"] == calls
+    assert monitor.INDEX_REFRESH_DAYS == 30
+
+
+def test_a_failed_or_short_refresh_keeps_the_last_list_and_is_reported(index_sources):
+    monitor.refresh_index_members()
+    good = monitor.INDEX_FILE.read_text()
+    sched = monitor.load_json(monitor.SCHEDULE_FILE, {})
+    sched.pop("index_members", None)
+    sched.pop("index_members_try", None)
+    monitor.save_json(monitor.SCHEDULE_FILE, sched)
+    index_sources["sp"] = None                                 # Wikipedia down
+    index_sources["ndx"] = ["ONLY", "THREE", "ROWS"]           # a broken page
+    monitor.refresh_index_members()
+    assert monitor.INDEX_FILE.read_text() == good
+    errs = json.loads(monitor.ERROR_FILE.read_text())
+    assert errs["index_members"]["count"] == 1
+    # Not retried on every 5-minute run: at most every few hours.
+    calls = index_sources["calls"]
+    monitor.refresh_index_members()
+    assert index_sources["calls"] == calls
+
+
+def test_one_list_refreshing_does_not_wait_for_the_other(index_sources):
+    index_sources["ndx"] = None
+    monitor.refresh_index_members()
+    saved = json.loads(monitor.INDEX_FILE.read_text())
+    assert saved["sp500"][0] == "S000"
+    assert saved["ndx"] == list(monitor.NDX_SEED)               # kept from the seed
+    assert "index_members" in json.loads(monitor.ERROR_FILE.read_text())
+
+
+# ------------------------------------------- why it matters (16 Dec 2026)
+
+@pytest.fixture
+def quotes(sec, monkeypatch):
+    """52-week figures by ticker: (previous close, 52-week high)."""
+    book = {"calls": []}
+
+    def fake(ticker, quiet=False):
+        book["calls"].append(ticker)
+        return book.get(ticker)
+    monkeypatch.setattr(monitor, "fetch_quote", fake)
+    return book
+
+
+def old_buy(days_ago, ticker="OTHR", value=50_000, accession="0000000000-26-000001"):
+    """A row in buys.csv from `days_ago` days back."""
+    when = datetime.now(timezone.utc) - timedelta(days=days_ago)
+    monitor.append_csv(monitor.BUYS_CSV, [
+        when.isoformat(timespec="seconds"), when.strftime("%Y-%m-%d"), ticker,
+        "Some Co", "Someone", "Director", 1000, "50.00", value, "5.0", accession])
+
+
+def why_of(text):
+    lines = [ln for ln in body_of(text).split("\n") if ln.startswith("<b>Why:</b>")]
+    return lines[0][len("<b>Why:</b> "):] if lines else ""
+
+
+def test_first_insider_buy_in_months_is_said(sec, tg, quotes):
+    old_buy(150)                         # history reaches back 150 days
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == "First insider buy here in 5 months."
+
+
+def test_biggest_insider_buy_in_months_is_said(sec, tg, quotes):
+    old_buy(150)
+    old_buy(40, ticker="ACME", value=100_000)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))     # $300K
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == "Biggest insider buy here in 5 months."
+
+
+def test_a_smaller_buy_than_recent_ones_has_nothing_to_say(sec, tg, quotes):
+    old_buy(150)
+    old_buy(40, ticker="ACME", value=1_000_000)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == "" and "Why" not in tg.texts[0]
+
+
+def test_history_claims_never_reach_past_six_months_or_the_data(sec, tg, quotes):
+    old_buy(400)                         # older than the window: ignored
+    old_buy(300, ticker="ACME", value=5_000_000)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == "First insider buy here in 6 months."
+    assert monitor.WHY_LOOKBACK_DAYS == 180
+
+
+def test_too_little_history_says_nothing_about_firsts(sec, tg, quotes):
+    old_buy(20)                          # the log only covers 20 days
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == ""
+
+
+def test_stock_far_below_its_52_week_high_is_said(sec, tg, quotes):
+    quotes["ACME"] = (59.6, 100.0)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == "Stock 40% below its 52-week high."
+    assert monitor.WHY_DRAWDOWN_PCT == 30
+
+
+def test_both_reasons_share_one_line(sec, tg, quotes):
+    old_buy(150)
+    quotes["ACME"] = (65.0, 100.0)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    assert why_of(tg.texts[0]) == ("First insider buy here in 5 months. "
+                                   "Stock 35% below its 52-week high.")
+
+
+def test_a_small_drop_or_no_quote_adds_nothing_and_still_alerts(sec, tg, quotes):
+    quotes["ACME"] = (70.5, 100.0)                       # 29.5% below: under 30
+    a, b = item(n=1), item(n=2)
+    sec.filing(a, form4_xml(shares=10000, price=30.0, after=40000))
+    sec.filing(b, form4_xml(ticker="NDXQ", owner="Roe Rick", shares=10000,
+                            price=30.0, after=40000))
+    assert monitor.handle_form4(a) is True and monitor.handle_form4(b) is True
+    assert why_of(tg.texts[0]) == "" and why_of(tg.texts[1]) == ""
+
+
+def test_alerts_that_stay_off_the_phone_never_look_up_a_quote(sec, tg, quotes):
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    small = item(n=2)
+    sec.filing(small, form4_xml(shares=10000, price=30.0, after=40000, planned=True))
+    monitor.handle_form4(small)
+    assert quotes["calls"] == []
+
+
+def test_why_line_sits_between_the_block_and_the_note(sec, tg, quotes):
+    old_buy(150)
+    it = item()
+    sec.filing(it, form4_xml(shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    lines = body_of(tg.texts[0]).split("\n")
+    i = next(n for n, ln in enumerate(lines) if ln.startswith("<b>Why:</b>"))
+    assert lines[i - 1].endswith("</code></pre>") and lines[i + 1].startswith("<i>")
+
+
+NASDAQ_SUMMARY = {"data": {"summaryData": {
+    "PreviousClose": {"label": "Previous Close", "value": "$1,123.62"},
+    "FiftTwoWeekHighLow": {"label": "52 Week High/Low", "value": "$2,243.37/$123.54"}}}}
+
+
+def test_quote_is_read_from_nasdaqs_summary(monkeypatch):
+    assert monitor.parse_quote(NASDAQ_SUMMARY) == (1123.62, 2243.37)
+    assert monitor.parse_quote({"data": None}) is None
+    assert monitor.parse_quote({"data": {"summaryData": {
+        "PreviousClose": {"value": "N/A"},
+        "FiftTwoWeekHighLow": {"value": "N/A"}}}}) is None
+
+    from conftest import FakeResponse
+    seen = []
+
+    class Session:
+        def get(self, url, timeout=None, headers=None, **kw):
+            seen.append((url, headers))
+            return FakeResponse(200, json_data=NASDAQ_SUMMARY)
+    monkeypatch.setattr(monitor, "session", Session())
+    assert monitor.fetch_quote("BRK/B") == (1123.62, 2243.37)
+    url, headers = seen[0]
+    assert url.startswith("https://api.nasdaq.com/api/quote/BRK.B/summary")
+    assert "SEC" not in str(headers) and "example" not in str(headers)
+
+    class Broken:
+        def get(self, *a, **kw):
+            raise monitor.requests.ConnectionError("down")
+    monkeypatch.setattr(monitor, "session", Broken())
+    assert monitor.fetch_quote("ACME") is None
+
+
+# ------------------- review round 1 (16 Dec 2026): MY_TICKERS stays private
+
+def _cluster(sec, ticker, base):
+    for n, who in enumerate(["Alpha Ann", "Beta Bob", "Gamma Gil", "Delta Dan"], 1):
+        buy(sec, base + n, who, 10000, 30, ticker=ticker)
+    return [(r["type"], r["priority"]) for r in alerts_csv() if r["ticker"] == ticker]
+
+
+def test_a_my_tickers_cluster_leaves_the_same_public_trace_as_an_unlisted_one(sec, tg, monkeypatch):
+    """Review 16 Dec 2026: the cluster cooldown wrote the private ticker to
+    the public state/cluster_alerts.json, and the CSV went quiet during the
+    cooldown, which an unlisted name never does."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    private = _cluster(sec, "ZZQX", 0)
+    unlisted = _cluster(sec, "ZZQY", 10)
+    assert private == unlisted
+    st = monitor.CLUSTER_STATE_FILE.read_text() if monitor.CLUSTER_STATE_FILE.exists() else ""
+    assert "ZZQX" not in st and "ZZQY" not in st
+    # Kiian still hears about it once (the first buy alone is too small),
+    # then the sealed cooldown holds through the third and fourth buys.
+    texts = [body_of(t) for t in tg.texts if "ZZQX" in t]
+    assert len(texts) == 1
+    assert texts[0].startswith("<b>INSIDER CLUSTER · ZZQX</b>")
+    assert private == [("INSIDER_CLUSTER", "LOW")] * 3
+
+
+def test_a_my_tickers_alert_never_goes_to_the_public_outbox(sec, tg, monkeypatch):
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    monkeypatch.setattr(monitor, "_telegram_down", True)
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    box = monitor.STATE_DIR / "outbox_monitor.json"
+    assert not box.exists() or "ZZQX" not in box.read_text()
+
+
+def test_a_my_tickers_send_is_not_in_the_logged_count(sec, tg, monkeypatch, capsys):
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    monitor.drain([it], [])
+    out = capsys.readouterr().out
+    assert len(tg.sent) == 1
+    assert [r["priority"] for r in alerts_csv()] == ["LOW"]
+    assert "alerts 0" in out and "ZZQX" not in out
+
+
+def test_a_my_tickers_proposed_sale_leaves_the_same_trace_as_an_unlisted_one(sec, tg, monkeypatch):
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    monkeypatch.setattr(monitor, "_telegram_down", True)
+    companies(["222222", "ZZQX", "Zzqx Inc"], ["333333", "ZZQY", "Zzqy Inc"])
+    for n, cik in ((1, "0000222222"), (2, "0000333333")):
+        it = item(form="144", n=n)
+        sec.filing(it, form144(150_000_000, cik=cik), form_type="144")
+        monitor.handle_form144(it)
+    rows = alerts_csv()
+    assert [(r["type"], r["priority"]) for r in rows] == [("FORM_144", "LOW")] * 2
+    assert not (monitor.STATE_DIR / "outbox_monitor.json").exists()
+
+
+def test_a_private_message_is_not_printed_when_telegram_is_not_set(sandbox, monkeypatch, capsys):
+    monkeypatch.setattr(monitor, "TELEGRAM_TOKEN", "")
+    assert monitor.telegram("EARNINGS · ZZQX", outbox=False) is False
+    # Nothing at all (review 4): an unlisted name logs no line either.
+    assert capsys.readouterr().out == ""
+
+
+def test_the_monitor_workflow_passes_my_tickers():
+    """Review 16 Dec 2026: monitor.yml never passed the secret, so the
+    MY_TICKERS part of the names list did nothing."""
+    text = (ROOT_DIR / ".github" / "workflows" / "monitor.yml").read_text()
+    assert "MY_TICKERS: ${{ secrets.MY_TICKERS }}" in text
+
+
+def test_seal_pads_so_its_length_says_nothing():
+    key = monitor.secret_key("x", frozenset({"ZZQA"}))
+    assert len(monitor.seal({"a": []}, key)) == len(monitor.seal({"a": ["ZZQA|2026-12-14"] * 5}, key))
+    other = monitor.secret_key("x", frozenset({"ZZQA"}))
+    assert other == key
+    monkey_token = monitor.TELEGRAM_TOKEN
+    try:
+        monitor.TELEGRAM_TOKEN = "another-secret"
+        assert monitor.secret_key("x", frozenset({"ZZQA"})) != key   # a guessed list is not enough
+    finally:
+        monitor.TELEGRAM_TOKEN = monkey_token
+
+
+# ------------------------------------------------ review round 2 (16 Dec 2026)
+
+def test_a_my_tickers_cluster_keeps_no_state_at_all(sec, tg, monkeypatch):
+    """Review 2: a sealed cooldown re-sealed every run grew the repo by about
+    225 MB a year. The cooldown of a MY_TICKERS cluster is now worked out
+    from the LOW rows alerts.csv holds anyway, so nothing private is stored."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    _cluster(sec, "ZZQX", 0)
+    st = monitor.load_json(monitor.CLUSTER_STATE_FILE, {})
+    assert st == {}
+    assert not hasattr(monitor, "reseal_private")
+
+
+def test_a_my_tickers_cluster_alerts_again_at_five_insiders(sec, tg, monkeypatch):
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    names = ["Alpha Ann", "Beta Bob", "Gamma Gil", "Delta Dan", "Echo Eve", "Fox Fay"]
+    for n, who in enumerate(names, 1):
+        buy(sec, n, who, 5000, 30, ticker="ZZQX")      # $150K: too small alone
+    heads = [body_of(t).split("\n")[0] for t in tg.texts]
+    # the cluster at 2 insiders, quiet at 3 and 4, once more at 5, quiet at 6
+    assert heads == ["<b>INSIDER CLUSTER · ZZQX</b> · HIGH"] * 2
+    assert "5 insiders" in tg.texts[1]
+    assert [r["type"] for r in alerts_csv()] == ["INSIDER_CLUSTER"] * 5
+
+
+def test_a_failing_my_tickers_send_logs_nothing(sec, tg, monkeypatch, capsys):
+    from conftest import FakeResponse
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    tg.script = [FakeResponse(500)] * 3
+    it = item()
+    sec.filing(it, form4_xml(ticker="ZZQX", shares=10000, price=30.0, after=40000))
+    monitor.handle_form4(it)
+    out = capsys.readouterr().out
+    assert "telegram attempt" not in out and tg.sent == []
+
+
+# ------------------------------------------------ review round 3 (16 Dec 2026)
+
+def _row(days_ago, ticker="ZZQX", kind="INSIDER_CLUSTER"):
+    when = datetime.now(timezone.utc) - timedelta(days=days_ago)
+    monitor.append_csv(monitor.ALERTS_CSV, [when.isoformat(timespec="seconds"), kind, ticker,
+                                            "Zzqx Inc", "Someone $100K", 100000, 1, "x", "LOW"])
+
+
+def test_a_private_cooldown_runs_seven_days_from_the_alert_like_a_public_one(sandbox):
+    """Review 3: every cluster buy writes a row, the silenced ones too, so
+    'any row in the last 7 days' kept a private cluster quiet for as long
+    as buying went on. A public cluster alerts again 7 days after its alert."""
+    _row(9)                       # the alert
+    _row(4)                       # silenced (inside 7 days of the alert)
+    assert monitor.private_cluster_due("ZZQX", 4, "acc-today", "2026-12-15") is True
+    _row(2)
+    assert monitor.private_cluster_due("ZZQX", 4, "acc-next", "2026-12-15") is False
+
+
+def test_the_private_milestone_counts_the_same_window_as_the_cluster(sec, tg, monkeypatch):
+    """Review 3: the milestone count used a window from today, the cluster
+    count one from the trade date, so a late filing could send the
+    five-insider alert twice. Same run for a public and a private stock."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    today = datetime.now(timezone.utc).date()
+
+    def d(k):
+        return (today - timedelta(days=k)).isoformat()
+    seq = [("Echo e", 5000, d(16)), ("A a", 5000, d(5)), ("B b", 100, d(5)),
+           ("C c", 100, d(5)), ("D d", 100, d(5)), ("F f", 100, d(3))]
+    for base, t_ in ((0, "ACME"), (100, "ZZQX")):
+        for n, (who, sh, date) in enumerate(seq, 1):
+            buy(sec, base + n, who, sh, 30, ticker=t_, date=date)
+    public = _subtitles(tg, "ACME")
+    assert _subtitles(tg, "ZZQX") == public
+    assert sum("5 insiders" in s for s in public) == 1
+
+
+# ------------------------------------------------ review round 4 (16 Dec 2026)
+
+def _subtitles(tg, ticker):
+    return [body_of(x).split("\n")[1] for x in tg.texts if f"· {ticker}</b>" in x]
+
+
+def test_private_milestone_matches_public_when_the_fifth_buyer_was_planned(sec, tg, monkeypatch):
+    """Review 4: alert at 2 insiders, quiet at 3 and 4, a 10b5-1 fifth buy
+    (no decision, no row), then a sixth buyer. A public cluster alerts
+    ("6 insiders", its last alert counted 2); the private one stayed quiet."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    seq = [("A a", 5000, {}), ("B b", 5000, {}), ("C c", 100, {}), ("D d", 100, {}),
+           ("E e", 100, {"planned": True}), ("F f", 100, {})]
+    for base, t in ((0, "ACME"), (100, "ZZQX")):
+        for n, (who, sh, kw) in enumerate(seq, 1):
+            buy(sec, base + n, who, sh, 30, ticker=t, **kw)
+    assert _subtitles(tg, "ZZQX") == _subtitles(tg, "ACME")
+    assert len(_subtitles(tg, "ACME")) == 2
+
+
+def test_private_milestone_is_not_sent_twice_when_the_window_slides(sec, tg, monkeypatch):
+    """Review 4: alert at 2, milestone at 5; a later trade date then drops
+    the oldest buyer out of the window (5 again). Public does not repeat
+    the milestone (it recorded 5); the private one did."""
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    today = datetime.now(timezone.utc).date()
+
+    def d(k):
+        return (today - timedelta(days=k)).isoformat()
+    seq = [("A a", 5000, d(16)), ("B b", 10000, d(3)), ("C c", 100, d(3)),
+           ("D d", 100, d(3)), ("E e", 100, d(3)), ("F f", 100, d(1))]
+    for base, t in ((0, "ACME"), (100, "ZZQX")):
+        for n, (who, sh, date) in enumerate(seq, 1):
+            buy(sec, base + n, who, sh, 30, ticker=t, date=date)
+    assert _subtitles(tg, "ZZQX") == _subtitles(tg, "ACME")
+
+
+def test_a_failed_private_send_does_not_change_the_next_public_sends_log(sec, tg, monkeypatch, capsys):
+    """Review 4: a failed private send set "Telegram is down", so the next
+    public alert went straight to the outbox with no attempt lines, unlike
+    the same run with an unlisted name."""
+    from conftest import FakeResponse
+
+    def run(ticker):
+        monkeypatch.setattr(monitor, "_telegram_down", False)
+        (monitor.STATE_DIR / "outbox_monitor.json").unlink(missing_ok=True)
+        tg.script = [FakeResponse(500)] * 6
+        a = item(n=50 if ticker == "ZZQX" else 60)
+        sec.filing(a, form4_xml(ticker=ticker, shares=10000, price=30.0, after=40000))
+        b = item(n=51 if ticker == "ZZQX" else 61)
+        sec.filing(b, form4_xml(ticker="ACME", owner="Pub Lic", shares=10000,
+                                price=30.0, after=40000))
+        capsys.readouterr()
+        monitor.drain([a, b], [])
+        return [ln[11:] for ln in capsys.readouterr().out.splitlines()
+                if "telegram" in ln or "outbox" in ln]
+    monkeypatch.setattr(monitor, "MY_TICKERS", monitor.parse_tickers("ZZQX"))
+    assert run("ZZQX") == run("ZZQY")
+
+
+def test_the_private_cooldown_replays_the_whole_history(sandbox):
+    """Review 4: a 56-day window cut a long chain of cluster rows (every 5
+    days for 60 days) at the wrong place. Alerts by the whole file: 60, 50,
+    40, 30, 20 and 10 days ago, so a new one is due now."""
+    for k in range(60, 0, -5):
+        _row(k)
+    assert monitor.private_cluster_due("ZZQX", 2, "acc-now",
+                                       datetime.now(timezone.utc).date().isoformat()) is True
