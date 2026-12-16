@@ -11289,3 +11289,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T15:36:42+00:00,FORM_144,CCOI,"COGENT COMMUNICATIONS HOLDINGS, INC.",proposed sale $28K,28361,,https://www.sec.gov/Archives/edgar/data/1775672/000194984626000734/0001949846-26-000734-index.htm,LOW
 2026-12-16T15:41:55+00:00,FORM_144,ZD,"ZIFF DAVIS, INC.",proposed sale $129K,129214,,https://www.sec.gov/Archives/edgar/data/1491021/000195917326008859/0001959173-26-008859-index.htm,LOW
 2026-12-16T15:41:55+00:00,STAKE_13G,,"Regents Partners Income Fund IV, LP","Regents Partners Income Fund IV, LP (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1987342/000113542326000004/0001135423-26-000004-index.htm,LOW
+2026-12-16T15:46:36+00:00,FORM_144,HTFL,"Heartflow, Inc.",proposed sale $237K,236732,,https://www.sec.gov/Archives/edgar/data/1585724/000195917326008861/0001959173-26-008861-index.htm,LOW
+2026-12-16T15:46:36+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.27M,3273591,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008860/0001959173-26-008860-index.htm,LOW
