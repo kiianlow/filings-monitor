@@ -11392,3 +11392,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:37:03+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $508K,507934,,https://www.sec.gov/Archives/edgar/data/1664703/000195004726012366/0001950047-26-012366-index.htm,LOW
 2026-12-16T21:37:04+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $508K,507934,,https://www.sec.gov/Archives/edgar/data/2023038/000195004726012365/0001950047-26-012365-index.htm,LOW
 2026-12-16T21:37:05+00:00,FORM_144,NN,NextNav Inc.,proposed sale $4K,3633,,https://www.sec.gov/Archives/edgar/data/1881628/000195004726012364/0001950047-26-012364-index.htm,LOW
+2026-12-16T21:41:54+00:00,FORM_144,LIFE,Ethos Technologies Inc.,proposed sale $1.58M,1580418,,https://www.sec.gov/Archives/edgar/data/2089362/000192109426001340/0001921094-26-001340-index.htm,LOW
+2026-12-16T21:41:54+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $1.51M,1511250,,https://www.sec.gov/Archives/edgar/data/2067410/000195004726012380/0001950047-26-012380-index.htm,LOW
+2026-12-16T21:41:55+00:00,FORM_144,CDRE,"Cadre Holdings, Inc.",proposed sale $916K,915612,,https://www.sec.gov/Archives/edgar/data/1876053/000196922326001284/0001969223-26-001284-index.htm,LOW
+2026-12-16T21:41:55+00:00,FORM_144,CHYM,"CHIME FINANCIAL, INC.",proposed sale $6.34M,6343872,,https://www.sec.gov/Archives/edgar/data/1795586/000195004726012379/0001950047-26-012379-index.htm,LOW
+2026-12-16T21:41:56+00:00,FORM_144,TER,"TERADYNE, INC",proposed sale $192K,192000,,https://www.sec.gov/Archives/edgar/data/1618274/000195917326008876/0001959173-26-008876-index.htm,LOW
+2026-12-16T21:41:56+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $881K,881033,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001339/0001921094-26-001339-index.htm,LOW
+2026-12-16T21:41:56+00:00,FORM_144,CHYM,"CHIME FINANCIAL, INC.",proposed sale $6.34M,6343872,,https://www.sec.gov/Archives/edgar/data/1795586/000195004726012378/0001950047-26-012378-index.htm,LOW
