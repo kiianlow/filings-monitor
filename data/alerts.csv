@@ -11274,3 +11274,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T12:51:48+00:00,FORM_144,FVRR,Fiverr International Ltd.,proposed sale $136K,135702,,https://www.sec.gov/Archives/edgar/data/2113552/000197640826001054/0001976408-26-001054-index.htm,LOW
 2026-12-16T12:51:48+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $53K,53160,,https://www.sec.gov/Archives/edgar/data/1728659/000197640826001053/0001976408-26-001053-index.htm,LOW
 2026-12-16T13:01:41+00:00,FORM_144,RENT,"Rent the Runway, Inc.",proposed sale $16K,15535,,https://www.sec.gov/Archives/edgar/data/1961707/000196170726000003/0001961707-26-000003-index.htm,LOW
+2026-12-16T13:06:42+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $122K,121520,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001055/0001976408-26-001055-index.htm,LOW
