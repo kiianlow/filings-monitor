@@ -11317,3 +11317,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T20:17:25+00:00,FORM_144,MSTR,Strategy Inc,proposed sale $100K,100282,,https://www.sec.gov/Archives/edgar/data/1309191/000195917326008870/0001959173-26-008870-index.htm,LOW
 2026-12-16T20:17:26+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $241K,241343,,https://www.sec.gov/Archives/edgar/data/1842190/000195917326008869/0001959173-26-008869-index.htm,LOW
 2026-12-16T20:36:36+00:00,FORM_144,RBC,RBC Bearings Inc.,proposed sale $2.08M,2085000,,https://www.sec.gov/Archives/edgar/data/1324948/000162828026079644/0001628280-26-079644-index.htm,LOW
+2026-12-16T20:46:42+00:00,FORM_144,CLH,CLEAN HARBORS INC,proposed sale $245K,245000,,https://www.sec.gov/Archives/edgar/data/1211558/000197407826000446/0001974078-26-000446-index.htm,LOW
