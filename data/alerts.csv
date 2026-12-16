@@ -11423,3 +11423,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:16:37+00:00,INSIDER_CLUSTER,GAM,GENERAL AMERICAN INVESTORS CO INC,Priest Jeffrey W $108K,107994,0,https://www.sec.gov/Archives/edgar/data/1317435/000004041726000062/0000040417-26-000062-index.htm,LOW
 2026-12-16T22:16:44+00:00,FORM_144,PAHC,Phibro Animal Health Corporation,proposed sale $25.00M,25002500,,https://www.sec.gov/Archives/edgar/data/1601607/000195824426000807/0001958244-26-000807-index.htm,LOW
 2026-12-16T22:16:44+00:00,FORM_144,CNXN,"PC Connection, Inc.",proposed sale $1.17M,1165574,,https://www.sec.gov/Archives/edgar/data/1186630/000195824426000806/0001958244-26-000806-index.htm,LOW
+2026-12-16T22:21:46+00:00,INSIDER_CLUSTER,LFMD,"LifeMD, Inc.",Strawn John R Jr $3K,2700,2,https://www.sec.gov/Archives/edgar/data/1721394/000091228226001683/0000912282-26-001683-index.htm,LOW
+2026-12-16T22:21:48+00:00,FORM_144,CASY,"Casey's General Stores, Inc.",proposed sale $493K,493254,,https://www.sec.gov/Archives/edgar/data/1901354/000195824426000809/0001958244-26-000809-index.htm,LOW
+2026-12-16T22:21:48+00:00,FORM_144,ZUMZ,ZUMIEZ INC.,proposed sale $81K,81002,,https://www.sec.gov/Archives/edgar/data/1556913/000195004726012387/0001950047-26-012387-index.htm,LOW
+2026-12-16T22:21:49+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $572K,571920,,https://www.sec.gov/Archives/edgar/data/2108317/000195824426000808/0001958244-26-000808-index.htm,LOW
+2026-12-16T22:21:49+00:00,FORM_144,TBBB,"BBB Foods, Inc.",proposed sale $5.87M,5872613,,https://www.sec.gov/Archives/edgar/data/2120530/000196858226001278/0001968582-26-001278-index.htm,LOW
+2026-12-16T22:21:50+00:00,FORM_144,TBBB,"BBB Foods, Inc.",proposed sale $7.15M,7151100,,https://www.sec.gov/Archives/edgar/data/2120538/000196858226001277/0001968582-26-001277-index.htm,LOW
