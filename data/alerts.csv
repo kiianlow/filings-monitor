@@ -11263,3 +11263,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T01:01:44+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $257K,257440,,https://www.sec.gov/Archives/edgar/data/1836662/000183666226000008/0001836662-26-000008-index.htm,LOW
 2026-12-16T01:06:44+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $2K,1571,,https://www.sec.gov/Archives/edgar/data/2087198/000208719826000006/0002087198-26-000006-index.htm,LOW
 2026-12-16T01:11:51+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $108K,107878,,https://www.sec.gov/Archives/edgar/data/1840856/000180638626000025/0001806386-26-000025-index.htm,LOW
+2026-12-16T01:31:58+00:00,FORM_144,VINP,Vinci Compass Investments Ltd.,proposed sale $1.14M,1143132,,https://www.sec.gov/Archives/edgar/data/2028299/000095010326019324/0000950103-26-019324-index.htm,LOW
