@@ -11308,3 +11308,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T19:06:31+00:00,FORM_144,CW,Curtiss-Wright Corporation,proposed sale $936K,936042,,https://www.sec.gov/Archives/edgar/data/1812238/000196922326001277/0001969223-26-001277-index.htm,LOW
 2026-12-16T19:11:49+00:00,FORM_144,PURR,Hyperliquid Strategies Inc,proposed sale $1.50M,1498000,,https://www.sec.gov/Archives/edgar/data/2078856/000147704826000003/0001477048-26-000003-index.htm,LOW
 2026-12-16T19:21:52+00:00,FORM_144,CW,Curtiss-wright Corporation,proposed sale $936K,936161,,https://www.sec.gov/Archives/edgar/data/1836007/000196922326001278/0001969223-26-001278-index.htm,LOW
+2026-12-16T19:36:38+00:00,FORM_144,CW,Curtiss-Wright Coproration,proposed sale $1.19M,1191938,,https://www.sec.gov/Archives/edgar/data/1621241/000196922326001279/0001969223-26-001279-index.htm,LOW
