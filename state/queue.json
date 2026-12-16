@@ -1,1 +1,24 @@
-[]
+[
+{
+"key": "4|0001546223-26-000008",
+"form": "4",
+"accession": "0001546223-26-000008",
+"company": "Huston Michael G.",
+"cik": "0001546223",
+"link": "https://www.sec.gov/Archives/edgar/data/1546223/000154622326000008/0001546223-26-000008-index.htm",
+"filed": "2026-12-16",
+"actual_form": "4",
+"tries": 1
+},
+{
+"key": "4|0001782135-26-000041",
+"form": "4",
+"accession": "0001782135-26-000041",
+"company": "Mercier Johanna",
+"cik": "0001782135",
+"link": "https://www.sec.gov/Archives/edgar/data/1782135/000178213526000041/0001782135-26-000041-index.htm",
+"filed": "2026-12-16",
+"actual_form": "4",
+"tries": 1
+}
+]
