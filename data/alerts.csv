@@ -11375,3 +11375,20 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T21:32:34+00:00,FORM_144,TEAM,Atlassian Corporation,proposed sale $772K,772497,,https://www.sec.gov/Archives/edgar/data/2051813/000195004726012357/0001950047-26-012357-index.htm,LOW
 2026-12-16T21:32:36+00:00,FORM_144,DLTR,"DOLLAR TREE, INC.",proposed sale $285K,284700,,https://www.sec.gov/Archives/edgar/data/1804693/000192109426001334/0001921094-26-001334-index.htm,LOW
 2026-12-16T21:32:37+00:00,FORM_144,CCOI,"COGENT COMMUNICATIONS HOLDINGS, INC.",proposed sale $29K,29358,,https://www.sec.gov/Archives/edgar/data/1166978/000195004726012356/0001950047-26-012356-index.htm,LOW
+2026-12-16T21:36:54+00:00,FORM_144,GH,"Guardant Health, Inc.",proposed sale $4.47M,4470022,,https://www.sec.gov/Archives/edgar/data/1702824/000192109426001338/0001921094-26-001338-index.htm,LOW
+2026-12-16T21:36:54+00:00,FORM_144,TVTX,TRAVERE THERAPEUTICS INC,proposed sale $1.62M,1620850,,https://www.sec.gov/Archives/edgar/data/1680739/000195004726012377/0001950047-26-012377-index.htm,LOW
+2026-12-16T21:36:55+00:00,FORM_144,GRND,Grindr Inc.,proposed sale $8.75M,8750000,,https://www.sec.gov/Archives/edgar/data/1833678/000195004726012376/0001950047-26-012376-index.htm,LOW
+2026-12-16T21:36:55+00:00,FORM_144,VTEX,VTEX,proposed sale $29K,29070,,https://www.sec.gov/Archives/edgar/data/1968917/000195004726012375/0001950047-26-012375-index.htm,LOW
+2026-12-16T21:36:56+00:00,FORM_144,OFRM,"Once Upon a Farm, PBC",proposed sale $22K,22149,,https://www.sec.gov/Archives/edgar/data/2085778/000195004726012374/0001950047-26-012374-index.htm,LOW
+2026-12-16T21:36:57+00:00,FORM_144,WGO,"WINNEBAGO INDUSTRIES, INC.",proposed sale $199K,199270,,https://www.sec.gov/Archives/edgar/data/1418241/000195004726012373/0001950047-26-012373-index.htm,LOW
+2026-12-16T21:36:57+00:00,FORM_144,VTEX,VTEX,proposed sale $29K,29070,,https://www.sec.gov/Archives/edgar/data/1968955/000195004726012372/0001950047-26-012372-index.htm,LOW
+2026-12-16T21:36:58+00:00,FORM_144,GH,"Guardant Health, Inc.",proposed sale $526K,525960,,https://www.sec.gov/Archives/edgar/data/1927831/000192109426001337/0001921094-26-001337-index.htm,LOW
+2026-12-16T21:36:59+00:00,FORM_144,COHR,COHERENT CORP.,proposed sale $655K,655103,,https://www.sec.gov/Archives/edgar/data/1764515/000195004726012371/0001950047-26-012371-index.htm,LOW
+2026-12-16T21:36:59+00:00,FORM_144,SYM,SYMBOTIC INC,proposed sale $54K,54074,,https://www.sec.gov/Archives/edgar/data/1933434/000195004726012370/0001950047-26-012370-index.htm,LOW
+2026-12-16T21:37:00+00:00,FORM_144,XENE,XENON PHARMACEUTICALS INC.,proposed sale $225K,224518,,https://www.sec.gov/Archives/edgar/data/1880129/000195004726012369/0001950047-26-012369-index.htm,LOW
+2026-12-16T21:37:01+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $146K,145504,,https://www.sec.gov/Archives/edgar/data/2078580/000195004726012368/0001950047-26-012368-index.htm,LOW
+2026-12-16T21:37:02+00:00,FORM_144,ALMR,"Alamar Biosciences, Inc.",proposed sale $590K,590200,,https://www.sec.gov/Archives/edgar/data/2126704/000195004726012367/0001950047-26-012367-index.htm,LOW
+2026-12-16T21:37:02+00:00,FORM_144,GH,"Guardant Health, Inc.",proposed sale $78K,77994,,https://www.sec.gov/Archives/edgar/data/1968281/000192109426001336/0001921094-26-001336-index.htm,LOW
+2026-12-16T21:37:03+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $508K,507934,,https://www.sec.gov/Archives/edgar/data/1664703/000195004726012366/0001950047-26-012366-index.htm,LOW
+2026-12-16T21:37:04+00:00,FORM_144,BE,BLOOM ENERGY CORPORATION,proposed sale $508K,507934,,https://www.sec.gov/Archives/edgar/data/2023038/000195004726012365/0001950047-26-012365-index.htm,LOW
+2026-12-16T21:37:05+00:00,FORM_144,NN,NextNav Inc.,proposed sale $4K,3633,,https://www.sec.gov/Archives/edgar/data/1881628/000195004726012364/0001950047-26-012364-index.htm,LOW
