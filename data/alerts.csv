@@ -11281,3 +11281,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T14:21:32+00:00,INSIDER_CLUSTER,CLF,CLEVELAND-CLIFFS INC.,Goncalves Celso L Jr $511K,510874,1,https://www.sec.gov/Archives/edgar/data/1880965/000076406526000127/0000764065-26-000127-index.htm,LOW
 2026-12-16T15:06:56+00:00,FORM_144,SMA,"SmartStop Self Storage REIT, Inc.",proposed sale $16K,16141,,https://www.sec.gov/Archives/edgar/data/1672825/000195917326008853/0001959173-26-008853-index.htm,LOW
 2026-12-16T15:11:45+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $844K,843694,,https://www.sec.gov/Archives/edgar/data/1979088/000195917326008854/0001959173-26-008854-index.htm,LOW
+2026-12-16T15:16:45+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $174K,174441,,https://www.sec.gov/Archives/edgar/data/2044770/000195917326008856/0001959173-26-008856-index.htm,LOW
+2026-12-16T15:16:46+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $2.35M,2345165,,https://www.sec.gov/Archives/edgar/data/1640147/000195917326008855/0001959173-26-008855-index.htm,LOW
+2026-12-16T15:16:47+00:00,FORM_144,BSY,BENTLEY SYSTEMS INC,proposed sale $39.05M,39050000,,https://www.sec.gov/Archives/edgar/data/1825229/000194984626000733/0001949846-26-000733-index.htm,LOW
