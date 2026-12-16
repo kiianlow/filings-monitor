@@ -11431,3 +11431,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T22:21:50+00:00,FORM_144,TBBB,"BBB Foods, Inc.",proposed sale $7.15M,7151100,,https://www.sec.gov/Archives/edgar/data/2120538/000196858226001277/0001968582-26-001277-index.htm,LOW
 2026-12-16T22:25:12+00:00,INSIDER_CLUSTER,SIF,SIFCO INDUSTRIES INC,"Topline Capital Partners, LP $2.11M",2106371,1,https://www.sec.gov/Archives/edgar/data/1754074/000175407426000004/0001754074-26-000004-index.htm,LOW
 2026-12-16T22:25:15+00:00,FORM_144,XE,"X-Energy, Inc.",proposed sale $2.90M,2905000,,https://www.sec.gov/Archives/edgar/data/2088896/000195824426000810/0001958244-26-000810-index.htm,LOW
+2026-12-16T22:31:42+00:00,INSIDER_BUY,KDP,Keurig Dr Pepper Inc.,Newlands William A $323K,323300,1,https://www.sec.gov/Archives/edgar/data/1531376/000153137626000015/0001531376-26-000015-index.htm,MEDIUM
+2026-12-16T22:31:53+00:00,INSIDER_CLUSTER,TMC,TMC the metals Co Inc.,Hess Michael Bernard $1.89M,1894700,0,https://www.sec.gov/Archives/edgar/data/2077938/000162828026079828/0001628280-26-079828-index.htm,LOW
+2026-12-16T22:31:55+00:00,FORM_144,ICLR,Icon Public Limited Company,proposed sale $7.65M,7648788,,https://www.sec.gov/Archives/edgar/data/1167476/000195824426000811/0001958244-26-000811-index.htm,LOW
+2026-12-16T22:31:55+00:00,FORM_144,SMWB,SIMILARWEB LTD.,proposed sale $5.48M,5481840,,https://www.sec.gov/Archives/edgar/data/1910424/000197640826001056/0001976408-26-001056-index.htm,LOW
