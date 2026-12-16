@@ -11292,3 +11292,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T15:46:36+00:00,FORM_144,HTFL,"Heartflow, Inc.",proposed sale $237K,236732,,https://www.sec.gov/Archives/edgar/data/1585724/000195917326008861/0001959173-26-008861-index.htm,LOW
 2026-12-16T15:46:36+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.27M,3273591,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008860/0001959173-26-008860-index.htm,LOW
 2026-12-16T16:06:39+00:00,FORM_144,SHIP,Seanergy Maritime Holdings Corp.,proposed sale $295K,294600,,https://www.sec.gov/Archives/edgar/data/1979079/000194984626000735/0001949846-26-000735-index.htm,LOW
+2026-12-16T16:21:41+00:00,FORM_144,AFL,AFLAC INC,proposed sale $594K,594218,,https://www.sec.gov/Archives/edgar/data/1694416/000195917326008862/0001959173-26-008862-index.htm,LOW
+2026-12-16T16:21:41+00:00,STAKE_13G,,Baiya International Group Inc.,Baiya International Group Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1944712/000185141626000038/0001851416-26-000038-index.htm,LOW
