@@ -11251,3 +11251,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T00:36:41+00:00,FORM_144,KDK,"Kodiak AI, Inc.",proposed sale $6K,5701,,https://www.sec.gov/Archives/edgar/data/2084546/000196858226001274/0001968582-26-001274-index.htm,LOW
 2026-12-16T00:46:48+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $24K,23899,,https://www.sec.gov/Archives/edgar/data/2144890/000214489026000010/0002144890-26-000010-index.htm,LOW
 2026-12-16T00:51:38+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $110K,109647,,https://www.sec.gov/Archives/edgar/data/1920475/000192047526000024/0001920475-26-000024-index.htm,LOW
+2026-12-16T00:56:44+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $109K,109412,,https://www.sec.gov/Archives/edgar/data/1771961/000177196126000013/0001771961-26-000013-index.htm,LOW
+2026-12-16T00:56:45+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $257K,257440,,https://www.sec.gov/Archives/edgar/data/1724521/000165388126000008/0001653881-26-000008-index.htm,LOW
+2026-12-16T00:56:45+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $354K,353980,,https://www.sec.gov/Archives/edgar/data/1724521/000142299626000010/0001422996-26-000010-index.htm,LOW
+2026-12-16T00:56:46+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $933K,933220,,https://www.sec.gov/Archives/edgar/data/1724521/000118247326000010/0001182473-26-000010-index.htm,LOW
+2026-12-16T00:56:46+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $402K,401949,,https://www.sec.gov/Archives/edgar/data/1917995/000191799526000019/0001917995-26-000019-index.htm,LOW
+2026-12-16T00:56:46+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $110K,109647,,https://www.sec.gov/Archives/edgar/data/1920481/000192048126000018/0001920481-26-000018-index.htm,LOW
+2026-12-16T00:56:47+00:00,STAKE_13D,,CVR ENERGY INC,CVR ENERGY INC 0.0%,,,https://www.sec.gov/Archives/edgar/data/1376139/000119312526498040/0001193125-26-498040-index.htm,HIGH
