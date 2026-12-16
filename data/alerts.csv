@@ -11258,3 +11258,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T00:56:46+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $402K,401949,,https://www.sec.gov/Archives/edgar/data/1917995/000191799526000019/0001917995-26-000019-index.htm,LOW
 2026-12-16T00:56:46+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $110K,109647,,https://www.sec.gov/Archives/edgar/data/1920481/000192048126000018/0001920481-26-000018-index.htm,LOW
 2026-12-16T00:56:47+00:00,STAKE_13D,,CVR ENERGY INC,CVR ENERGY INC 0.0%,,,https://www.sec.gov/Archives/edgar/data/1376139/000119312526498040/0001193125-26-498040-index.htm,HIGH
+2026-12-16T01:01:42+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $204K,203601,,https://www.sec.gov/Archives/edgar/data/1921640/000192164026000021/0001921640-26-000021-index.htm,LOW
+2026-12-16T01:01:43+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $209K,209170,,https://www.sec.gov/Archives/edgar/data/2056093/000205609326000005/0002056093-26-000005-index.htm,LOW
+2026-12-16T01:01:44+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $257K,257440,,https://www.sec.gov/Archives/edgar/data/1836662/000183666226000008/0001836662-26-000008-index.htm,LOW
