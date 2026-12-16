@@ -11299,3 +11299,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T17:01:41+00:00,FORM_144,KEQU,KEWAUNEE SCIENTIFIC CORP /DE/,proposed sale $546K,546193,,https://www.sec.gov/Archives/edgar/data/1775052/000195917326008863/0001959173-26-008863-index.htm,LOW
 2026-12-16T17:01:42+00:00,STAKE_13G,,Heartland A/S,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2090555/000110465926137753/0001104659-26-137753-index.htm,LOW
 2026-12-16T17:06:48+00:00,FORM_144,KEQU,KEWAUNEE SCIENTIFIC CORP /DE/,proposed sale $89K,89456,,https://www.sec.gov/Archives/edgar/data/1747001/000195917326008864/0001959173-26-008864-index.htm,LOW
+2026-12-16T17:21:45+00:00,FORM_144,TEVA,TEVA PHARMACEUTICAL INDUSTRIES LTD,proposed sale $5.29M,5293922,,https://www.sec.gov/Archives/edgar/data/1938678/000195917326008865/0001959173-26-008865-index.htm,LOW
