@@ -11451,3 +11451,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T23:51:51+00:00,FORM_144,CLOV,"Clover Health Investments, Corp.",proposed sale $12K,11876,,https://www.sec.gov/Archives/edgar/data/2128814/000180117026000316/0001801170-26-000316-index.htm,LOW
 2026-12-16T23:56:51+00:00,INSIDER_CLUSTER,LOGC,ContextLogic Holdings Inc.,LEVY PAUL S $968K,967809,2,https://www.sec.gov/Archives/edgar/data/2064307/000119312526499802/0001193125-26-499802-index.htm,LOW
 2026-12-16T23:56:52+00:00,FORM_144,FINV,FinVolution Group,proposed sale $2.78M,2779500,,https://www.sec.gov/Archives/edgar/data/1975996/000196858226001282/0001968582-26-001282-index.htm,LOW
+2026-12-17T00:01:39+00:00,INSIDER_CLUSTER,LFMD,"LifeMD, Inc.",LAROVERE JOAN $6K,6250,2,https://www.sec.gov/Archives/edgar/data/1961270/000091228226001684/0000912282-26-001684-index.htm,LOW
