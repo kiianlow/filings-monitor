@@ -11493,3 +11493,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T18:16:33+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.29M,3293939,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008892/0001959173-26-008892-index.htm,LOW
 2026-12-17T18:21:35+00:00,FORM_144,DNA,"Ginkgo Bioworks Holdings, Inc.",proposed sale $15K,15048,,https://www.sec.gov/Archives/edgar/data/1882820/000195917326008893/0001959173-26-008893-index.htm,LOW
 2026-12-17T18:36:52+00:00,FORM_144,FLXS,FLEXSTEEL INDUSTRIES INC,proposed sale $232K,232000,,https://www.sec.gov/Archives/edgar/data/1756867/000100027526000145/0001000275-26-000145-index.htm,LOW
+2026-12-17T18:41:45+00:00,FORM_144,PGNY,"Progyny, Inc.",proposed sale $21K,21492,,https://www.sec.gov/Archives/edgar/data/2065409/000195917326008894/0001959173-26-008894-index.htm,LOW
