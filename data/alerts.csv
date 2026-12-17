@@ -11459,3 +11459,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T01:01:38+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $777K,776532,,https://www.sec.gov/Archives/edgar/data/1713683/000171368326000280/0001713683-26-000280-index.htm,LOW
 2026-12-17T01:21:36+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $745K,744655,,https://www.sec.gov/Archives/edgar/data/2158046/000171368326000284/0001713683-26-000284-index.htm,LOW
 2026-12-17T01:21:41+00:00,FORM_144,MBX,"MBX Biosciences, Inc.",proposed sale $1.24M,1241374,,https://www.sec.gov/Archives/edgar/data/1776111/000119312526500022/0001193125-26-500022-index.htm,LOW
+2026-12-17T01:41:40+00:00,FORM_144,ORIC,"Oric Pharmaceuticals, Inc.",proposed sale $144K,144030,,https://www.sec.gov/Archives/edgar/data/1796280/000169502826000015/0001695028-26-000015-index.htm,LOW
+2026-12-17T01:41:40+00:00,FORM_144,ORIC,"Oric Pharmaceuticals, Inc.",proposed sale $350K,349882,,https://www.sec.gov/Archives/edgar/data/1796280/000160893626000005/0001608936-26-000005-index.htm,LOW
