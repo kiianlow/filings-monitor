@@ -11466,3 +11466,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T02:31:39+00:00,STAKE_13D,,Wang David Yi,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160483/000149315226057097/0001493152-26-057097-index.htm,LOW
 2026-12-17T02:31:40+00:00,STAKE_13G,,ZHOU WEIHAO,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2159179/000149315226057096/0001493152-26-057096-index.htm,LOW
 2026-12-17T02:36:45+00:00,INSIDER_CLUSTER,REI,"RING ENERGY, INC.",McKinney Paul D. $46K,45635,0,https://www.sec.gov/Archives/edgar/data/1622419/000162828026079897/0001628280-26-079897-index.htm,LOW
+2026-12-17T02:38:10+00:00,INSIDER_BUY,LOBO,LOBO TECHNOLOGIES LTD.,Xu Huajian $2.20M,2200000,2,https://www.sec.gov/Archives/edgar/data/1932072/000149315226057100/0001493152-26-057100-index.htm,LOW
