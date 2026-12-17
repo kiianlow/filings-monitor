@@ -4445,3 +4445,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-17T13:41:39+00:00,2026-12-15,ACNB,ACNB CORP,ELSNER FRANK III,Director,4,58.72,250,0.0,0001628280-26-079967
 2026-12-17T13:51:43+00:00,2026-12-16,TY,TRI-CONTINENTAL Corp,Clarke Michael G,President and PEO,100,28.73,2873,NEW,0001140361-26-048428
 2026-12-17T13:56:38+00:00,2026-12-16,STK,"Columbia Seligman Premium Technology Growth Fund, Inc.",Clarke Michael G,President and PEO,100,48.12,4811,NEW,0001140361-26-048431
+2026-12-17T14:21:38+00:00,2026-12-16,USAR,"USA Rare Earth, Inc.",Steele William Robert Jr,Chief Financial Officer,5000,4.40,22000,8.7,0002060188-26-000011
