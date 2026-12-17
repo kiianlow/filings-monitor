@@ -11474,3 +11474,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T14:21:38+00:00,INSIDER_CLUSTER,USAR,"USA Rare Earth, Inc.",Steele William Robert Jr $22K,22000,1,https://www.sec.gov/Archives/edgar/data/2060188/000206018826000011/0002060188-26-000011-index.htm,LOW
 2026-12-17T14:31:35+00:00,STAKE_13G,,Schreiber Zvi,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1976454/000197645426000005/0001976454-26-000005-index.htm,LOW
 2026-12-17T14:46:39+00:00,FORM_144,PBF,PBF Energy Inc.,proposed sale $96K,95705,,https://www.sec.gov/Archives/edgar/data/2090605/000195917326008884/0001959173-26-008884-index.htm,LOW
+2026-12-17T15:31:48+00:00,FORM_144,GTN,"GRAY MEDIA, INC",proposed sale $837K,836552,,https://www.sec.gov/Archives/edgar/data/1371491/000194984626000736/0001949846-26-000736-index.htm,LOW
