@@ -11504,3 +11504,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T20:21:38+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $17K,17373,,https://www.sec.gov/Archives/edgar/data/2033618/000195917326008899/0001959173-26-008899-index.htm,LOW
 2026-12-17T20:26:42+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,9007,,https://www.sec.gov/Archives/edgar/data/2063400/000195917326008901/0001959173-26-008901-index.htm,LOW
 2026-12-17T20:51:59+00:00,FORM_144,TNL,Travel & Leisure Co.,proposed sale $107K,107401,,https://www.sec.gov/Archives/edgar/data/1361658/000195917326008902/0001959173-26-008902-index.htm,LOW
+2026-12-17T21:01:45+00:00,FORM_144,GLW,Corning Incorporated,proposed sale $2.68M,2678633,,https://www.sec.gov/Archives/edgar/data/1825613/000196922326001286/0001969223-26-001286-index.htm,LOW
+2026-12-17T21:01:46+00:00,FORM_144,DCO,DUCOMMUN INCORPORATED,proposed sale $217K,217419,,https://www.sec.gov/Archives/edgar/data/1695904/000195004726012400/0001950047-26-012400-index.htm,LOW
+2026-12-17T21:01:46+00:00,FORM_144,SANM,SANMINA CORPORATION,proposed sale $205K,205229,,https://www.sec.gov/Archives/edgar/data/2047673/000195004726012399/0001950047-26-012399-index.htm,LOW
+2026-12-17T21:01:47+00:00,FORM_144,BBNX,"Beta Bionics, INC",proposed sale $124K,124355,,https://www.sec.gov/Archives/edgar/data/2048593/000162828026080042/0001628280-26-080042-index.htm,LOW
