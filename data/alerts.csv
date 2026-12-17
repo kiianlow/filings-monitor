@@ -11481,3 +11481,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T15:41:33+00:00,FORM_144,WMT,Walmart Inc.,proposed sale $4.67M,4668521,,https://www.sec.gov/Archives/edgar/data/1696737/000194984626000737/0001949846-26-000737-index.htm,LOW
 2026-12-17T15:51:46+00:00,FORM_144,IBTA,"Ibotta, Inc.",proposed sale $275K,275000,,https://www.sec.gov/Archives/edgar/data/2017908/000195917326008887/0001959173-26-008887-index.htm,LOW
 2026-12-17T16:06:46+00:00,STAKE_13D,,Hamilton Lane Credit Income Fund,Hamilton Lane Credit Income Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2027232/000121390026130355/0001213900-26-130355-index.htm,LOW
+2026-12-17T16:11:40+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $70K,70000,,https://www.sec.gov/Archives/edgar/data/2087126/000195917326008888/0001959173-26-008888-index.htm,LOW
