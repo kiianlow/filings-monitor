@@ -11585,3 +11585,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:51:49+00:00,FORM_144,LVWR,"LiveWire Group, Inc.",proposed sale $1K,1359,,https://www.sec.gov/Archives/edgar/data/2149850/000195917326008907/0001959173-26-008907-index.htm,LOW
 2026-12-17T21:56:43+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $12.01M,12012900,,https://www.sec.gov/Archives/edgar/data/1764225/000196922326001290/0001969223-26-001290-index.htm,LOW
 2026-12-17T21:56:43+00:00,FORM_144,IT,Gartner Inc,proposed sale $159K,158872,,https://www.sec.gov/Archives/edgar/data/1185567/000196922326001289/0001969223-26-001289-index.htm,LOW
+2026-12-17T22:01:41+00:00,INSIDER_BUY,,Apollo Origination II (Levered) Capital Trust,"Apollo Principal Holdings B GP, LLC $110.00M",110000000,2,https://www.sec.gov/Archives/edgar/data/2064631/000119312526501512/0001193125-26-501512-index.htm,LOW
+2026-12-17T22:01:44+00:00,INSIDER_CLUSTER,HTLM,HomesToLife Ltd,Phua Yong Tat $60K,59840,2,https://www.sec.gov/Archives/edgar/data/2033154/000149315226057233/0001493152-26-057233-index.htm,LOW
+2026-12-17T22:01:46+00:00,INSIDER_CLUSTER,HTLM,HomesToLife Ltd,Phua Yong Pin $59K,58520,2,https://www.sec.gov/Archives/edgar/data/2033152/000149315226057232/0001493152-26-057232-index.htm,LOW
+2026-12-17T22:01:49+00:00,INSIDER_BUY,PACK,Ranpak Holdings Corp.,JS Capital Management LLC $17.36M,17363595,2,https://www.sec.gov/Archives/edgar/data/1712463/000215286626000001/0002152866-26-000001-index.htm,LOW
+2026-12-17T22:01:52+00:00,FORM_144,PSX,Phillips 66,proposed sale $483K,482880,,https://www.sec.gov/Archives/edgar/data/2021896/000195824426000812/0001958244-26-000812-index.htm,LOW
+2026-12-17T22:01:53+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $783K,783363,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000448/0001974078-26-000448-index.htm,LOW
