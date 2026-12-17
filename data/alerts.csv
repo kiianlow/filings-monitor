@@ -11531,3 +11531,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:17:40+00:00,FORM_144,PCVX,"VAXCYTE, INC.",proposed sale $345K,344650,,https://www.sec.gov/Archives/edgar/data/1960048/000195004726012410/0001950047-26-012410-index.htm,LOW
 2026-12-17T21:17:40+00:00,FORM_144,DOCU,"DOCUSIGN, INC.",proposed sale $1.17M,1167442,,https://www.sec.gov/Archives/edgar/data/1968977/000195004726012409/0001950047-26-012409-index.htm,LOW
 2026-12-17T21:17:42+00:00,STAKE_13G,,NewGen Global Ltd,NewGen Global Ltd (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1981662/000107997326001631/0001079973-26-001631-index.htm,LOW
+2026-12-17T21:21:59+00:00,INSIDER_BUY,TSSI,"TSS, Inc.",Woodward Peter H $288K,288500,2,https://www.sec.gov/Archives/edgar/data/1369119/000165495426010638/0001654954-26-010638-index.htm,LOW
+2026-12-17T21:22:57+00:00,FORM_144,YEXT,"YEXT, INC.",proposed sale $216K,215700,,https://www.sec.gov/Archives/edgar/data/1703550/000195004726012414/0001950047-26-012414-index.htm,LOW
