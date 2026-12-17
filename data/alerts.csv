@@ -11600,3 +11600,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:11:35+00:00,INSIDER_CLUSTER,GAM,GENERAL AMERICAN INVESTORS CO INC,Priest Jeffrey W $7K,7424,0,https://www.sec.gov/Archives/edgar/data/1317435/000004041726000063/0000040417-26-000063-index.htm,LOW
 2026-12-17T22:11:37+00:00,FORM_144,ELMT,Elmet Group Co.,proposed sale $5.46M,5460600,,https://www.sec.gov/Archives/edgar/data/2101698/000121390026130568/0001213900-26-130568-index.htm,LOW
 2026-12-17T22:16:46+00:00,FORM_144,EVH,"Evolent Health, Inc.",proposed sale $68K,67913,,https://www.sec.gov/Archives/edgar/data/1643346/000162828026080109/0001628280-26-080109-index.htm,LOW
+2026-12-17T22:22:24+00:00,INSIDER_BUY,LYCA,"Lycia Therapeutics, Inc.",Burroughs Amy L. $504K,503962,2,https://www.sec.gov/Archives/edgar/data/1872564/000187256426000016/0001872564-26-000016-index.htm,LOW
+2026-12-17T22:22:28+00:00,FORM_144,CEG,Constellation Energy Corporation,proposed sale $2.66M,2655909,,https://www.sec.gov/Archives/edgar/data/1868275/000195824426000815/0001958244-26-000815-index.htm,LOW
+2026-12-17T22:22:28+00:00,FORM_144,ARWR,Arrowhead Pharmaceuticals Inc.,proposed sale $362K,362254,,https://www.sec.gov/Archives/edgar/data/1242615/000162828026080116/0001628280-26-080116-index.htm,LOW
+2026-12-17T22:22:29+00:00,FORM_144,JILL,"J.Jill, Inc.",proposed sale $1.29M,1292337,,https://www.sec.gov/Archives/edgar/data/1699682/000162828026080114/0001628280-26-080114-index.htm,LOW

@@ -4496,3 +4496,6 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-17T22:06:50+00:00,2026-12-17,XPRO,Expro Ltd,Drummond Robert Wayne Jr,Director,10000,10.21,102089,10.5,0001437749-26-040180
 2026-12-17T22:06:57+00:00,2026-12-15,NEPH,NEPHROS INC,Doft David B.,Director,5000,2.68,13400,NEW,0000914190-26-000220
 2026-12-17T22:11:35+00:00,2026-12-17,GAM,GENERAL AMERICAN INVESTORS CO INC,Priest Jeffrey W,President & CEO,138,53.80,7424,0.3,0000040417-26-000063
+2026-12-17T22:22:22+00:00,2026-12-16,KTTA,Pasithea Therapeutics Corp.,Schneiderman Daniel H,Chief Financial Officer,40000,0.34,13455,150.0,0001213900-26-130578
+2026-12-17T22:22:22+00:00,2026-12-15,KTTA,Pasithea Therapeutics Corp.,Marques Tiago,"Director, Chief Executive Officer",45000,0.34,15448,61.4,0001213900-26-130577
+2026-12-17T22:22:24+00:00,2026-12-15,LYCA,"Lycia Therapeutics, Inc.",Burroughs Amy L.,Director,11325,44.50,503962,NEW,0001872564-26-000016
