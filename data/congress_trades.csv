@@ -3745,3 +3745,13 @@ timestamp,chamber,member,ticker,asset,action,amount_low,amount_high,trade_date,f
 2026-12-16T19:11:36+00:00,House,Josh Gottheimer,MSFT,Microsoft Corporation - Common,SELL,15001,50000,2026-11-11,2026-12-15,34,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037978.pdf,ST
 2026-12-16T19:11:36+00:00,House,Josh Gottheimer,UTZ,Utz Brands Inc Class A Common,SELL,1001,15000,2026-11-23,2026-12-15,22,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037978.pdf,ST
 2026-12-16T19:11:37+00:00,House,William R. Timmons IV,SPCX,Space Exploration Technologies Corp,SELL,50001,100000,2026-11-17,2026-12-15,28,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038054.pdf,ST
+2026-12-17T15:16:42+00:00,House,Grace Meng,GOOGL,Alphabet Inc. - Class A Common,BUY,1001,15000,2026-11-20,2026-12-16,26,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf,ST
+2026-12-17T15:16:42+00:00,House,Grace Meng,GOOGL,Alphabet Inc. - Class A Common,BUY,1001,15000,2026-11-20,2026-12-16,26,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf,ST
+2026-12-17T15:16:42+00:00,House,Grace Meng,LHX,"L3Harris Technologies, Inc. Common",SELL,1001,15000,2026-11-16,2026-12-16,30,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20021826.pdf,ST
+2026-12-17T15:16:43+00:00,House,Mark Messmer,SVBT,SVB&T CORP,SELL,1001,15000,2026-11-20,2026-12-16,26,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20037968.pdf,ST
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,Fairfield-Suisun CA SCH,SELL,500001,1000000,2026-11-20,2026-12-16,26,HIGH,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,Los Angeles CNTY EXCISE,SELL,500001,1000000,2026-11-06,2026-12-16,40,HIGH,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,Santa Rosa CA Wtr Util,BUY,250001,500000,2026-11-19,2026-12-16,27,MEDIUM,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,100001,250000,2026-11-23,2026-12-16,23,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,50001,100000,2026-11-02,2026-12-16,44,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,100001,250000,2026-11-09,2026-12-16,37,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
