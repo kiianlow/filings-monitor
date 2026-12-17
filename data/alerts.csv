@@ -11502,3 +11502,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T20:21:36+00:00,INSIDER_CLUSTER,EQBK,EQUITY BANCSHARES INC,Rogerson Donald Scott $62K,62114,1,https://www.sec.gov/Archives/edgar/data/2133000/000213300026000009/0002133000-26-000009-index.htm,LOW
 2026-12-17T20:21:37+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,8343,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008900/0001959173-26-008900-index.htm,LOW
 2026-12-17T20:21:38+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $17K,17373,,https://www.sec.gov/Archives/edgar/data/2033618/000195917326008899/0001959173-26-008899-index.htm,LOW
+2026-12-17T20:26:42+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,9007,,https://www.sec.gov/Archives/edgar/data/2063400/000195917326008901/0001959173-26-008901-index.htm,LOW
