@@ -11629,3 +11629,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T23:21:38+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $26K,26182,,https://www.sec.gov/Archives/edgar/data/2137613/000213761326000012/0002137613-26-000012-index.htm,LOW
 2026-12-17T23:21:38+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $55K,54847,,https://www.sec.gov/Archives/edgar/data/2126753/000212675326000021/0002126753-26-000021-index.htm,LOW
 2026-12-17T23:21:39+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $924K,924402,,https://www.sec.gov/Archives/edgar/data/2108318/000195824426000817/0001958244-26-000817-index.htm,LOW
+2026-12-17T23:26:34+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $361K,361117,,https://www.sec.gov/Archives/edgar/data/2126752/000212675226000041/0002126752-26-000041-index.htm,LOW
