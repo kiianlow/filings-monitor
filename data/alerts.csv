@@ -11583,3 +11583,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:47:02+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $246K,245967,,https://www.sec.gov/Archives/edgar/data/2078580/000195004726012446/0001950047-26-012446-index.htm,LOW
 2026-12-17T21:51:48+00:00,FORM_144,LIFE,Ethos Technologies Inc.,proposed sale $4.95M,4949821,,https://www.sec.gov/Archives/edgar/data/2089263/000192109426001346/0001921094-26-001346-index.htm,LOW
 2026-12-17T21:51:49+00:00,FORM_144,LVWR,"LiveWire Group, Inc.",proposed sale $1K,1359,,https://www.sec.gov/Archives/edgar/data/2149850/000195917326008907/0001959173-26-008907-index.htm,LOW
+2026-12-17T21:56:43+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $12.01M,12012900,,https://www.sec.gov/Archives/edgar/data/1764225/000196922326001290/0001969223-26-001290-index.htm,LOW
+2026-12-17T21:56:43+00:00,FORM_144,IT,Gartner Inc,proposed sale $159K,158872,,https://www.sec.gov/Archives/edgar/data/1185567/000196922326001289/0001969223-26-001289-index.htm,LOW
