@@ -11618,3 +11618,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:51:33+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $277K,277490,,https://www.sec.gov/Archives/edgar/data/2135147/000213514726000021/0002135147-26-000021-index.htm,LOW
 2026-12-17T22:56:55+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $82K,81503,,https://www.sec.gov/Archives/edgar/data/2135137/000213513726000025/0002135137-26-000025-index.htm,LOW
 2026-12-17T22:56:56+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $27K,27032,,https://www.sec.gov/Archives/edgar/data/2137243/000213724326000008/0002137243-26-000008-index.htm,LOW
+2026-12-17T23:01:33+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,Cacioppo James $10.00M,10000000,1,https://www.sec.gov/Archives/edgar/data/1909747/000162828026080160/0001628280-26-080160-index.htm,LOW
+2026-12-17T23:01:34+00:00,INSIDER_BUY,FSCO,FS Credit Opportunities Corp.,Forman Michael C. $638K,638389,2,https://www.sec.gov/Archives/edgar/data/1568194/000110465926138589/0001104659-26-138589-index.htm,LOW
+2026-12-17T23:01:36+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $529K,528894,,https://www.sec.gov/Archives/edgar/data/2135135/000213513526000023/0002135135-26-000023-index.htm,LOW
