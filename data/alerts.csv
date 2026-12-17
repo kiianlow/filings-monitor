@@ -11591,3 +11591,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:01:49+00:00,INSIDER_BUY,PACK,Ranpak Holdings Corp.,JS Capital Management LLC $17.36M,17363595,2,https://www.sec.gov/Archives/edgar/data/1712463/000215286626000001/0002152866-26-000001-index.htm,LOW
 2026-12-17T22:01:52+00:00,FORM_144,PSX,Phillips 66,proposed sale $483K,482880,,https://www.sec.gov/Archives/edgar/data/2021896/000195824426000812/0001958244-26-000812-index.htm,LOW
 2026-12-17T22:01:53+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $783K,783363,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000448/0001974078-26-000448-index.htm,LOW
+2026-12-17T22:06:50+00:00,INSIDER_CLUSTER,XPRO,Expro Ltd,Drummond Robert Wayne Jr $102K,102089,0,https://www.sec.gov/Archives/edgar/data/2126198/000143774926040180/0001437749-26-040180-index.htm,LOW
+2026-12-17T22:07:07+00:00,FORM_144,FRMI,Fermi Inc.,proposed sale $2.08M,2080000,,https://www.sec.gov/Archives/edgar/data/2071778/000195824426000814/0001958244-26-000814-index.htm,LOW
+2026-12-17T22:07:08+00:00,FORM_144,CORT,CORCEPT THERAPEUTICS INC,proposed sale $1.21M,1207572,,https://www.sec.gov/Archives/edgar/data/1529655/000197248126000331/0001972481-26-000331-index.htm,LOW
+2026-12-17T22:07:08+00:00,FORM_144,HPE,Hewlett Packard Enterprise Company,proposed sale $1.20M,1204918,,https://www.sec.gov/Archives/edgar/data/1645590/000195824426000813/0001958244-26-000813-index.htm,LOW
+2026-12-17T22:07:09+00:00,FORM_144,PLTR,Palantir Technologies Inc.,proposed sale $1.65M,1646640,,https://www.sec.gov/Archives/edgar/data/1823940/000195004726012449/0001950047-26-012449-index.htm,LOW
+2026-12-17T22:07:10+00:00,FORM_144,ARWR,"Arrowhead Pharmaceuticals, Inc.",proposed sale $181K,181150,,https://www.sec.gov/Archives/edgar/data/1553338/000162828026080100/0001628280-26-080100-index.htm,LOW
