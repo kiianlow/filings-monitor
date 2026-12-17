@@ -11484,3 +11484,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T16:11:40+00:00,FORM_144,BLLN,"BillionToOne, Inc.",proposed sale $70K,70000,,https://www.sec.gov/Archives/edgar/data/2087126/000195917326008888/0001959173-26-008888-index.htm,LOW
 2026-12-17T16:16:34+00:00,STAKE_13D,,"Cleveland Capital Management, L.L.C.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1604742/000091957426008494/0000919574-26-008494-index.htm,LOW
 2026-12-17T16:41:34+00:00,FORM_144,ATI,ATI INC,proposed sale $506K,505518,,https://www.sec.gov/Archives/edgar/data/1635153/000195917326008889/0001959173-26-008889-index.htm,LOW
+2026-12-17T17:01:55+00:00,FORM_144,ARE,"ALEXANDRIA REAL ESTATE EQUITIES, INC.",proposed sale $99K,98944,,https://www.sec.gov/Archives/edgar/data/1918953/000195917326008890/0001959173-26-008890-index.htm,LOW
