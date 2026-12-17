@@ -11521,3 +11521,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:07:20+00:00,FORM_144,VIAV,VIAVI SOLUTIONS INC.,proposed sale $4.13M,4127212,,https://www.sec.gov/Archives/edgar/data/1446964/000195004726012401/0001950047-26-012401-index.htm,LOW
 2026-12-17T21:07:21+00:00,STAKE_13G,,Paes-Braga Brian,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2122616/000095014226003315/0000950142-26-003315-index.htm,LOW
 2026-12-17T21:07:21+00:00,STAKE_13G,,Opaleye Management Inc.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1595855/000149315226057213/0001493152-26-057213-index.htm,LOW
+2026-12-17T21:11:46+00:00,FORM_144,ATAT,Atour Lifestyle Holdings Ltd,proposed sale $179.22M,179216000,,https://www.sec.gov/Archives/edgar/data/1965684/000095010326019430/0000950103-26-019430-index.htm,LOW
