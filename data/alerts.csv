@@ -11540,3 +11540,22 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:32:18+00:00,FORM_144,CZR,"Caesars Entertainment, Inc.",proposed sale $499K,499120,,https://www.sec.gov/Archives/edgar/data/1619264/000196858226001284/0001968582-26-001284-index.htm,LOW
 2026-12-17T21:32:18+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $914K,914004,,https://www.sec.gov/Archives/edgar/data/1638826/000162828026080075/0001628280-26-080075-index.htm,LOW
 2026-12-17T21:32:19+00:00,FORM_144,TTAN,"ServiceTitan, Inc.",proposed sale $49K,49083,,https://www.sec.gov/Archives/edgar/data/1713257/000162828026080073/0001628280-26-080073-index.htm,LOW
+2026-12-17T21:36:55+00:00,FORM_144,EBAY,eBay Inc.,proposed sale $88K,88044,,https://www.sec.gov/Archives/edgar/data/2067199/000195004726012430/0001950047-26-012430-index.htm,LOW
+2026-12-17T21:36:55+00:00,FORM_144,NTRA,"NATERA, INC.",proposed sale $1.39M,1387512,,https://www.sec.gov/Archives/edgar/data/1680739/000195004726012429/0001950047-26-012429-index.htm,LOW
+2026-12-17T21:36:56+00:00,FORM_144,EBAY,eBay Inc.,proposed sale $246K,246219,,https://www.sec.gov/Archives/edgar/data/1754322/000195004726012428/0001950047-26-012428-index.htm,LOW
+2026-12-17T21:36:56+00:00,FORM_144,RDDT,"Reddit, Inc.",proposed sale $1.69M,1693414,,https://www.sec.gov/Archives/edgar/data/1827011/000195004726012427/0001950047-26-012427-index.htm,LOW
+2026-12-17T21:36:57+00:00,FORM_144,NN,NextNav Inc.,proposed sale $14K,13790,,https://www.sec.gov/Archives/edgar/data/1881628/000195004726012426/0001950047-26-012426-index.htm,LOW
+2026-12-17T21:36:57+00:00,FORM_144,EBAY,eBay Inc.,proposed sale $561K,561052,,https://www.sec.gov/Archives/edgar/data/1845827/000195004726012425/0001950047-26-012425-index.htm,LOW
+2026-12-17T21:36:58+00:00,FORM_144,EVCM,EverCommerce Inc.,proposed sale $37K,37040,,https://www.sec.gov/Archives/edgar/data/1856906/000195917326008906/0001959173-26-008906-index.htm,LOW
+2026-12-17T21:36:59+00:00,FORM_144,ARWR,"Arrowhead Pharmaceuticals, Inc.",proposed sale $134K,134046,,https://www.sec.gov/Archives/edgar/data/1767584/000162828026080084/0001628280-26-080084-index.htm,LOW
+2026-12-17T21:37:00+00:00,FORM_144,PL,Planet Labs PBC,proposed sale $616K,616443,,https://www.sec.gov/Archives/edgar/data/1897636/000195004726012424/0001950047-26-012424-index.htm,LOW
+2026-12-17T21:37:00+00:00,FORM_144,WDAY,"WORKDAY, INC.",proposed sale $17.23M,17233325,,https://www.sec.gov/Archives/edgar/data/1327811/000195004726012423/0001950047-26-012423-index.htm,LOW
+2026-12-17T21:37:01+00:00,FORM_144,PL,Planet Labs PBC,proposed sale $657K,656835,,https://www.sec.gov/Archives/edgar/data/1836833/000195004726012422/0001950047-26-012422-index.htm,LOW
+2026-12-17T21:37:01+00:00,FORM_144,IMVT,"IMMUNOVANT, INC.",proposed sale $583K,582992,,https://www.sec.gov/Archives/edgar/data/1779707/000195004726012421/0001950047-26-012421-index.htm,LOW
+2026-12-17T21:37:02+00:00,FORM_144,NET,"Cloudflare, Inc.",proposed sale $4.36M,4356375,,https://www.sec.gov/Archives/edgar/data/1477333/000195004726012420/0001950047-26-012420-index.htm,LOW
+2026-12-17T21:37:02+00:00,FORM_144,DIS,The Walt Disney Company,proposed sale $433K,432876,,https://www.sec.gov/Archives/edgar/data/1969984/000195004726012419/0001950047-26-012419-index.htm,LOW
+2026-12-17T21:37:03+00:00,FORM_144,CHYM,"CHIME FINANCIAL, INC.",proposed sale $7.69M,7692750,,https://www.sec.gov/Archives/edgar/data/1795586/000195004726012418/0001950047-26-012418-index.htm,LOW
+2026-12-17T21:37:03+00:00,FORM_144,PHVS,Pharvaris N.V.,proposed sale $6.93M,6929156,,https://www.sec.gov/Archives/edgar/data/1830487/000195004726012417/0001950047-26-012417-index.htm,LOW
+2026-12-17T21:37:04+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $1.14M,1138662,,https://www.sec.gov/Archives/edgar/data/1833511/000195004726012416/0001950047-26-012416-index.htm,LOW
+2026-12-17T21:37:04+00:00,STAKE_13D,,Feng Rui,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1907139/000110465926138496/0001104659-26-138496-index.htm,LOW
+2026-12-17T21:37:05+00:00,STAKE_13D,,Feng Rui,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1907139/000110465926138490/0001104659-26-138490-index.htm,LOW
