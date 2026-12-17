@@ -11486,3 +11486,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T16:41:34+00:00,FORM_144,ATI,ATI INC,proposed sale $506K,505518,,https://www.sec.gov/Archives/edgar/data/1635153/000195917326008889/0001959173-26-008889-index.htm,LOW
 2026-12-17T17:01:55+00:00,FORM_144,ARE,"ALEXANDRIA REAL ESTATE EQUITIES, INC.",proposed sale $99K,98944,,https://www.sec.gov/Archives/edgar/data/1918953/000195917326008890/0001959173-26-008890-index.htm,LOW
 2026-12-17T17:06:35+00:00,FORM_144,CORT,CORCEPT THERAPEUTICS INC,proposed sale $159K,158876,,https://www.sec.gov/Archives/edgar/data/1817838/000197325126000047/0001973251-26-000047-index.htm,LOW
+2026-12-17T17:31:40+00:00,FORM_144,BLBD,Blue Bird Corp,proposed sale $212K,212000,,https://www.sec.gov/Archives/edgar/data/1884757/000188475726000012/0001884757-26-000012-index.htm,LOW
+2026-12-17T17:31:40+00:00,STAKE_13D,,HAWK RIDGE CAPITAL MANAGEMENT LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1609074/000110465926138316/0001104659-26-138316-index.htm,LOW
