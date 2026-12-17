@@ -11496,3 +11496,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T18:41:45+00:00,FORM_144,PGNY,"Progyny, Inc.",proposed sale $21K,21492,,https://www.sec.gov/Archives/edgar/data/2065409/000195917326008894/0001959173-26-008894-index.htm,LOW
 2026-12-17T19:11:38+00:00,FORM_144,AGCO,AGCO CORP /DE,proposed sale $52K,51994,,https://www.sec.gov/Archives/edgar/data/1797543/000195917326008895/0001959173-26-008895-index.htm,LOW
 2026-12-17T19:37:31+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $286K,285563,,https://www.sec.gov/Archives/edgar/data/1842190/000195917326008896/0001959173-26-008896-index.htm,LOW
+2026-12-17T19:41:42+00:00,INSIDER_BUY,GAIIX,Gladstone Alternative Income Fund,GLADSTONE DAVID $310K,310430,0,https://www.sec.gov/Archives/edgar/data/2026098/000090019926000005/0000900199-26-000005-index.htm,LOW
