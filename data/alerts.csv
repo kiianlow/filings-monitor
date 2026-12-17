@@ -11578,3 +11578,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:42:30+00:00,FORM_144,FSLY,"FASTLY, INC.",proposed sale $834K,833999,,https://www.sec.gov/Archives/edgar/data/2024441/000195004726012433/0001950047-26-012433-index.htm,LOW
 2026-12-17T21:42:30+00:00,FORM_144,SAIL,"SailPoint, Inc.",proposed sale $477K,477400,,https://www.sec.gov/Archives/edgar/data/2030781/000195004726012432/0001950047-26-012432-index.htm,LOW
 2026-12-17T21:42:31+00:00,FORM_144,HOOD,"Robinhood Markets, Inc.",proposed sale $78K,78424,,https://www.sec.gov/Archives/edgar/data/1783879/000195004726012431/0001950047-26-012431-index.htm,LOW
+2026-12-17T21:47:01+00:00,FORM_144,LIFE,Ethos Technologies Inc.,proposed sale $1.67M,1672916,,https://www.sec.gov/Archives/edgar/data/2089362/000192109426001345/0001921094-26-001345-index.htm,LOW
+2026-12-17T21:47:02+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $2.23M,2230000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000124/0001974158-26-000124-index.htm,LOW
+2026-12-17T21:47:02+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $246K,245967,,https://www.sec.gov/Archives/edgar/data/2078580/000195004726012446/0001950047-26-012446-index.htm,LOW
