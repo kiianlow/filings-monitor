@@ -4505,3 +4505,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-17T22:46:42+00:00,2026-12-15,KWY,KINGSWAY Corp,Hansen Kent A,CFO & EVP,192,8.12,1559,0.1,0001072627-26-000067
 2026-12-17T22:46:43+00:00,2026-12-17,NBBK,"NB Bancorp, Inc.",Schulman Matthew G,"EVP, President Needham Prv Bnk",500,19.82,9912,7.2,0001104659-26-138583
 2026-12-17T22:46:44+00:00,2026-12-15,KWY,KINGSWAY Corp,Fitzgerald John Taylor Maloney,"Director, President and CEO",308,8.12,2500,0.0,0001072627-26-000066
+2026-12-17T22:51:30+00:00,2026-12-17,COPR,Idaho Copper Corp,REDFIELD COREY BLAIR,Director,10000,0.69,6850,30.0,0001493152-26-057249
