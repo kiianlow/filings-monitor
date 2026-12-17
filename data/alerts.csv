@@ -11597,3 +11597,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:07:08+00:00,FORM_144,HPE,Hewlett Packard Enterprise Company,proposed sale $1.20M,1204918,,https://www.sec.gov/Archives/edgar/data/1645590/000195824426000813/0001958244-26-000813-index.htm,LOW
 2026-12-17T22:07:09+00:00,FORM_144,PLTR,Palantir Technologies Inc.,proposed sale $1.65M,1646640,,https://www.sec.gov/Archives/edgar/data/1823940/000195004726012449/0001950047-26-012449-index.htm,LOW
 2026-12-17T22:07:10+00:00,FORM_144,ARWR,"Arrowhead Pharmaceuticals, Inc.",proposed sale $181K,181150,,https://www.sec.gov/Archives/edgar/data/1553338/000162828026080100/0001628280-26-080100-index.htm,LOW
+2026-12-17T22:11:35+00:00,INSIDER_CLUSTER,GAM,GENERAL AMERICAN INVESTORS CO INC,Priest Jeffrey W $7K,7424,0,https://www.sec.gov/Archives/edgar/data/1317435/000004041726000063/0000040417-26-000063-index.htm,LOW
+2026-12-17T22:11:37+00:00,FORM_144,ELMT,Elmet Group Co.,proposed sale $5.46M,5460600,,https://www.sec.gov/Archives/edgar/data/2101698/000121390026130568/0001213900-26-130568-index.htm,LOW
