@@ -11609,3 +11609,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:26:51+00:00,FORM_144,JBL,Jabil Inc,proposed sale $2.03M,2034567,,https://www.sec.gov/Archives/edgar/data/1965119/000196922326001291/0001969223-26-001291-index.htm,LOW
 2026-12-17T22:26:51+00:00,FORM_144,JBL,Jabil Inc,proposed sale $6.26M,6259066,,https://www.sec.gov/Archives/edgar/data/1295399/000196922326001292/0001969223-26-001292-index.htm,LOW
 2026-12-17T22:26:52+00:00,FORM_144,JBL,Jabil Inc,proposed sale $2.35M,2345145,,https://www.sec.gov/Archives/edgar/data/1196727/000196922326001294/0001969223-26-001294-index.htm,LOW
+2026-12-17T22:37:01+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $708K,708242,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000014/0001496862-26-000014-index.htm,LOW
+2026-12-17T22:37:02+00:00,FORM_144,VIAV,VIAVI SOLUTIONS INC.,proposed sale $511K,510679,,https://www.sec.gov/Archives/edgar/data/1634069/000195004726012451/0001950047-26-012451-index.htm,LOW
+2026-12-17T22:37:02+00:00,FORM_144,ARWR,"Arrowhead Pharmaceuticals, Inc.",proposed sale $149K,148501,,https://www.sec.gov/Archives/edgar/data/1250379/000162828026080128/0001628280-26-080128-index.htm,LOW
+2026-12-17T22:37:06+00:00,FORM_144,ARWR,Arrowhead Pharmaceuticals Inc.,proposed sale $199K,199219,,https://www.sec.gov/Archives/edgar/data/1826263/000162828026080126/0001628280-26-080126-index.htm,LOW
