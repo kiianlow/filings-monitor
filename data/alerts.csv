@@ -11489,3 +11489,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T17:31:40+00:00,FORM_144,BLBD,Blue Bird Corp,proposed sale $212K,212000,,https://www.sec.gov/Archives/edgar/data/1884757/000188475726000012/0001884757-26-000012-index.htm,LOW
 2026-12-17T17:31:40+00:00,STAKE_13D,,HAWK RIDGE CAPITAL MANAGEMENT LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1609074/000110465926138316/0001104659-26-138316-index.htm,LOW
 2026-12-17T18:06:48+00:00,FORM_144,XNCR,Xencor Inc,proposed sale $2.53M,2526981,,https://www.sec.gov/Archives/edgar/data/1591313/000195917326008891/0001959173-26-008891-index.htm,LOW
+2026-12-17T18:16:32+00:00,INSIDER_CLUSTER,VDTA,Vertical Data Inc.,Soni Deven $251K,251001,45,https://www.sec.gov/Archives/edgar/data/2116336/000211633626000004/0002116336-26-000004-index.htm,LOW
+2026-12-17T18:16:33+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.29M,3293939,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008892/0001959173-26-008892-index.htm,LOW
