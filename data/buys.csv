@@ -4517,3 +4517,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-17T23:31:46+00:00,2026-12-15,SST,"System1, Inc.",Blend Stanley,10% owner,96560,0.22,21518,17.4,0001628280-26-080180
 2026-12-17T23:31:47+00:00,2026-12-15,SST,"System1, Inc.",Blend L Michael,"Director, CEO & Chairman",225000,0.18,40387,NEW,0001628280-26-080179
 2026-12-17T23:36:44+00:00,2026-12-16,LEO,"BNY MELLON STRATEGIC MUNICIPALS, INC.","Saba Capital Management, L.P.",10% owner,79243,5.60,443760,1.1,0001510281-26-000552
+2026-12-17T23:51:42+00:00,2026-12-16,DSM,"BNY MELLON STRATEGIC MUNICIPAL BOND FUND, INC.","Saba Capital Management, L.P.",10% owner,22742,5.25,119395,0.4,0001510281-26-000553
+2026-12-17T23:51:44+00:00,2026-12-17,LND,BrasilAgro - Brazilian Agricultural Real Estate Co,Elsztain Alejandro Gustavo,Director,13713,2.81,38508,1.7,0002119764-26-000063
