@@ -11453,3 +11453,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-16T23:56:52+00:00,FORM_144,FINV,FinVolution Group,proposed sale $2.78M,2779500,,https://www.sec.gov/Archives/edgar/data/1975996/000196858226001282/0001968582-26-001282-index.htm,LOW
 2026-12-17T00:01:39+00:00,INSIDER_CLUSTER,LFMD,"LifeMD, Inc.",LAROVERE JOAN $6K,6250,2,https://www.sec.gov/Archives/edgar/data/1961270/000091228226001684/0000912282-26-001684-index.htm,LOW
 2026-12-17T00:21:51+00:00,FORM_144,CZR,"Caesars Entertainment, Inc.",proposed sale $1.03M,1028300,,https://www.sec.gov/Archives/edgar/data/1618255/000196858226001283/0001968582-26-001283-index.htm,LOW
+2026-12-17T00:27:01+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $762K,762423,,https://www.sec.gov/Archives/edgar/data/2040014/000171368326000276/0001713683-26-000276-index.htm,LOW
