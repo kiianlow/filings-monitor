@@ -11461,3 +11461,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T01:21:41+00:00,FORM_144,MBX,"MBX Biosciences, Inc.",proposed sale $1.24M,1241374,,https://www.sec.gov/Archives/edgar/data/1776111/000119312526500022/0001193125-26-500022-index.htm,LOW
 2026-12-17T01:41:40+00:00,FORM_144,ORIC,"Oric Pharmaceuticals, Inc.",proposed sale $144K,144030,,https://www.sec.gov/Archives/edgar/data/1796280/000169502826000015/0001695028-26-000015-index.htm,LOW
 2026-12-17T01:41:40+00:00,FORM_144,ORIC,"Oric Pharmaceuticals, Inc.",proposed sale $350K,349882,,https://www.sec.gov/Archives/edgar/data/1796280/000160893626000005/0001608936-26-000005-index.htm,LOW
+2026-12-17T01:46:50+00:00,FORM_144,ORIC,"Oric Pharmaceuticals, Inc.",proposed sale $103K,102606,,https://www.sec.gov/Archives/edgar/data/1796280/000158689426000005/0001586894-26-000005-index.htm,LOW
