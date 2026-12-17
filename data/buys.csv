@@ -4499,3 +4499,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-17T22:22:22+00:00,2026-12-16,KTTA,Pasithea Therapeutics Corp.,Schneiderman Daniel H,Chief Financial Officer,40000,0.34,13455,150.0,0001213900-26-130578
 2026-12-17T22:22:22+00:00,2026-12-15,KTTA,Pasithea Therapeutics Corp.,Marques Tiago,"Director, Chief Executive Officer",45000,0.34,15448,61.4,0001213900-26-130577
 2026-12-17T22:22:24+00:00,2026-12-15,LYCA,"Lycia Therapeutics, Inc.",Burroughs Amy L.,Director,11325,44.50,503962,NEW,0001872564-26-000016
+2026-12-17T22:26:47+00:00,2026-12-15,,Apollo Origination II (UL) Capital Trust,"Apollo Principal Holdings B GP, LLC",10% owner,3307393,25.70,85000000,11.5,0001193125-26-501560
