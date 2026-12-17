@@ -11616,3 +11616,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T22:46:44+00:00,FORM_144,NTSK,Netskope Inc,proposed sale $167K,167484,,https://www.sec.gov/Archives/edgar/data/2063196/000162828026080132/0001628280-26-080132-index.htm,LOW
 2026-12-17T22:51:32+00:00,FORM_144,ARWR,"Arrowhead Pharmaceuticals,inc.",proposed sale $145K,144920,,https://www.sec.gov/Archives/edgar/data/1506045/000162828026080148/0001628280-26-080148-index.htm,LOW
 2026-12-17T22:51:33+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $277K,277490,,https://www.sec.gov/Archives/edgar/data/2135147/000213514726000021/0002135147-26-000021-index.htm,LOW
+2026-12-17T22:56:55+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $82K,81503,,https://www.sec.gov/Archives/edgar/data/2135137/000213513726000025/0002135137-26-000025-index.htm,LOW
+2026-12-17T22:56:56+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $27K,27032,,https://www.sec.gov/Archives/edgar/data/2137243/000213724326000008/0002137243-26-000008-index.htm,LOW
