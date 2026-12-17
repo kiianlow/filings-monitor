@@ -11498,3 +11498,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T19:37:31+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $286K,285563,,https://www.sec.gov/Archives/edgar/data/1842190/000195917326008896/0001959173-26-008896-index.htm,LOW
 2026-12-17T19:41:42+00:00,INSIDER_BUY,GAIIX,Gladstone Alternative Income Fund,GLADSTONE DAVID $310K,310430,0,https://www.sec.gov/Archives/edgar/data/2026098/000090019926000005/0000900199-26-000005-index.htm,LOW
 2026-12-17T19:56:38+00:00,FORM_144,PH,Parker-Hannifin Corp,proposed sale $3.27M,3268333,,https://www.sec.gov/Archives/edgar/data/1519419/000195917326008897/0001959173-26-008897-index.htm,LOW
+2026-12-17T20:16:37+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,8906,,https://www.sec.gov/Archives/edgar/data/2053835/000195917326008898/0001959173-26-008898-index.htm,LOW
