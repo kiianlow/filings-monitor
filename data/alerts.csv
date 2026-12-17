@@ -11472,3 +11472,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T12:31:42+00:00,FORM_144,TATT,TAT TECHNOLOGIES LTD,proposed sale $258K,258125,,https://www.sec.gov/Archives/edgar/data/2035818/000197640826001057/0001976408-26-001057-index.htm,LOW
 2026-12-17T14:01:38+00:00,FORM_144,BILI,Bilibili Inc.,proposed sale $29.77M,29775000,,https://www.sec.gov/Archives/edgar/data/1765369/000095010326019385/0000950103-26-019385-index.htm,LOW
 2026-12-17T14:21:38+00:00,INSIDER_CLUSTER,USAR,"USA Rare Earth, Inc.",Steele William Robert Jr $22K,22000,1,https://www.sec.gov/Archives/edgar/data/2060188/000206018826000011/0002060188-26-000011-index.htm,LOW
+2026-12-17T14:31:35+00:00,STAKE_13G,,Schreiber Zvi,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1976454/000197645426000005/0001976454-26-000005-index.htm,LOW
