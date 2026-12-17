@@ -11559,3 +11559,22 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T21:37:04+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $1.14M,1138662,,https://www.sec.gov/Archives/edgar/data/1833511/000195004726012416/0001950047-26-012416-index.htm,LOW
 2026-12-17T21:37:04+00:00,STAKE_13D,,Feng Rui,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1907139/000110465926138496/0001104659-26-138496-index.htm,LOW
 2026-12-17T21:37:05+00:00,STAKE_13D,,Feng Rui,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1907139/000110465926138490/0001104659-26-138490-index.htm,LOW
+2026-12-17T21:42:19+00:00,FORM_144,TLYS,Tilly's Inc,proposed sale $155K,154806,,https://www.sec.gov/Archives/edgar/data/1890110/000196922326001288/0001969223-26-001288-index.htm,LOW
+2026-12-17T21:42:20+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $21K,21000,,https://www.sec.gov/Archives/edgar/data/1589043/000192109426001344/0001921094-26-001344-index.htm,LOW
+2026-12-17T21:42:21+00:00,FORM_144,PHVS,PHARVARIS N V,proposed sale $4.47M,4473000,,https://www.sec.gov/Archives/edgar/data/1830487/000195004726012445/0001950047-26-012445-index.htm,LOW
+2026-12-17T21:42:21+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $252K,251595,,https://www.sec.gov/Archives/edgar/data/1524566/000195004726012444/0001950047-26-012444-index.htm,LOW
+2026-12-17T21:42:22+00:00,FORM_144,PI,IMPINJ INC,proposed sale $616K,616389,,https://www.sec.gov/Archives/edgar/data/1480603/000192109426001343/0001921094-26-001343-index.htm,LOW
+2026-12-17T21:42:23+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $229K,228700,,https://www.sec.gov/Archives/edgar/data/2082674/000195004726012443/0001950047-26-012443-index.htm,LOW
+2026-12-17T21:42:23+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $354K,353853,,https://www.sec.gov/Archives/edgar/data/2082642/000195004726012442/0001950047-26-012442-index.htm,LOW
+2026-12-17T21:42:24+00:00,FORM_144,ZIP,ZIPRECRUITER INC,proposed sale $327K,327165,,https://www.sec.gov/Archives/edgar/data/1859446/000195004726012441/0001950047-26-012441-index.htm,LOW
+2026-12-17T21:42:24+00:00,FORM_144,ANET,"Arista Networks, Inc.",proposed sale $250K,249830,,https://www.sec.gov/Archives/edgar/data/1850596/000195004726012440/0001950047-26-012440-index.htm,LOW
+2026-12-17T21:42:25+00:00,FORM_144,CDNA,"CAREDX, INC.",proposed sale $437K,437250,,https://www.sec.gov/Archives/edgar/data/2036499/000195004726012439/0001950047-26-012439-index.htm,LOW
+2026-12-17T21:42:26+00:00,FORM_144,RLAY,RELAY THERAPEUTICS INC,proposed sale $1.16M,1162921,,https://www.sec.gov/Archives/edgar/data/1959229/000195004726012438/0001950047-26-012438-index.htm,LOW
+2026-12-17T21:42:26+00:00,FORM_144,CNS,"COHEN & STEERS, INC.",proposed sale $189K,188580,,https://www.sec.gov/Archives/edgar/data/1284812/000192109426001342/0001921094-26-001342-index.htm,LOW
+2026-12-17T21:42:27+00:00,FORM_144,SAIL,"SailPoint, Inc.",proposed sale $201K,200746,,https://www.sec.gov/Archives/edgar/data/2030781/000195004726012437/0001950047-26-012437-index.htm,LOW
+2026-12-17T21:42:28+00:00,FORM_144,PGY,Pagaya Technologies Ltd.,proposed sale $39K,38552,,https://www.sec.gov/Archives/edgar/data/1883085/000195004726012436/0001950047-26-012436-index.htm,LOW
+2026-12-17T21:42:28+00:00,FORM_144,MGNI,"MAGNITE, INC.",proposed sale $99K,99217,,https://www.sec.gov/Archives/edgar/data/1865116/000195004726012435/0001950047-26-012435-index.htm,LOW
+2026-12-17T21:42:29+00:00,FORM_144,FSLY,"FASTLY, INC.",proposed sale $159K,159486,,https://www.sec.gov/Archives/edgar/data/1993556/000195004726012434/0001950047-26-012434-index.htm,LOW
+2026-12-17T21:42:30+00:00,FORM_144,FSLY,"FASTLY, INC.",proposed sale $834K,833999,,https://www.sec.gov/Archives/edgar/data/2024441/000195004726012433/0001950047-26-012433-index.htm,LOW
+2026-12-17T21:42:30+00:00,FORM_144,SAIL,"SailPoint, Inc.",proposed sale $477K,477400,,https://www.sec.gov/Archives/edgar/data/2030781/000195004726012432/0001950047-26-012432-index.htm,LOW
+2026-12-17T21:42:31+00:00,FORM_144,HOOD,"Robinhood Markets, Inc.",proposed sale $78K,78424,,https://www.sec.gov/Archives/edgar/data/1783879/000195004726012431/0001950047-26-012431-index.htm,LOW
