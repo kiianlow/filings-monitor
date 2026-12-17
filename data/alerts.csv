@@ -11456,3 +11456,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-17T00:27:01+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $762K,762423,,https://www.sec.gov/Archives/edgar/data/2040014/000171368326000276/0001713683-26-000276-index.htm,LOW
 2026-12-17T00:31:49+00:00,STAKE_13D,,Inventiva S.A.,Inventiva S.A. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1756594/000092189526003350/0000921895-26-003350-index.htm,LOW
 2026-12-17T00:36:44+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $655K,655297,,https://www.sec.gov/Archives/edgar/data/1713683/000171368326000278/0001713683-26-000278-index.htm,LOW
+2026-12-17T01:01:38+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $777K,776532,,https://www.sec.gov/Archives/edgar/data/1713683/000171368326000280/0001713683-26-000280-index.htm,LOW
