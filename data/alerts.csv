@@ -11669,3 +11669,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T15:56:35+00:00,FORM_144,NTRA,"Natera, Inc.",proposed sale $1.43M,1431000,,https://www.sec.gov/Archives/edgar/data/1646649/000194984626000738/0001949846-26-000738-index.htm,LOW
 2026-12-18T16:01:54+00:00,FORM_144,KSPI,Joint Stock Co Kaspi.kz,proposed sale $263K,263340,,https://www.sec.gov/Archives/edgar/data/2030192/000194984626000739/0001949846-26-000739-index.htm,LOW
 2026-12-18T16:06:53+00:00,FORM_144,CVNA,CARVANA CO.,proposed sale $4.47M,4469380,,https://www.sec.gov/Archives/edgar/data/1702455/000194984626000740/0001949846-26-000740-index.htm,LOW
+2026-12-18T16:51:56+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $158K,158025,,https://www.sec.gov/Archives/edgar/data/2103871/000195917326008910/0001959173-26-008910-index.htm,LOW
