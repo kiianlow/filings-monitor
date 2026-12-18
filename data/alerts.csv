@@ -11672,3 +11672,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T16:51:56+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $158K,158025,,https://www.sec.gov/Archives/edgar/data/2103871/000195917326008910/0001959173-26-008910-index.htm,LOW
 2026-12-18T17:06:36+00:00,INSIDER_CLUSTER,BORR,Borr Drilling Ltd,Mawjee Jehan $166K,166000,2,https://www.sec.gov/Archives/edgar/data/2115154/000162828026080296/0001628280-26-080296-index.htm,LOW
 2026-12-18T17:31:49+00:00,FORM_144,CASY,CASEYS GENERAL STORES INC,proposed sale $1.57M,1572512,,https://www.sec.gov/Archives/edgar/data/1618200/000195917326008911/0001959173-26-008911-index.htm,LOW
+2026-12-18T17:41:48+00:00,FORM_144,TIGO,MILLICOM INTERNATIONAL CELLULAR SA,proposed sale $4.88M,4878688,,https://www.sec.gov/Archives/edgar/data/2044896/000194984626000741/0001949846-26-000741-index.htm,LOW
+2026-12-18T17:41:49+00:00,FORM_144,KEYS,"Keysight Technologies, Inc.",proposed sale $333K,333000,,https://www.sec.gov/Archives/edgar/data/2042355/000195917326008912/0001959173-26-008912-index.htm,LOW
