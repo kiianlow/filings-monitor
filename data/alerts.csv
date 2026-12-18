@@ -11789,3 +11789,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:46:52+00:00,FORM_144,UPWK,UPWORK INC.,proposed sale $65K,65320,,https://www.sec.gov/Archives/edgar/data/1975669/000195004726012518/0001950047-26-012518-index.htm,LOW
 2026-12-18T21:46:53+00:00,FORM_144,UPWK,UPWORK INC.,proposed sale $167K,167192,,https://www.sec.gov/Archives/edgar/data/1753662/000195004726012517/0001950047-26-012517-index.htm,LOW
 2026-12-18T21:46:53+00:00,FORM_144,TLN,TALEN ENERGY CORPORATION,proposed sale $6.14M,6137250,,https://www.sec.gov/Archives/edgar/data/2028524/000195824426000821/0001958244-26-000821-index.htm,LOW
+2026-12-18T21:51:48+00:00,FORM_144,QBTS,"D-Wave Quantum, Inc.",proposed sale $5K,4585,,https://www.sec.gov/Archives/edgar/data/2129321/000196858226001292/0001968582-26-001292-index.htm,LOW
+2026-12-18T21:51:49+00:00,FORM_144,RUN,Sunrun Inc.,proposed sale $90K,89727,,https://www.sec.gov/Archives/edgar/data/1648690/000192109426001351/0001921094-26-001351-index.htm,LOW
