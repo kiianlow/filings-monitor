@@ -11652,3 +11652,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T01:21:34+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $723K,722847,,https://www.sec.gov/Archives/edgar/data/1784996/000178499626000123/0001784996-26-000123-index.htm,LOW
 2026-12-18T01:46:31+00:00,FORM_144,SVIA,"Silvia, Inc.",proposed sale $467K,466830,,https://www.sec.gov/Archives/edgar/data/2076163/000196858226001288/0001968582-26-001288-index.htm,LOW
 2026-12-18T01:56:35+00:00,STAKE_13G,,Silexion Therapeutics Corp,Silexion Therapeutics Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2022416/000121390026130645/0001213900-26-130645-index.htm,LOW
+2026-12-18T02:11:38+00:00,STAKE_13G,,On Holding AG,On Holding AG 6.0%,,,https://www.sec.gov/Archives/edgar/data/1858985/000090514826005390/0000905148-26-005390-index.htm,HIGH
