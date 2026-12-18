@@ -11688,3 +11688,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T20:16:39+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,7956,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008918/0001959173-26-008918-index.htm,LOW
 2026-12-18T20:21:36+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $17K,16707,,https://www.sec.gov/Archives/edgar/data/2033618/000195917326008919/0001959173-26-008919-index.htm,LOW
 2026-12-18T20:26:40+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,8583,,https://www.sec.gov/Archives/edgar/data/2063400/000195917326008920/0001959173-26-008920-index.htm,LOW
+2026-12-18T20:32:21+00:00,FORM_144,CON,"Concentra Group Holdings Parent, Inc.",proposed sale $271K,271172,,https://www.sec.gov/Archives/edgar/data/2029836/000195917326008921/0001959173-26-008921-index.htm,LOW
