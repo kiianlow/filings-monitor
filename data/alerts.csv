@@ -11795,3 +11795,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:56:53+00:00,FORM_144,WEX,WEX Inc.,proposed sale $87K,86540,,https://www.sec.gov/Archives/edgar/data/1903739/000162828026080470/0001628280-26-080470-index.htm,LOW
 2026-12-18T21:56:54+00:00,FORM_144,SRE,SEMPRA,proposed sale $292K,292125,,https://www.sec.gov/Archives/edgar/data/1922699/000192269926000014/0001922699-26-000014-index.htm,LOW
 2026-12-18T21:56:55+00:00,FORM_144,CEG,Constellation Energy Corporation,proposed sale $5.15M,5152658,,https://www.sec.gov/Archives/edgar/data/1868275/000195824426000822/0001958244-26-000822-index.htm,LOW
+2026-12-18T22:01:30+00:00,INSIDER_CLUSTER,ELUT,ELUTIA INC.,RAKIN KEVIN $321K,321000,1,https://www.sec.gov/Archives/edgar/data/1957360/000110465926139192/0001104659-26-139192-index.htm,LOW
