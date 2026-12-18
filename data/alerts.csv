@@ -11644,3 +11644,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T00:26:40+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $5.11M,5111437,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005379/0000905148-26-005379-index.htm,LOW
 2026-12-18T00:31:38+00:00,FORM_144,TEM,"Tempus AI, Inc.",proposed sale $11.67M,11674000,,https://www.sec.gov/Archives/edgar/data/1717115/000196858226001287/0001968582-26-001287-index.htm,LOW
 2026-12-18T00:36:46+00:00,STAKE_13G,,Olmsted Investments LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2035782/000203578226000003/0002035782-26-000003-index.htm,LOW
+2026-12-18T01:01:43+00:00,INSIDER_BUY,FECOF,First Eagle Credit Opportunities Fund,"First Eagle Investment Management, LLC $9.99M",9990201,2206,https://www.sec.gov/Archives/edgar/data/1818416/000090514826005387/0000905148-26-005387-index.htm,LOW
