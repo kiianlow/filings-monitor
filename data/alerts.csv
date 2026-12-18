@@ -11686,3 +11686,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T19:46:32+00:00,INSIDER_BUY,FMFG,"Farmers & Merchants Bancshares, Inc.",RENBAUM BARRY J. $13.07M,13065266,2,https://www.sec.gov/Archives/edgar/data/1958843/000163168026000002/0001631680-26-000002-index.htm,LOW
 2026-12-18T20:11:40+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $4K,3949,,https://www.sec.gov/Archives/edgar/data/2146790/000195917326008917/0001959173-26-008917-index.htm,LOW
 2026-12-18T20:16:39+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,7956,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008918/0001959173-26-008918-index.htm,LOW
+2026-12-18T20:21:36+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $17K,16707,,https://www.sec.gov/Archives/edgar/data/2033618/000195917326008919/0001959173-26-008919-index.htm,LOW
