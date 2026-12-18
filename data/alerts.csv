@@ -11655,3 +11655,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T02:11:38+00:00,STAKE_13G,,On Holding AG,On Holding AG 6.0%,,,https://www.sec.gov/Archives/edgar/data/1858985/000090514826005390/0000905148-26-005390-index.htm,HIGH
 2026-12-18T02:16:45+00:00,INSIDER_CLUSTER,TMCR,Metals Royalty Co Inc.,Paes-Braga Brian $211K,210758,1,https://www.sec.gov/Archives/edgar/data/2122616/000110465926138682/0001104659-26-138682-index.htm,LOW
 2026-12-18T02:31:34+00:00,STAKE_13D,,ICAHN CARL C, 0.0%,,,https://www.sec.gov/Archives/edgar/data/921669/000153949726003364/0001539497-26-003364-index.htm,HIGH
+2026-12-18T11:26:36+00:00,INSIDER_CLUSTER,BZUN,Baozun Inc.,Qiu Wenbin $40K,39591,2,https://www.sec.gov/Archives/edgar/data/1975717/000110465926138835/0001104659-26-138835-index.htm,LOW
