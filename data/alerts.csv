@@ -11779,3 +11779,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:36:51+00:00,FORM_144,COHN,Cohen & Co Inc.,proposed sale $89K,88607,,https://www.sec.gov/Archives/edgar/data/1478247/000195779926000229/0001957799-26-000229-index.htm,LOW
 2026-12-18T21:36:52+00:00,FORM_144,MET,METLIFE INC,proposed sale $889,888,,https://www.sec.gov/Archives/edgar/data/1099219/000162828026080447/0001628280-26-080447-index.htm,LOW
 2026-12-18T21:36:52+00:00,FORM_144,UVE,"UNIVERSAL INSURANCE HOLDINGS, INC.",proposed sale $900K,900000,,https://www.sec.gov/Archives/edgar/data/1287040/000197407826000450/0001974078-26-000450-index.htm,LOW
+2026-12-18T21:41:52+00:00,FORM_144,UTI,UNIVERSAL TECHNICAL INSTITUTE INC,proposed sale $368K,367773,,https://www.sec.gov/Archives/edgar/data/1371105/000195917326008929/0001959173-26-008929-index.htm,LOW
+2026-12-18T21:41:53+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $3.62M,3619411,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000451/0001974078-26-000451-index.htm,LOW
+2026-12-18T21:41:53+00:00,FORM_144,QCOM,QUALCOMM Incorporated,proposed sale $422K,422125,,https://www.sec.gov/Archives/edgar/data/1786420/000195824426000820/0001958244-26-000820-index.htm,LOW
