@@ -3755,3 +3755,11 @@ timestamp,chamber,member,ticker,asset,action,amount_low,amount_high,trade_date,f
 2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,100001,250000,2026-11-23,2026-12-16,23,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
 2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,50001,100000,2026-11-02,2026-12-16,44,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
 2026-12-17T15:16:43+00:00,House,Scott H. Peters,,U.S. Treasury Bill,BUY,100001,250000,2026-11-09,2026-12-16,37,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038024.pdf,GS
+2026-12-18T20:27:32+00:00,House,Steve Cohen,,US Tres Bill Int 0.000% mat,BUY,250001,500000,2026-11-27,2026-12-17,20,MEDIUM,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038013.pdf,GS
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,AKAM,"Akamai Technologies, Inc. - Common",BUY,1001,15000,2026-11-25,2026-12-17,22,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,ESAB,ESAB Corporation Common Stock,SELL (partial),1001,15000,2026-11-12,2026-12-17,35,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,FIS,Fidelity National Information,SELL,1001,15000,2026-11-10,2026-12-17,37,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,MTZ,"MasTec, Inc. Common Stock",BUY,1001,15000,2026-11-03,2026-12-17,44,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,NVT,nVent Electric plc Ordinary Shares,SELL (partial),1001,15000,2026-11-03,2026-12-17,44,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,SYK,Stryker Corporation Common Stock,SELL (partial),1001,15000,2026-11-30,2026-12-17,17,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
+2026-12-18T20:27:32+00:00,House,Thomas H. Kean Jr,TLN,Talen Energy Corporation,BUY,1001,15000,2026-11-10,2026-12-17,37,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038047.pdf,ST
