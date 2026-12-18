@@ -11646,3 +11646,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T00:36:46+00:00,STAKE_13G,,Olmsted Investments LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2035782/000203578226000003/0002035782-26-000003-index.htm,LOW
 2026-12-18T01:01:43+00:00,INSIDER_BUY,FECOF,First Eagle Credit Opportunities Fund,"First Eagle Investment Management, LLC $9.99M",9990201,2206,https://www.sec.gov/Archives/edgar/data/1818416/000090514826005387/0000905148-26-005387-index.htm,LOW
 2026-12-18T01:06:44+00:00,FORM_144,ENVA,Enova International,proposed sale $6.13M,6130000,,https://www.sec.gov/Archives/edgar/data/1529864/000162828026080206/0001628280-26-080206-index.htm,LOW
+2026-12-18T01:16:40+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $335K,334646,,https://www.sec.gov/Archives/edgar/data/1805719/000180571926000029/0001805719-26-000029-index.htm,LOW
