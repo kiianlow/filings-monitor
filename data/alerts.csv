@@ -11746,3 +11746,14 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:21:47+00:00,FORM_144,ARR,Armour REIT,proposed sale $78K,78030,,https://www.sec.gov/Archives/edgar/data/1428205/000162828026080415/0001628280-26-080415-index.htm,LOW
 2026-12-18T21:21:47+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $309K,308700,,https://www.sec.gov/Archives/edgar/data/1843103/000195824426000818/0001958244-26-000818-index.htm,LOW
 2026-12-18T21:21:48+00:00,FORM_144,DPZ,"DOMINO'S PIZZA, INC.",proposed sale $1.04M,1041249,,https://www.sec.gov/Archives/edgar/data/1748088/000195004726012487/0001950047-26-012487-index.htm,LOW
+2026-12-18T21:26:40+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $526K,525681,,https://www.sec.gov/Archives/edgar/data/1835966/000195004726012498/0001950047-26-012498-index.htm,LOW
+2026-12-18T21:26:40+00:00,FORM_144,OKTA,"OKTA, INC",proposed sale $1.31M,1307684,,https://www.sec.gov/Archives/edgar/data/2010033/000195004726012497/0001950047-26-012497-index.htm,LOW
+2026-12-18T21:26:40+00:00,FORM_144,LSCC,LATTICE SEMICONDUCTOR CORPORATION,proposed sale $1.91M,1910446,,https://www.sec.gov/Archives/edgar/data/1891117/000195004726012496/0001950047-26-012496-index.htm,LOW
+2026-12-18T21:26:41+00:00,FORM_144,QNT,Quantinuum Inc.,proposed sale $1.26M,1259440,,https://www.sec.gov/Archives/edgar/data/2136924/000195004726012495/0001950047-26-012495-index.htm,LOW
+2026-12-18T21:26:42+00:00,FORM_144,LSCC,Lattice Semiconductor Corp,proposed sale $3.08M,3077679,,https://www.sec.gov/Archives/edgar/data/1992449/000195004726012494/0001950047-26-012494-index.htm,LOW
+2026-12-18T21:26:42+00:00,FORM_144,NAVN,NAVAN INC,proposed sale $475K,475350,,https://www.sec.gov/Archives/edgar/data/1639723/000195004726012493/0001950047-26-012493-index.htm,LOW
+2026-12-18T21:26:42+00:00,FORM_144,AFRM,"Affirm Holdings, Inc.",proposed sale $379K,379421,,https://www.sec.gov/Archives/edgar/data/1820953/000195004726012492/0001950047-26-012492-index.htm,LOW
+2026-12-18T21:26:43+00:00,FORM_144,CRNC,CERENCE INC.,proposed sale $269K,269418,,https://www.sec.gov/Archives/edgar/data/2033260/000195004726012491/0001950047-26-012491-index.htm,LOW
+2026-12-18T21:26:43+00:00,FORM_144,GTLB,GITLAB INC.,proposed sale $1.23M,1234740,,https://www.sec.gov/Archives/edgar/data/2106785/000195004726012490/0001950047-26-012490-index.htm,LOW
+2026-12-18T21:26:44+00:00,FORM_144,VCYT,"VERACYTE, INC.",proposed sale $36K,36207,,https://www.sec.gov/Archives/edgar/data/1914620/000195004726012489/0001950047-26-012489-index.htm,LOW
+2026-12-18T21:26:44+00:00,FORM_144,DAC,DANAOS CORPORATION,proposed sale $352K,351794,,https://www.sec.gov/Archives/edgar/data/1977946/000195004726012488/0001950047-26-012488-index.htm,LOW
