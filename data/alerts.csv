@@ -11798,3 +11798,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T22:01:30+00:00,INSIDER_CLUSTER,ELUT,ELUTIA INC.,RAKIN KEVIN $321K,321000,1,https://www.sec.gov/Archives/edgar/data/1957360/000110465926139192/0001104659-26-139192-index.htm,LOW
 2026-12-18T22:06:40+00:00,STAKE_13D,,Cherry Hill Investments S.a r.l.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2167782/000114036126048879/0001140361-26-048879-index.htm,LOW
 2026-12-18T22:06:41+00:00,STAKE_13G,,"Avere Therapeutics, Inc.","Avere Therapeutics, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1661059/000095014226003340/0000950142-26-003340-index.htm,LOW
+2026-12-18T22:21:48+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $7.60M,7600000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000125/0001974158-26-000125-index.htm,LOW
+2026-12-18T22:21:48+00:00,FORM_144,HP,Helmerich & Payne,proposed sale $512K,511796,,https://www.sec.gov/Archives/edgar/data/1196793/000162828026080487/0001628280-26-080487-index.htm,LOW
+2026-12-18T22:21:48+00:00,STAKE_13D,,"Venrock Healthcare Capital Partners III, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1738048/000173804826000102/0001738048-26-000102-index.htm,LOW
