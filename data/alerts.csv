@@ -11681,3 +11681,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T18:56:41+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.34M,3338710,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008915/0001959173-26-008915-index.htm,LOW
 2026-12-18T19:06:34+00:00,FORM_144,CASY,CASEYS GENERAL STORES INC,proposed sale $254K,254280,,https://www.sec.gov/Archives/edgar/data/1222633/000195917326008916/0001959173-26-008916-index.htm,LOW
 2026-12-18T19:31:51+00:00,STAKE_13G,,Bowhead Specialty Holdings Inc.,Bowhead Specialty Holdings Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2002473/000035104026000005/0000351040-26-000005-index.htm,LOW
+2026-12-18T19:41:40+00:00,FORM_144,PEB,Pebblebrook Hotel Trust,proposed sale $2.19M,2194984,,https://www.sec.gov/Archives/edgar/data/1474098/000197407826000449/0001974078-26-000449-index.htm,LOW
+2026-12-18T19:41:40+00:00,STAKE_13D,,Fusemachines Inc.,Fusemachines Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2033383/000121390026130845/0001213900-26-130845-index.htm,LOW
