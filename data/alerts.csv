@@ -11684,3 +11684,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T19:41:40+00:00,FORM_144,PEB,Pebblebrook Hotel Trust,proposed sale $2.19M,2194984,,https://www.sec.gov/Archives/edgar/data/1474098/000197407826000449/0001974078-26-000449-index.htm,LOW
 2026-12-18T19:41:40+00:00,STAKE_13D,,Fusemachines Inc.,Fusemachines Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2033383/000121390026130845/0001213900-26-130845-index.htm,LOW
 2026-12-18T19:46:32+00:00,INSIDER_BUY,FMFG,"Farmers & Merchants Bancshares, Inc.",RENBAUM BARRY J. $13.07M,13065266,2,https://www.sec.gov/Archives/edgar/data/1958843/000163168026000002/0001631680-26-000002-index.htm,LOW
+2026-12-18T20:11:40+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $4K,3949,,https://www.sec.gov/Archives/edgar/data/2146790/000195917326008917/0001959173-26-008917-index.htm,LOW
