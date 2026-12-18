@@ -11757,3 +11757,21 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:26:43+00:00,FORM_144,GTLB,GITLAB INC.,proposed sale $1.23M,1234740,,https://www.sec.gov/Archives/edgar/data/2106785/000195004726012490/0001950047-26-012490-index.htm,LOW
 2026-12-18T21:26:44+00:00,FORM_144,VCYT,"VERACYTE, INC.",proposed sale $36K,36207,,https://www.sec.gov/Archives/edgar/data/1914620/000195004726012489/0001950047-26-012489-index.htm,LOW
 2026-12-18T21:26:44+00:00,FORM_144,DAC,DANAOS CORPORATION,proposed sale $352K,351794,,https://www.sec.gov/Archives/edgar/data/1977946/000195004726012488/0001950047-26-012488-index.htm,LOW
+2026-12-18T21:31:59+00:00,FORM_144,ALMR,ALAMAR BIOSCIENCES INC,proposed sale $518K,518250,,https://www.sec.gov/Archives/edgar/data/2126704/000195004726012514/0001950047-26-012514-index.htm,LOW
+2026-12-18T21:32:00+00:00,FORM_144,EXTR,EXTREME NETWORKS INC,proposed sale $3.91M,3909600,,https://www.sec.gov/Archives/edgar/data/1179945/000195004726012513/0001950047-26-012513-index.htm,LOW
+2026-12-18T21:32:00+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $491K,491000,,https://www.sec.gov/Archives/edgar/data/2082564/000195004726012512/0001950047-26-012512-index.htm,LOW
+2026-12-18T21:32:01+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $491K,491000,,https://www.sec.gov/Archives/edgar/data/2082564/000195004726012511/0001950047-26-012511-index.htm,LOW
+2026-12-18T21:32:01+00:00,FORM_144,PGY,Pagaya Technologies Ltd.,proposed sale $129K,129430,,https://www.sec.gov/Archives/edgar/data/1970282/000195004726012510/0001950047-26-012510-index.htm,LOW
+2026-12-18T21:32:02+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $350K,350100,,https://www.sec.gov/Archives/edgar/data/1833508/000195004726012509/0001950047-26-012509-index.htm,LOW
+2026-12-18T21:32:02+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $350K,350100,,https://www.sec.gov/Archives/edgar/data/1833508/000195004726012508/0001950047-26-012508-index.htm,LOW
+2026-12-18T21:32:03+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $350K,350100,,https://www.sec.gov/Archives/edgar/data/1833508/000195004726012507/0001950047-26-012507-index.htm,LOW
+2026-12-18T21:32:03+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $350K,350100,,https://www.sec.gov/Archives/edgar/data/1833508/000195004726012506/0001950047-26-012506-index.htm,LOW
+2026-12-18T21:32:04+00:00,FORM_144,MET,METLIFE INC,proposed sale $11K,11196,,https://www.sec.gov/Archives/edgar/data/1099219/000162828026080431/0001628280-26-080431-index.htm,LOW
+2026-12-18T21:32:04+00:00,FORM_144,PUBM,"PUBMATIC, INC.",proposed sale $350K,350100,,https://www.sec.gov/Archives/edgar/data/1833508/000195004726012505/0001950047-26-012505-index.htm,LOW
+2026-12-18T21:32:05+00:00,FORM_144,BBNX,"BETA BIONICS, INC.",proposed sale $58K,57998,,https://www.sec.gov/Archives/edgar/data/2048500/000195004726012504/0001950047-26-012504-index.htm,LOW
+2026-12-18T21:32:05+00:00,FORM_144,PLMR,"Palomar Holdings, Inc.",proposed sale $670K,670080,,https://www.sec.gov/Archives/edgar/data/1772607/000195004726012503/0001950047-26-012503-index.htm,LOW
+2026-12-18T21:32:06+00:00,FORM_144,ANIP,"ANI PHARMACEUTICALS, INC",proposed sale $145K,144820,,https://www.sec.gov/Archives/edgar/data/1773152/000195004726012502/0001950047-26-012502-index.htm,LOW
+2026-12-18T21:32:06+00:00,FORM_144,FSLY,"FASTLY, INC.",proposed sale $158K,158482,,https://www.sec.gov/Archives/edgar/data/2074428/000195004726012501/0001950047-26-012501-index.htm,LOW
+2026-12-18T21:32:07+00:00,FORM_144,ZIP,"ZipRecruiter, Inc.",proposed sale $173K,173429,,https://www.sec.gov/Archives/edgar/data/1859449/000195824426000819/0001958244-26-000819-index.htm,LOW
+2026-12-18T21:32:07+00:00,FORM_144,RNG,"RingCentral, Inc.",proposed sale $174K,174197,,https://www.sec.gov/Archives/edgar/data/2101637/000195004726012500/0001950047-26-012500-index.htm,LOW
+2026-12-18T21:32:08+00:00,FORM_144,OKTA,"Okta, Inc.",proposed sale $1.36M,1361089,,https://www.sec.gov/Archives/edgar/data/2053652/000195004726012499/0001950047-26-012499-index.htm,LOW
