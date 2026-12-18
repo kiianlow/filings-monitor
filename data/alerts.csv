@@ -11791,3 +11791,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:46:53+00:00,FORM_144,TLN,TALEN ENERGY CORPORATION,proposed sale $6.14M,6137250,,https://www.sec.gov/Archives/edgar/data/2028524/000195824426000821/0001958244-26-000821-index.htm,LOW
 2026-12-18T21:51:48+00:00,FORM_144,QBTS,"D-Wave Quantum, Inc.",proposed sale $5K,4585,,https://www.sec.gov/Archives/edgar/data/2129321/000196858226001292/0001968582-26-001292-index.htm,LOW
 2026-12-18T21:51:49+00:00,FORM_144,RUN,Sunrun Inc.,proposed sale $90K,89727,,https://www.sec.gov/Archives/edgar/data/1648690/000192109426001351/0001921094-26-001351-index.htm,LOW
+2026-12-18T21:56:52+00:00,INSIDER_CLUSTER,ZVIA,Zevia PBC,"Topline Capital Partners, LP $1.16M",1156442,1,https://www.sec.gov/Archives/edgar/data/1854139/000175407426000006/0001754074-26-000006-index.htm,LOW
+2026-12-18T21:56:53+00:00,FORM_144,WEX,WEX Inc.,proposed sale $87K,86540,,https://www.sec.gov/Archives/edgar/data/1903739/000162828026080470/0001628280-26-080470-index.htm,LOW
+2026-12-18T21:56:54+00:00,FORM_144,SRE,SEMPRA,proposed sale $292K,292125,,https://www.sec.gov/Archives/edgar/data/1922699/000192269926000014/0001922699-26-000014-index.htm,LOW
+2026-12-18T21:56:55+00:00,FORM_144,CEG,Constellation Energy Corporation,proposed sale $5.15M,5152658,,https://www.sec.gov/Archives/edgar/data/1868275/000195824426000822/0001958244-26-000822-index.htm,LOW
