@@ -11677,3 +11677,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T17:46:30+00:00,INSIDER_CLUSTER,BORR,Borr Drilling Ltd,Snowling Harvey Edward $249K,249000,1,https://www.sec.gov/Archives/edgar/data/2116137/000162828026080305/0001628280-26-080305-index.htm,LOW
 2026-12-18T17:52:19+00:00,FORM_144,SONO,Sonos Inc,proposed sale $288K,287700,,https://www.sec.gov/Archives/edgar/data/1610766/000195917326008913/0001959173-26-008913-index.htm,LOW
 2026-12-18T18:11:44+00:00,FORM_144,CHWY,"Chewy, Inc.",proposed sale $389K,388800,,https://www.sec.gov/Archives/edgar/data/2113658/000195917326008914/0001959173-26-008914-index.htm,LOW
+2026-12-18T18:46:43+00:00,FORM_144,IMXI,"International Money Express, Inc.",proposed sale $192K,191756,,https://www.sec.gov/Archives/edgar/data/1834834/000195779926000228/0001957799-26-000228-index.htm,LOW
