@@ -11660,3 +11660,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T12:01:42+00:00,INSIDER_CLUSTER,SPTX,"Seaport Therapeutics, Inc.",PETERSON SANDRA E $300K,299988,228,https://www.sec.gov/Archives/edgar/data/2042347/000119312526502099/0001193125-26-502099-index.htm,LOW
 2026-12-18T12:01:42+00:00,INSIDER_CLUSTER,SPTX,"Seaport Therapeutics, Inc.",Gladstein Lana $200K,199998,228,https://www.sec.gov/Archives/edgar/data/2127496/000119312526502097/0001193125-26-502097-index.htm,LOW
 2026-12-18T12:06:38+00:00,INSIDER_CLUSTER,SPTX,"Seaport Therapeutics, Inc.",Torres Denice $50K,49986,228,https://www.sec.gov/Archives/edgar/data/2042347/000119312526502104/0001193125-26-502104-index.htm,LOW
+2026-12-18T12:16:32+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $426K,425884,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001059/0001976408-26-001059-index.htm,LOW
