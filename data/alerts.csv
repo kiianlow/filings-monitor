@@ -11640,3 +11640,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T00:01:35+00:00,FORM_144,LIME,"Neutron Holdings, Inc.",proposed sale $340K,339584,,https://www.sec.gov/Archives/edgar/data/2069613/000206961326000011/0002069613-26-000011-index.htm,LOW
 2026-12-18T00:01:35+00:00,FORM_144,FA,First Advantage Corporation,proposed sale $96K,96165,,https://www.sec.gov/Archives/edgar/data/1972001/000119312526501680/0001193125-26-501680-index.htm,LOW
 2026-12-18T00:11:37+00:00,FORM_144,HSY,HERSHEY CO,proposed sale $13.43M,13427200,,https://www.sec.gov/Archives/edgar/data/938543/000197372726000072/0001973727-26-000072-index.htm,LOW
+2026-12-18T00:16:45+00:00,FORM_144,LIME,"Neutron Holdings, Inc.",proposed sale $168K,168392,,https://www.sec.gov/Archives/edgar/data/1699963/000155205026000004/0001552050-26-000004-index.htm,LOW
