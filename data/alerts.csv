@@ -11679,3 +11679,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T18:11:44+00:00,FORM_144,CHWY,"Chewy, Inc.",proposed sale $389K,388800,,https://www.sec.gov/Archives/edgar/data/2113658/000195917326008914/0001959173-26-008914-index.htm,LOW
 2026-12-18T18:46:43+00:00,FORM_144,IMXI,"International Money Express, Inc.",proposed sale $192K,191756,,https://www.sec.gov/Archives/edgar/data/1834834/000195779926000228/0001957799-26-000228-index.htm,LOW
 2026-12-18T18:56:41+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.34M,3338710,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008915/0001959173-26-008915-index.htm,LOW
+2026-12-18T19:06:34+00:00,FORM_144,CASY,CASEYS GENERAL STORES INC,proposed sale $254K,254280,,https://www.sec.gov/Archives/edgar/data/1222633/000195917326008916/0001959173-26-008916-index.htm,LOW
