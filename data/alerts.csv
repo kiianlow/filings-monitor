@@ -11804,3 +11804,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T22:26:49+00:00,INSIDER_BUY,IESC,"IES Holdings, Inc.",Fouts John Louis $445K,444950,2,https://www.sec.gov/Archives/edgar/data/2039454/000203945426000009/0002039454-26-000009-index.htm,LOW
 2026-12-18T22:26:52+00:00,STAKE_13G,,"SPRUCE BIOSCIENCES, INC.","SPRUCE BIOSCIENCES, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1683553/000110465926139205/0001104659-26-139205-index.htm,LOW
 2026-12-18T22:26:53+00:00,STAKE_13G,,ClearBridge Energy Midstream Opportunity Fund Inc.,ClearBridge Energy Midstream Opportunity Fund Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1517518/000031498426000053/0000314984-26-000053-index.htm,LOW
+2026-12-18T22:31:44+00:00,INSIDER_BUY,FSCO,FS Credit Opportunities Corp.,Forman Michael C. $729K,729119,2,https://www.sec.gov/Archives/edgar/data/1568194/000110465926139213/0001104659-26-139213-index.htm,LOW
