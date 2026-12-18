@@ -11692,3 +11692,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T20:36:53+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $9K,8500,,https://www.sec.gov/Archives/edgar/data/2053835/000195917326008922/0001959173-26-008922-index.htm,LOW
 2026-12-18T20:41:34+00:00,FORM_144,TTEC,TTEC Holdings Inc.,proposed sale $13K,12763,,https://www.sec.gov/Archives/edgar/data/1550550/000162828026080365/0001628280-26-080365-index.htm,LOW
 2026-12-18T20:41:34+00:00,STAKE_13G,,Parker Christopher John,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2161158/000216115826000001/0002161158-26-000001-index.htm,LOW
+2026-12-18T20:46:47+00:00,FORM_144,BXP,"BXP, Inc.",proposed sale $150K,150497,,https://www.sec.gov/Archives/edgar/data/1255086/000194984626000742/0001949846-26-000742-index.htm,LOW
+2026-12-18T20:46:48+00:00,STAKE_13G,,"Coastal Bridge Advisors, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1665976/000166597626000007/0001665976-26-000007-index.htm,LOW
+2026-12-18T20:46:48+00:00,STAKE_13G,,"Coastal Bridge Advisors, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1665976/000166597626000006/0001665976-26-000006-index.htm,LOW
