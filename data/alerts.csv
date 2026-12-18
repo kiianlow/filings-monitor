@@ -11775,3 +11775,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:32:07+00:00,FORM_144,ZIP,"ZipRecruiter, Inc.",proposed sale $173K,173429,,https://www.sec.gov/Archives/edgar/data/1859449/000195824426000819/0001958244-26-000819-index.htm,LOW
 2026-12-18T21:32:07+00:00,FORM_144,RNG,"RingCentral, Inc.",proposed sale $174K,174197,,https://www.sec.gov/Archives/edgar/data/2101637/000195004726012500/0001950047-26-012500-index.htm,LOW
 2026-12-18T21:32:08+00:00,FORM_144,OKTA,"Okta, Inc.",proposed sale $1.36M,1361089,,https://www.sec.gov/Archives/edgar/data/2053652/000195004726012499/0001950047-26-012499-index.htm,LOW
+2026-12-18T21:36:51+00:00,FORM_144,PTEN,PATTERSON UTI ENERGY INC,proposed sale $1.05M,1049525,,https://www.sec.gov/Archives/edgar/data/1645511/000195917326008928/0001959173-26-008928-index.htm,LOW
+2026-12-18T21:36:51+00:00,FORM_144,COHN,Cohen & Co Inc.,proposed sale $89K,88607,,https://www.sec.gov/Archives/edgar/data/1478247/000195779926000229/0001957799-26-000229-index.htm,LOW
+2026-12-18T21:36:52+00:00,FORM_144,MET,METLIFE INC,proposed sale $889,888,,https://www.sec.gov/Archives/edgar/data/1099219/000162828026080447/0001628280-26-080447-index.htm,LOW
+2026-12-18T21:36:52+00:00,FORM_144,UVE,"UNIVERSAL INSURANCE HOLDINGS, INC.",proposed sale $900K,900000,,https://www.sec.gov/Archives/edgar/data/1287040/000197407826000450/0001974078-26-000450-index.htm,LOW
