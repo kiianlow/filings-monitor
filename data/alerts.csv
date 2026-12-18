@@ -11782,3 +11782,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:41:52+00:00,FORM_144,UTI,UNIVERSAL TECHNICAL INSTITUTE INC,proposed sale $368K,367773,,https://www.sec.gov/Archives/edgar/data/1371105/000195917326008929/0001959173-26-008929-index.htm,LOW
 2026-12-18T21:41:53+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $3.62M,3619411,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000451/0001974078-26-000451-index.htm,LOW
 2026-12-18T21:41:53+00:00,FORM_144,QCOM,QUALCOMM Incorporated,proposed sale $422K,422125,,https://www.sec.gov/Archives/edgar/data/1786420/000195824426000820/0001958244-26-000820-index.htm,LOW
+2026-12-18T21:46:41+00:00,INSIDER_BUY,,5C Lending Partners Corp.,LIBERTY MUTUAL HOLDING Co INC. $24.40M,24404977,1,https://www.sec.gov/Archives/edgar/data/1998387/000119312526503362/0001193125-26-503362-index.htm,LOW
+2026-12-18T21:46:47+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $280K,280128,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001350/0001921094-26-001350-index.htm,LOW
+2026-12-18T21:46:51+00:00,FORM_144,PANW,"Palo Alto Networks, Inc.",proposed sale $683K,682905,,https://www.sec.gov/Archives/edgar/data/1773301/000196858226001291/0001968582-26-001291-index.htm,LOW
+2026-12-18T21:46:52+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $20K,19867,,https://www.sec.gov/Archives/edgar/data/2048274/000162828026080457/0001628280-26-080457-index.htm,LOW
+2026-12-18T21:46:52+00:00,FORM_144,UPWK,UPWORK INC.,proposed sale $65K,65320,,https://www.sec.gov/Archives/edgar/data/1975669/000195004726012518/0001950047-26-012518-index.htm,LOW
+2026-12-18T21:46:53+00:00,FORM_144,UPWK,UPWORK INC.,proposed sale $167K,167192,,https://www.sec.gov/Archives/edgar/data/1753662/000195004726012517/0001950047-26-012517-index.htm,LOW
+2026-12-18T21:46:53+00:00,FORM_144,TLN,TALEN ENERGY CORPORATION,proposed sale $6.14M,6137250,,https://www.sec.gov/Archives/edgar/data/2028524/000195824426000821/0001958244-26-000821-index.htm,LOW
