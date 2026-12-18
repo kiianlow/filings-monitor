@@ -11695,3 +11695,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T20:46:47+00:00,FORM_144,BXP,"BXP, Inc.",proposed sale $150K,150497,,https://www.sec.gov/Archives/edgar/data/1255086/000194984626000742/0001949846-26-000742-index.htm,LOW
 2026-12-18T20:46:48+00:00,STAKE_13G,,"Coastal Bridge Advisors, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1665976/000166597626000007/0001665976-26-000007-index.htm,LOW
 2026-12-18T20:46:48+00:00,STAKE_13G,,"Coastal Bridge Advisors, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1665976/000166597626000006/0001665976-26-000006-index.htm,LOW
+2026-12-18T20:51:38+00:00,FORM_144,MRVL,"Marvell Technology, Inc.",proposed sale $265K,264823,,https://www.sec.gov/Archives/edgar/data/1835632/000196530126000203/0001965301-26-000203-index.htm,LOW
+2026-12-18T20:51:38+00:00,FORM_144,A,"AGILENT TECHNOLOGIES, INC.",proposed sale $484K,483812,,https://www.sec.gov/Archives/edgar/data/1688894/000195917326008923/0001959173-26-008923-index.htm,LOW
+2026-12-18T20:51:39+00:00,STAKE_13G,,Malkin Olga,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170827/000217082726000001/0002170827-26-000001-index.htm,LOW
