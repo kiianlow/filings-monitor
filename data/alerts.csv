@@ -11701,3 +11701,21 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T20:56:32+00:00,FORM_144,EU,enCore Energy Corp.,proposed sale $10K,10380,,https://www.sec.gov/Archives/edgar/data/1500881/000196530126000204/0001965301-26-000204-index.htm,LOW
 2026-12-18T20:56:32+00:00,STAKE_13G,,"Rhinebeck Bancorp, Inc.","Rhinebeck Bancorp, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1751783/000139834426021998/0001398344-26-021998-index.htm,LOW
 2026-12-18T21:01:58+00:00,FORM_144,LIFE,Ethos Technologies Inc.,proposed sale $1.71M,1711134,,https://www.sec.gov/Archives/edgar/data/2089362/000192109426001347/0001921094-26-001347-index.htm,LOW
+2026-12-18T21:07:04+00:00,INSIDER_BUY,TLSI,"TriSalus Life Sciences, Inc.",Stansky Michael P $322K,321500,2,https://www.sec.gov/Archives/edgar/data/1826667/000162828026080377/0001628280-26-080377-index.htm,LOW
+2026-12-18T21:07:10+00:00,FORM_144,UPWK,UPWORK INC.,proposed sale $80K,80003,,https://www.sec.gov/Archives/edgar/data/1860481/000195004726012475/0001950047-26-012475-index.htm,LOW
+2026-12-18T21:07:10+00:00,FORM_144,SHOP,Shopify Inc.,proposed sale $248K,248048,,https://www.sec.gov/Archives/edgar/data/2093214/000209321426000011/0002093214-26-000011-index.htm,LOW
+2026-12-18T21:07:11+00:00,FORM_144,DLTR,"DOLLAR TREE, INC.",proposed sale $458K,458324,,https://www.sec.gov/Archives/edgar/data/2040434/000192109426001349/0001921094-26-001349-index.htm,LOW
+2026-12-18T21:07:11+00:00,FORM_144,PBLS,Parabilis Medicines Inc.,proposed sale $494K,493920,,https://www.sec.gov/Archives/edgar/data/2135568/000196858226001290/0001968582-26-001290-index.htm,LOW
+2026-12-18T21:07:12+00:00,FORM_144,SHOP,Shopify Inc.,proposed sale $909K,909457,,https://www.sec.gov/Archives/edgar/data/1962732/000196273226000005/0001962732-26-000005-index.htm,LOW
+2026-12-18T21:07:12+00:00,FORM_144,SHOP,Shopify Inc.,proposed sale $1.75M,1750049,,https://www.sec.gov/Archives/edgar/data/1962731/000196273126000008/0001962731-26-000008-index.htm,LOW
+2026-12-18T21:07:13+00:00,FORM_144,ZUMZ,ZUMIEZ INC.,proposed sale $75K,75319,,https://www.sec.gov/Archives/edgar/data/1983991/000195004726012474/0001950047-26-012474-index.htm,LOW
+2026-12-18T21:07:13+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $227K,227281,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008924/0001959173-26-008924-index.htm,LOW
+2026-12-18T21:07:14+00:00,FORM_144,ATEX,ANTERIX INC.,proposed sale $550K,549998,,https://www.sec.gov/Archives/edgar/data/1571521/000195004726012473/0001950047-26-012473-index.htm,LOW
+2026-12-18T21:07:14+00:00,FORM_144,AFG,"American Financial Group, Inc.",proposed sale $417K,416533,,https://www.sec.gov/Archives/edgar/data/2056509/000119312526503192/0001193125-26-503192-index.htm,LOW
+2026-12-18T21:07:15+00:00,FORM_144,GWRE,"GUIDEWIRE SOFTWARE, INC.",proposed sale $110K,109974,,https://www.sec.gov/Archives/edgar/data/1805719/000195004726012472/0001950047-26-012472-index.htm,LOW
+2026-12-18T21:07:15+00:00,FORM_144,AKAM,AKAMAI TECHNOLOGIES INC,proposed sale $472K,472000,,https://www.sec.gov/Archives/edgar/data/1576905/000192109426001348/0001921094-26-001348-index.htm,LOW
+2026-12-18T21:07:16+00:00,FORM_144,NEGG,"Newegg Commerce, Inc.",proposed sale $241K,240706,,https://www.sec.gov/Archives/edgar/data/1971269/000196922326001295/0001969223-26-001295-index.htm,LOW
+2026-12-18T21:07:16+00:00,FORM_144,AOSL,ALPHA AND OMEGA SEMICONDUCTOR LIMITED,proposed sale $88K,88342,,https://www.sec.gov/Archives/edgar/data/1787488/000195004726012471/0001950047-26-012471-index.htm,LOW
+2026-12-18T21:07:16+00:00,FORM_144,RIG,TRANSOCEAN LTD.,proposed sale $2.43M,2434800,,https://www.sec.gov/Archives/edgar/data/1451505/000195004726012470/0001950047-26-012470-index.htm,LOW
+2026-12-18T21:07:17+00:00,FORM_144,VIAV,VIAVI SOLUTIONS INC.,proposed sale $104K,104061,,https://www.sec.gov/Archives/edgar/data/1619901/000195004726012469/0001950047-26-012469-index.htm,LOW
+2026-12-18T21:07:17+00:00,STAKE_13D,,Infinite Acquisitions Partners LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1995580/000119312526503215/0001193125-26-503215-index.htm,LOW
