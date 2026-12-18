@@ -11730,3 +11730,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:12:26+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $1.53M,1532119,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008925/0001959173-26-008925-index.htm,LOW
 2026-12-18T21:12:27+00:00,FORM_144,SHOP,Shopify Inc.,proposed sale $745K,745274,,https://www.sec.gov/Archives/edgar/data/1962730/000196273026000005/0001962730-26-000005-index.htm,LOW
 2026-12-18T21:12:27+00:00,FORM_144,FICO,FAIR ISAAC CORPORATION,proposed sale $2.02M,2016163,,https://www.sec.gov/Archives/edgar/data/1532167/000195004726012476/0001950047-26-012476-index.htm,LOW
+2026-12-18T21:16:48+00:00,FORM_144,MET,METLIFE INC,proposed sale $31K,31278,,https://www.sec.gov/Archives/edgar/data/2027739/000162828026080407/0001628280-26-080407-index.htm,LOW
+2026-12-18T21:16:48+00:00,FORM_144,DG,DOLLAR GENERAL CORPORATION,proposed sale $643K,642638,,https://www.sec.gov/Archives/edgar/data/1191206/000195004726012486/0001950047-26-012486-index.htm,LOW
+2026-12-18T21:16:49+00:00,FORM_144,COGT,"COGENT BIOSCIENCES, INC.",proposed sale $533K,532964,,https://www.sec.gov/Archives/edgar/data/1709773/000195004726012485/0001950047-26-012485-index.htm,LOW
+2026-12-18T21:16:49+00:00,FORM_144,DG,DOLLAR GENERAL CORPORATION,proposed sale $169K,169155,,https://www.sec.gov/Archives/edgar/data/1991266/000195004726012484/0001950047-26-012484-index.htm,LOW
+2026-12-18T21:16:50+00:00,FORM_144,COGT,"COGENT BIOSCIENCES, INC.",proposed sale $445K,445023,,https://www.sec.gov/Archives/edgar/data/1745285/000195004726012483/0001950047-26-012483-index.htm,LOW
+2026-12-18T21:16:50+00:00,FORM_144,FENC,FENNEC PHARMACEUTICALS INC.,proposed sale $443K,442772,,https://www.sec.gov/Archives/edgar/data/1468308/000195004726012482/0001950047-26-012482-index.htm,LOW
+2026-12-18T21:16:50+00:00,STAKE_13D,,Fairmount Funds Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1802528/000119312526503277/0001193125-26-503277-index.htm,LOW
+2026-12-18T21:16:51+00:00,STAKE_13G,,"USA Rare Earth, Inc.","USA Rare Earth, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1970622/000159588826000179/0001595888-26-000179-index.htm,LOW
