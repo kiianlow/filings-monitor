@@ -11738,3 +11738,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:16:50+00:00,FORM_144,FENC,FENNEC PHARMACEUTICALS INC.,proposed sale $443K,442772,,https://www.sec.gov/Archives/edgar/data/1468308/000195004726012482/0001950047-26-012482-index.htm,LOW
 2026-12-18T21:16:50+00:00,STAKE_13D,,Fairmount Funds Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1802528/000119312526503277/0001193125-26-503277-index.htm,LOW
 2026-12-18T21:16:51+00:00,STAKE_13G,,"USA Rare Earth, Inc.","USA Rare Earth, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1970622/000159588826000179/0001595888-26-000179-index.htm,LOW
+2026-12-18T21:21:44+00:00,FORM_144,JBL,Jabil Inc,proposed sale $886K,886380,,https://www.sec.gov/Archives/edgar/data/2025015/000196922326001297/0001969223-26-001297-index.htm,LOW
+2026-12-18T21:21:44+00:00,FORM_144,JBL,Jabil Inc,proposed sale $1.63M,1627521,,https://www.sec.gov/Archives/edgar/data/2024378/000196922326001296/0001969223-26-001296-index.htm,LOW
+2026-12-18T21:21:45+00:00,FORM_144,JBL,Jabil Inc,proposed sale $3.02M,3023580,,https://www.sec.gov/Archives/edgar/data/1912920/000196922326001298/0001969223-26-001298-index.htm,LOW
+2026-12-18T21:21:46+00:00,FORM_144,MET,METLIFE INC,proposed sale $9K,8708,,https://www.sec.gov/Archives/edgar/data/1099219/000162828026080425/0001628280-26-080425-index.htm,LOW
+2026-12-18T21:21:46+00:00,FORM_144,W,Wayfair Inc.,proposed sale $431K,431321,,https://www.sec.gov/Archives/edgar/data/1620093/000195917326008927/0001959173-26-008927-index.htm,LOW
+2026-12-18T21:21:47+00:00,FORM_144,ARR,Armour REIT,proposed sale $78K,78030,,https://www.sec.gov/Archives/edgar/data/1428205/000162828026080415/0001628280-26-080415-index.htm,LOW
+2026-12-18T21:21:47+00:00,FORM_144,DSP,Viant Technology Inc.,proposed sale $309K,308700,,https://www.sec.gov/Archives/edgar/data/1843103/000195824426000818/0001958244-26-000818-index.htm,LOW
+2026-12-18T21:21:48+00:00,FORM_144,DPZ,"DOMINO'S PIZZA, INC.",proposed sale $1.04M,1041249,,https://www.sec.gov/Archives/edgar/data/1748088/000195004726012487/0001950047-26-012487-index.htm,LOW
