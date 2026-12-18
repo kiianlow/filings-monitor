@@ -11676,3 +11676,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T17:41:49+00:00,FORM_144,KEYS,"Keysight Technologies, Inc.",proposed sale $333K,333000,,https://www.sec.gov/Archives/edgar/data/2042355/000195917326008912/0001959173-26-008912-index.htm,LOW
 2026-12-18T17:46:30+00:00,INSIDER_CLUSTER,BORR,Borr Drilling Ltd,Snowling Harvey Edward $249K,249000,1,https://www.sec.gov/Archives/edgar/data/2116137/000162828026080305/0001628280-26-080305-index.htm,LOW
 2026-12-18T17:52:19+00:00,FORM_144,SONO,Sonos Inc,proposed sale $288K,287700,,https://www.sec.gov/Archives/edgar/data/1610766/000195917326008913/0001959173-26-008913-index.htm,LOW
+2026-12-18T18:11:44+00:00,FORM_144,CHWY,"Chewy, Inc.",proposed sale $389K,388800,,https://www.sec.gov/Archives/edgar/data/2113658/000195917326008914/0001959173-26-008914-index.htm,LOW
