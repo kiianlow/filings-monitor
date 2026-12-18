@@ -11719,3 +11719,14 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T21:07:16+00:00,FORM_144,RIG,TRANSOCEAN LTD.,proposed sale $2.43M,2434800,,https://www.sec.gov/Archives/edgar/data/1451505/000195004726012470/0001950047-26-012470-index.htm,LOW
 2026-12-18T21:07:17+00:00,FORM_144,VIAV,VIAVI SOLUTIONS INC.,proposed sale $104K,104061,,https://www.sec.gov/Archives/edgar/data/1619901/000195004726012469/0001950047-26-012469-index.htm,LOW
 2026-12-18T21:07:17+00:00,STAKE_13D,,Infinite Acquisitions Partners LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1995580/000119312526503215/0001193125-26-503215-index.htm,LOW
+2026-12-18T21:12:22+00:00,FORM_144,BSP,Bending Spoons S.p.A.,proposed sale $914K,913676,,https://www.sec.gov/Archives/edgar/data/2141057/000197449426000388/0001974494-26-000388-index.htm,LOW
+2026-12-18T21:12:23+00:00,FORM_144,CASY,"CASEY'S GENERAL STORES, INC.",proposed sale $5.29M,5285382,,https://www.sec.gov/Archives/edgar/data/1484697/000195004726012481/0001950047-26-012481-index.htm,LOW
+2026-12-18T21:12:23+00:00,FORM_144,MHK,MOHAWK INDUSTRIES INC,proposed sale $216K,216000,,https://www.sec.gov/Archives/edgar/data/1452859/000110465926139125/0001104659-26-139125-index.htm,LOW
+2026-12-18T21:12:24+00:00,FORM_144,COGT,"COGENT BIOSCIENCES, INC.",proposed sale $693K,692907,,https://www.sec.gov/Archives/edgar/data/1782545/000195004726012480/0001950047-26-012480-index.htm,LOW
+2026-12-18T21:12:24+00:00,FORM_144,RARE,ULTRAGENYX PHARMACEUTICAL INC.,proposed sale $87K,87040,,https://www.sec.gov/Archives/edgar/data/1786335/000195004726012479/0001950047-26-012479-index.htm,LOW
+2026-12-18T21:12:25+00:00,FORM_144,SWBI,"SMITH & WESSON BRANDS, INC.",proposed sale $181K,180743,,https://www.sec.gov/Archives/edgar/data/1505810/000195004726012478/0001950047-26-012478-index.htm,LOW
+2026-12-18T21:12:26+00:00,FORM_144,W,Wayfair Inc.,proposed sale $465K,464556,,https://www.sec.gov/Archives/edgar/data/1620052/000195917326008926/0001959173-26-008926-index.htm,LOW
+2026-12-18T21:12:26+00:00,FORM_144,GWRE,"GUIDEWIRE SOFTWARE, INC.",proposed sale $112K,112102,,https://www.sec.gov/Archives/edgar/data/1586253/000195004726012477/0001950047-26-012477-index.htm,LOW
+2026-12-18T21:12:26+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $1.53M,1532119,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008925/0001959173-26-008925-index.htm,LOW
+2026-12-18T21:12:27+00:00,FORM_144,SHOP,Shopify Inc.,proposed sale $745K,745274,,https://www.sec.gov/Archives/edgar/data/1962730/000196273026000005/0001962730-26-000005-index.htm,LOW
+2026-12-18T21:12:27+00:00,FORM_144,FICO,FAIR ISAAC CORPORATION,proposed sale $2.02M,2016163,,https://www.sec.gov/Archives/edgar/data/1532167/000195004726012476/0001950047-26-012476-index.htm,LOW
