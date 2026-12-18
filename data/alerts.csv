@@ -11801,3 +11801,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T22:21:48+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $7.60M,7600000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000125/0001974158-26-000125-index.htm,LOW
 2026-12-18T22:21:48+00:00,FORM_144,HP,Helmerich & Payne,proposed sale $512K,511796,,https://www.sec.gov/Archives/edgar/data/1196793/000162828026080487/0001628280-26-080487-index.htm,LOW
 2026-12-18T22:21:48+00:00,STAKE_13D,,"Venrock Healthcare Capital Partners III, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1738048/000173804826000102/0001738048-26-000102-index.htm,LOW
+2026-12-18T22:26:49+00:00,INSIDER_BUY,IESC,"IES Holdings, Inc.",Fouts John Louis $445K,444950,2,https://www.sec.gov/Archives/edgar/data/2039454/000203945426000009/0002039454-26-000009-index.htm,LOW
+2026-12-18T22:26:52+00:00,STAKE_13G,,"SPRUCE BIOSCIENCES, INC.","SPRUCE BIOSCIENCES, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1683553/000110465926139205/0001104659-26-139205-index.htm,LOW
+2026-12-18T22:26:53+00:00,STAKE_13G,,ClearBridge Energy Midstream Opportunity Fund Inc.,ClearBridge Energy Midstream Opportunity Fund Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1517518/000031498426000053/0000314984-26-000053-index.htm,LOW
