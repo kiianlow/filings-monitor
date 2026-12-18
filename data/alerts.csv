@@ -11647,3 +11647,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T01:01:43+00:00,INSIDER_BUY,FECOF,First Eagle Credit Opportunities Fund,"First Eagle Investment Management, LLC $9.99M",9990201,2206,https://www.sec.gov/Archives/edgar/data/1818416/000090514826005387/0000905148-26-005387-index.htm,LOW
 2026-12-18T01:06:44+00:00,FORM_144,ENVA,Enova International,proposed sale $6.13M,6130000,,https://www.sec.gov/Archives/edgar/data/1529864/000162828026080206/0001628280-26-080206-index.htm,LOW
 2026-12-18T01:16:40+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $335K,334646,,https://www.sec.gov/Archives/edgar/data/1805719/000180571926000029/0001805719-26-000029-index.htm,LOW
+2026-12-18T01:21:33+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $516K,516282,,https://www.sec.gov/Archives/edgar/data/1917389/000191738926000028/0001917389-26-000028-index.htm,LOW
+2026-12-18T01:21:33+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $165K,164619,,https://www.sec.gov/Archives/edgar/data/1586253/000158625326000024/0001586253-26-000024-index.htm,LOW
+2026-12-18T01:21:34+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $723K,722847,,https://www.sec.gov/Archives/edgar/data/1784996/000178499626000123/0001784996-26-000123-index.htm,LOW
