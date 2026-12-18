@@ -11650,3 +11650,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T01:21:33+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $516K,516282,,https://www.sec.gov/Archives/edgar/data/1917389/000191738926000028/0001917389-26-000028-index.htm,LOW
 2026-12-18T01:21:33+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $165K,164619,,https://www.sec.gov/Archives/edgar/data/1586253/000158625326000024/0001586253-26-000024-index.htm,LOW
 2026-12-18T01:21:34+00:00,FORM_144,GWRE,"Guidewire Software, Inc.",proposed sale $723K,722847,,https://www.sec.gov/Archives/edgar/data/1784996/000178499626000123/0001784996-26-000123-index.htm,LOW
+2026-12-18T01:46:31+00:00,FORM_144,SVIA,"Silvia, Inc.",proposed sale $467K,466830,,https://www.sec.gov/Archives/edgar/data/2076163/000196858226001288/0001968582-26-001288-index.htm,LOW
