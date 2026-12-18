@@ -11665,3 +11665,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T12:41:37+00:00,STAKE_13G,,Ross James Samuel,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2106010/000149315226057292/0001493152-26-057292-index.htm,LOW
 2026-12-18T13:41:34+00:00,INSIDER_CLUSTER,LIS,LIS Technologies Inc,Yu Jiang $246K,246000,1,https://www.sec.gov/Archives/edgar/data/2011890/000149315226057296/0001493152-26-057296-index.htm,LOW
 2026-12-18T15:15:11+00:00,FORM_144,PGR,PROGRESSIVE CORP/OH/,proposed sale $622K,621656,,https://www.sec.gov/Archives/edgar/data/1898852/000195917326008908/0001959173-26-008908-index.htm,LOW
+2026-12-18T15:36:48+00:00,FORM_144,MRCY,MERCURY SYSTEMS INC,proposed sale $26K,26371,,https://www.sec.gov/Archives/edgar/data/1220679/000195917326008909/0001959173-26-008909-index.htm,LOW
