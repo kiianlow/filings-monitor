@@ -11642,3 +11642,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T00:11:37+00:00,FORM_144,HSY,HERSHEY CO,proposed sale $13.43M,13427200,,https://www.sec.gov/Archives/edgar/data/938543/000197372726000072/0001973727-26-000072-index.htm,LOW
 2026-12-18T00:16:45+00:00,FORM_144,LIME,"Neutron Holdings, Inc.",proposed sale $168K,168392,,https://www.sec.gov/Archives/edgar/data/1699963/000155205026000004/0001552050-26-000004-index.htm,LOW
 2026-12-18T00:26:40+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $5.11M,5111437,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005379/0000905148-26-005379-index.htm,LOW
+2026-12-18T00:31:38+00:00,FORM_144,TEM,"Tempus AI, Inc.",proposed sale $11.67M,11674000,,https://www.sec.gov/Archives/edgar/data/1717115/000196858226001287/0001968582-26-001287-index.htm,LOW
