@@ -11810,3 +11810,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-18T23:01:46+00:00,INSIDER_BUY,BWG,BrandywineGLOBAL-Global Income Opportunities Fund Inc,THRIVENT FINANCIAL FOR LUTHERANS $7.00M,7000000,3,https://www.sec.gov/Archives/edgar/data/1504545/000031498426000054/0000314984-26-000054-index.htm,LOW
 2026-12-19T00:21:32+00:00,FORM_144,CGEM,"Cullinan Therapeutics, Inc.",proposed sale $50K,50234,,https://www.sec.gov/Archives/edgar/data/1838061/000183806126000001/0001838061-26-000001-index.htm,LOW
 2026-12-19T00:31:37+00:00,FORM_144,CGEM,"Cullinan Therapeutics, Inc.",proposed sale $57K,56636,,https://www.sec.gov/Archives/edgar/data/1914647/000191464726000001/0001914647-26-000001-index.htm,LOW
+2026-12-19T00:51:40+00:00,FORM_144,CRWD,"CrowdStrike Holdings, Inc.",proposed sale $6.59M,6590227,,https://www.sec.gov/Archives/edgar/data/1535527/000196858226001293/0001968582-26-001293-index.htm,LOW
