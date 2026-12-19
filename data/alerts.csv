@@ -11813,3 +11813,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-19T00:51:40+00:00,FORM_144,CRWD,"CrowdStrike Holdings, Inc.",proposed sale $6.59M,6590227,,https://www.sec.gov/Archives/edgar/data/1535527/000196858226001293/0001968582-26-001293-index.htm,LOW
 2026-12-19T01:11:37+00:00,FORM_144,OPI,OFFICE PROPERTIES INCOME TRUST,proposed sale $17.92M,17920000,,https://www.sec.gov/Archives/edgar/data/1456772/000091957426008514/0000919574-26-008514-index.htm,LOW
 2026-12-19T01:56:50+00:00,INSIDER_BUY,DAL,"DELTA AIR LINES, INC.",BERKSHIRE HATHAWAY INC $308.42M,308416553,2,https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm,HIGH
+2026-12-19T02:36:33+00:00,STAKE_13D,,HANSOH PHARMA INTERNATIONAL Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2168387/000119312526503598/0001193125-26-503598-index.htm,LOW
+2026-12-19T02:36:33+00:00,STAKE_13D,,"Quantinum Investment Co., Ltd.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171071/000110465926139284/0001104659-26-139284-index.htm,LOW
