@@ -11812,3 +11812,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-19T00:31:37+00:00,FORM_144,CGEM,"Cullinan Therapeutics, Inc.",proposed sale $57K,56636,,https://www.sec.gov/Archives/edgar/data/1914647/000191464726000001/0001914647-26-000001-index.htm,LOW
 2026-12-19T00:51:40+00:00,FORM_144,CRWD,"CrowdStrike Holdings, Inc.",proposed sale $6.59M,6590227,,https://www.sec.gov/Archives/edgar/data/1535527/000196858226001293/0001968582-26-001293-index.htm,LOW
 2026-12-19T01:11:37+00:00,FORM_144,OPI,OFFICE PROPERTIES INCOME TRUST,proposed sale $17.92M,17920000,,https://www.sec.gov/Archives/edgar/data/1456772/000091957426008514/0000919574-26-008514-index.htm,LOW
+2026-12-19T01:56:50+00:00,INSIDER_BUY,DAL,"DELTA AIR LINES, INC.",BERKSHIRE HATHAWAY INC $308.42M,308416553,2,https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/0001193125-26-503585-index.htm,HIGH
