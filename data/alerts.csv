@@ -11931,3 +11931,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:46:42+00:00,FORM_144,CIFR,CIPHER DIGITAL INC.,proposed sale $746K,746130,,https://www.sec.gov/Archives/edgar/data/1887616/000195004726012571/0001950047-26-012571-index.htm,LOW
 2026-12-21T21:51:39+00:00,FORM_144,YELP,YELP INC,proposed sale $63K,62930,,https://www.sec.gov/Archives/edgar/data/1345016/000114077126000011/0001140771-26-000011-index.htm,LOW
 2026-12-21T21:51:39+00:00,STAKE_13D,,ForGrowth IV PA B.V.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2150865/000119312526505416/0001193125-26-505416-index.htm,LOW
+2026-12-21T21:56:57+00:00,FORM_144,SSNC,SS&C Technologies Holdings Inc,proposed sale $412K,412413,,https://www.sec.gov/Archives/edgar/data/1402436/000197407826000453/0001974078-26-000453-index.htm,LOW
+2026-12-21T21:56:58+00:00,FORM_144,RBRK,"RUBRIK, INC.",proposed sale $2K,2486,,https://www.sec.gov/Archives/edgar/data/1943896/000195004726012572/0001950047-26-012572-index.htm,LOW
+2026-12-21T21:56:58+00:00,STAKE_13D,,"Fulcrum Slate Medicines, Inc.","Fulcrum Slate Medicines, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1680581/000134682426000315/0001346824-26-000315-index.htm,LOW
