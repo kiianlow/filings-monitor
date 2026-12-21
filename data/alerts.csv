@@ -11817,3 +11817,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-19T02:36:33+00:00,STAKE_13D,,"Quantinum Investment Co., Ltd.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171071/000110465926139284/0001104659-26-139284-index.htm,LOW
 2026-12-19T02:46:43+00:00,FORM_144,ASPI,ASP Isotopes Inc.,proposed sale $63K,63191,,https://www.sec.gov/Archives/edgar/data/2012446/000147793226007646/0001477932-26-007646-index.htm,LOW
 2026-12-19T02:51:29+00:00,FORM_144,ASPI,ASP Isotopes Inc.,proposed sale $49K,48609,,https://www.sec.gov/Archives/edgar/data/2011790/000147793226007648/0001477932-26-007648-index.htm,LOW
+2026-12-21T11:27:31+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $9K,9487,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001060/0001976408-26-001060-index.htm,LOW
