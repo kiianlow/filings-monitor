@@ -11851,3 +11851,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T19:51:45+00:00,STAKE_13G,,"Frazier Life Sciences Public Fund, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1863769/000123191926001751/0001231919-26-001751-index.htm,LOW
 2026-12-21T20:01:36+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $2.70M,2700268,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008943/0001959173-26-008943-index.htm,LOW
 2026-12-21T20:11:43+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $16K,15781,,https://www.sec.gov/Archives/edgar/data/2033618/000195917326008944/0001959173-26-008944-index.htm,LOW
+2026-12-21T20:16:52+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,8114,,https://www.sec.gov/Archives/edgar/data/2063400/000195917326008948/0001959173-26-008948-index.htm,LOW
+2026-12-21T20:16:52+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,8029,,https://www.sec.gov/Archives/edgar/data/2053835/000195917326008947/0001959173-26-008947-index.htm,LOW
+2026-12-21T20:16:53+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $38K,37964,,https://www.sec.gov/Archives/edgar/data/1753672/000195917326008946/0001959173-26-008946-index.htm,LOW
+2026-12-21T20:16:54+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $45K,45083,,https://www.sec.gov/Archives/edgar/data/1883451/000195917326008945/0001959173-26-008945-index.htm,LOW
