@@ -11929,3 +11929,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:42:06+00:00,FORM_144,BJRI,"BJ'S RESTAURANTS, INC.",proposed sale $178K,177552,,https://www.sec.gov/Archives/edgar/data/1376602/000195004726012568/0001950047-26-012568-index.htm,LOW
 2026-12-21T21:46:41+00:00,FORM_144,SAFE,Safehold Inc,proposed sale $2.23M,2226150,,https://www.sec.gov/Archives/edgar/data/1220479/000162828026080704/0001628280-26-080704-index.htm,LOW
 2026-12-21T21:46:42+00:00,FORM_144,CIFR,CIPHER DIGITAL INC.,proposed sale $746K,746130,,https://www.sec.gov/Archives/edgar/data/1887616/000195004726012571/0001950047-26-012571-index.htm,LOW
+2026-12-21T21:51:39+00:00,FORM_144,YELP,YELP INC,proposed sale $63K,62930,,https://www.sec.gov/Archives/edgar/data/1345016/000114077126000011/0001140771-26-000011-index.htm,LOW
+2026-12-21T21:51:39+00:00,STAKE_13D,,ForGrowth IV PA B.V.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2150865/000119312526505416/0001193125-26-505416-index.htm,LOW
