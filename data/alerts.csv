@@ -11949,3 +11949,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T22:51:45+00:00,INSIDER_BUY,MFM,ABERDEEN MUNICIPAL INCOME FUND,"JPMorgan Chase Bank, N.A. $60.00M",60000000,3,https://www.sec.gov/Archives/edgar/data/835271/000119312526505817/0001193125-26-505817-index.htm,LOW
 2026-12-21T22:51:47+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $35K,34870,,https://www.sec.gov/Archives/edgar/data/1571391/000157139126000017/0001571391-26-000017-index.htm,LOW
 2026-12-21T22:56:32+00:00,FORM_144,CRWD,"Crowdstrike Holdings, Inc.",proposed sale $19.07M,19069164,,https://www.sec.gov/Archives/edgar/data/1778564/000196858226001298/0001968582-26-001298-index.htm,LOW
+2026-12-21T23:01:53+00:00,INSIDER_BUY,NNI,NELNET INC,DUNLAP MICHAEL S $43.87M,43874580,4,https://www.sec.gov/Archives/edgar/data/1269797/000100888626000271/0001008886-26-000271-index.htm,LOW
