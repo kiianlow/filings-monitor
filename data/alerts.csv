@@ -11864,3 +11864,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T20:46:33+00:00,INSIDER_BUY,,Hamilton Lane Private Assets Fund,Schardt Andrew $800K,800005,994,https://www.sec.gov/Archives/edgar/data/1816894/000121390026131314/0001213900-26-131314-index.htm,LOW
 2026-12-21T20:46:37+00:00,INSIDER_BUY,,Hamilton Lane Venture Capital & Growth Fund,Gildea Brian Charles $400K,400156,567,https://www.sec.gov/Archives/edgar/data/2047692/000121390026131319/0001213900-26-131319-index.htm,LOW
 2026-12-21T20:46:37+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $7.38M,7383712,,https://www.sec.gov/Archives/edgar/data/1730168/000195917326008952/0001959173-26-008952-index.htm,LOW
+2026-12-21T21:07:05+00:00,FORM_144,META,"Meta Platforms, Inc.",proposed sale $1.06M,1062850,,https://www.sec.gov/Archives/edgar/data/1564475/000192109426001352/0001921094-26-001352-index.htm,LOW
+2026-12-21T21:07:06+00:00,FORM_144,IQV,IQVIA HOLDINGS INC.,proposed sale $3.54M,3541441,,https://www.sec.gov/Archives/edgar/data/2104640/000195004726012536/0001950047-26-012536-index.htm,LOW
+2026-12-21T21:07:07+00:00,FORM_144,AIT,APPLIED INDUSTRIAL TECH INC,proposed sale $2.92M,2919600,,https://www.sec.gov/Archives/edgar/data/1716018/000196858226001295/0001968582-26-001295-index.htm,LOW
+2026-12-21T21:07:07+00:00,FORM_144,VSAT,"VIASAT, INC.",proposed sale $261K,261219,,https://www.sec.gov/Archives/edgar/data/1832377/000195004726012535/0001950047-26-012535-index.htm,LOW
+2026-12-21T21:07:08+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $241K,240887,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008953/0001959173-26-008953-index.htm,LOW
+2026-12-21T21:07:09+00:00,STAKE_13G,,Nextech VII GP S.a r.l.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1916892/000191689226000002/0001916892-26-000002-index.htm,LOW
