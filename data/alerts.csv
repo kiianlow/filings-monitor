@@ -11856,3 +11856,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T20:16:53+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $38K,37964,,https://www.sec.gov/Archives/edgar/data/1753672/000195917326008946/0001959173-26-008946-index.htm,LOW
 2026-12-21T20:16:54+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $45K,45083,,https://www.sec.gov/Archives/edgar/data/1883451/000195917326008945/0001959173-26-008945-index.htm,LOW
 2026-12-21T20:31:51+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $225K,225277,,https://www.sec.gov/Archives/edgar/data/1753655/000195917326008949/0001959173-26-008949-index.htm,LOW
+2026-12-21T20:36:48+00:00,FORM_144,CRWD,"CrowdStrike Holdings, Inc.",proposed sale $8.66M,8660225,,https://www.sec.gov/Archives/edgar/data/1778610/000195917326008951/0001959173-26-008951-index.htm,LOW
+2026-12-21T20:36:48+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,7518,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008950/0001959173-26-008950-index.htm,LOW
