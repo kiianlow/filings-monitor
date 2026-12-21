@@ -11838,3 +11838,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T15:41:39+00:00,FORM_144,EMR,Emerson Electric,proposed sale $640K,640000,,https://www.sec.gov/Archives/edgar/data/1363092/000162828026080569/0001628280-26-080569-index.htm,LOW
 2026-12-21T15:46:40+00:00,FORM_144,SLDP,"Solid Power, Inc.",proposed sale $116K,115548,,https://www.sec.gov/Archives/edgar/data/1879989/000195917326008938/0001959173-26-008938-index.htm,LOW
 2026-12-21T15:46:40+00:00,FORM_144,BKSY,BlackSky Technology Inc.,proposed sale $1.16M,1163400,,https://www.sec.gov/Archives/edgar/data/1753539/000194984626000743/0001949846-26-000743-index.htm,LOW
+2026-12-21T16:12:00+00:00,FORM_144,APP,AppLovin Corp,proposed sale $7.70M,7696382,,https://www.sec.gov/Archives/edgar/data/1751008/000195917326008939/0001959173-26-008939-index.htm,LOW
