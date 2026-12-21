@@ -11842,3 +11842,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T16:51:42+00:00,STAKE_13G,,LAROCQUE JOHN PAUL,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171223/000121390026131204/0001213900-26-131204-index.htm,LOW
 2026-12-21T16:56:44+00:00,FORM_144,TPL,Texas Pacific Land Corp,proposed sale $55K,54916,,https://www.sec.gov/Archives/edgar/data/1811074/000143774926040397/0001437749-26-040397-index.htm,LOW
 2026-12-21T16:56:44+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $3.30M,3299813,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008940/0001959173-26-008940-index.htm,LOW
+2026-12-21T18:02:08+00:00,FORM_144,TRT,TRIO-TECH INTERNATIONAL,proposed sale $421K,421219,,https://www.sec.gov/Archives/edgar/data/1247606/000194984626000744/0001949846-26-000744-index.htm,LOW
