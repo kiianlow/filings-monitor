@@ -11819,3 +11819,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-19T02:51:29+00:00,FORM_144,ASPI,ASP Isotopes Inc.,proposed sale $49K,48609,,https://www.sec.gov/Archives/edgar/data/2011790/000147793226007648/0001477932-26-007648-index.htm,LOW
 2026-12-21T11:27:31+00:00,FORM_144,DRTS,Alpha Tau Medical Ltd.,proposed sale $9K,9487,,https://www.sec.gov/Archives/edgar/data/1968047/000197640826001060/0001976408-26-001060-index.htm,LOW
 2026-12-21T11:35:21+00:00,INSIDER_CLUSTER,UEC,URANIUM ENERGY CORP,Abraham Spencer $100K,100122,4,https://www.sec.gov/Archives/edgar/data/1334933/000143774926040376/0001437749-26-040376-index.htm,LOW
+2026-12-21T12:29:44+00:00,FORM_144,YMM,Full Truck Alliance Co. Ltd.,proposed sale $4.71M,4710000,,https://www.sec.gov/Archives/edgar/data/1976516/000197651626000001/0001976516-26-000001-index.htm,LOW
