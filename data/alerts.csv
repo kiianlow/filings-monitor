@@ -11885,3 +11885,18 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:17:03+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $49K,49440,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000104/0000807249-26-000104-index.htm,LOW
 2026-12-21T21:17:04+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $310K,310228,,https://www.sec.gov/Archives/edgar/data/1738007/000192109426001356/0001921094-26-001356-index.htm,LOW
 2026-12-21T21:17:05+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $3.64M,3635667,,https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/0001921094-26-001355-index.htm,LOW
+2026-12-21T21:21:54+00:00,FORM_144,ANET,ARISTA NETWORKS INC,proposed sale $283K,282750,,https://www.sec.gov/Archives/edgar/data/1944844/000195004726012552/0001950047-26-012552-index.htm,LOW
+2026-12-21T21:21:55+00:00,FORM_144,ALLO,"Allogene Therapeutics, Inc.",proposed sale $19K,18789,,https://www.sec.gov/Archives/edgar/data/1754424/000195004726012551/0001950047-26-012551-index.htm,LOW
+2026-12-21T21:21:58+00:00,FORM_144,ZIP,ZIPRECRUITER INC,proposed sale $32K,32474,,https://www.sec.gov/Archives/edgar/data/1974890/000195004726012550/0001950047-26-012550-index.htm,LOW
+2026-12-21T21:21:59+00:00,FORM_144,BB,BLACKBERRY LIMITED,proposed sale $1.29M,1293330,,https://www.sec.gov/Archives/edgar/data/1234080/000195004726012549/0001950047-26-012549-index.htm,LOW
+2026-12-21T21:22:00+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $106K,106074,,https://www.sec.gov/Archives/edgar/data/1771961/000195004726012548/0001950047-26-012548-index.htm,LOW
+2026-12-21T21:22:00+00:00,FORM_144,AXGN,"Axogen, Inc.",proposed sale $1.44M,1438333,,https://www.sec.gov/Archives/edgar/data/1979466/000195004726012547/0001950047-26-012547-index.htm,LOW
+2026-12-21T21:22:00+00:00,FORM_144,CRUS,"CIRRUS LOGIC, INC.",proposed sale $129K,129099,,https://www.sec.gov/Archives/edgar/data/1777830/000195004726012546/0001950047-26-012546-index.htm,LOW
+2026-12-21T21:22:01+00:00,FORM_144,DASH,"DOORDASH, INC.",proposed sale $549K,548657,,https://www.sec.gov/Archives/edgar/data/1833552/000195004726012545/0001950047-26-012545-index.htm,LOW
+2026-12-21T21:22:01+00:00,FORM_144,SOPH,SOPHIA GENETICS SA,proposed sale $5K,5332,,https://www.sec.gov/Archives/edgar/data/1840706/000195004726012544/0001950047-26-012544-index.htm,LOW
+2026-12-21T21:22:02+00:00,FORM_144,SOPH,SOPHIA GENETICS SA,proposed sale $3K,2907,,https://www.sec.gov/Archives/edgar/data/2005463/000195004726012543/0001950047-26-012543-index.htm,LOW
+2026-12-21T21:22:02+00:00,FORM_144,PLMR,"Palomar Holdings, Inc.",proposed sale $591K,590940,,https://www.sec.gov/Archives/edgar/data/1772383/000195004726012542/0001950047-26-012542-index.htm,LOW
+2026-12-21T21:22:03+00:00,FORM_144,SPCX,Space Exploration Technologies Corp.,proposed sale $19.09M,19091380,,https://www.sec.gov/Archives/edgar/data/1768956/000195004726012541/0001950047-26-012541-index.htm,LOW
+2026-12-21T21:22:04+00:00,FORM_144,OKTA,"OKTA, INC",proposed sale $30K,29999,,https://www.sec.gov/Archives/edgar/data/2053652/000195004726012540/0001950047-26-012540-index.htm,LOW
+2026-12-21T21:22:04+00:00,FORM_144,GM,GENERAL MOTORS COMPANY,proposed sale $6.38M,6382500,,https://www.sec.gov/Archives/edgar/data/1543655/000195004726012539/0001950047-26-012539-index.htm,LOW
+2026-12-21T21:22:05+00:00,FORM_144,VTOL,BRISTOW GROUP INC.,proposed sale $20K,20062,,https://www.sec.gov/Archives/edgar/data/1792626/000195004726012538/0001950047-26-012538-index.htm,LOW
