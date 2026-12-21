@@ -11823,3 +11823,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T12:37:46+00:00,FORM_144,YMM,Full Truck Alliance Co. Ltd.,proposed sale $4.71M,4710000,,https://www.sec.gov/Archives/edgar/data/1976449/000197644926000001/0001976449-26-000001-index.htm,LOW
 2026-12-21T13:57:22+00:00,INSIDER_BUY,TROX,Tronox Holdings plc,Srivisal John $297K,296735,3,https://www.sec.gov/Archives/edgar/data/1583731/000114036126048942/0001140361-26-048942-index.htm,LOW
 2026-12-21T13:57:23+00:00,FORM_144,IGIC,International General Insurance Holdings Ltd.,proposed sale $2.30M,2300000,,https://www.sec.gov/Archives/edgar/data/1808127/000110465926139424/0001104659-26-139424-index.htm,LOW
+2026-12-21T14:11:39+00:00,STAKE_13G,,"IMMUNIC, INC.","IMMUNIC, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1280776/000110465926139432/0001104659-26-139432-index.htm,LOW
