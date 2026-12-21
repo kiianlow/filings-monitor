@@ -11845,3 +11845,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T18:02:08+00:00,FORM_144,TRT,TRIO-TECH INTERNATIONAL,proposed sale $421K,421219,,https://www.sec.gov/Archives/edgar/data/1247606/000194984626000744/0001949846-26-000744-index.htm,LOW
 2026-12-21T18:11:47+00:00,FORM_144,KFY,KORN FERRY,proposed sale $106K,105888,,https://www.sec.gov/Archives/edgar/data/1067999/000106799926000002/0001067999-26-000002-index.htm,LOW
 2026-12-21T18:11:47+00:00,FORM_144,BUDZ,"WEED, INC.",proposed sale $22K,22067,,https://www.sec.gov/Archives/edgar/data/1442861/000109690626002051/0001096906-26-002051-index.htm,LOW
+2026-12-21T18:51:37+00:00,FORM_144,STC,STEWART INFORMATION SERVICES CORP,proposed sale $631K,630516,,https://www.sec.gov/Archives/edgar/data/1597141/000195917326008941/0001959173-26-008941-index.htm,LOW
