@@ -11855,3 +11855,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T20:16:52+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,8029,,https://www.sec.gov/Archives/edgar/data/2053835/000195917326008947/0001959173-26-008947-index.htm,LOW
 2026-12-21T20:16:53+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $38K,37964,,https://www.sec.gov/Archives/edgar/data/1753672/000195917326008946/0001959173-26-008946-index.htm,LOW
 2026-12-21T20:16:54+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $45K,45083,,https://www.sec.gov/Archives/edgar/data/1883451/000195917326008945/0001959173-26-008945-index.htm,LOW
+2026-12-21T20:31:51+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $225K,225277,,https://www.sec.gov/Archives/edgar/data/1753655/000195917326008949/0001959173-26-008949-index.htm,LOW
