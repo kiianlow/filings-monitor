@@ -11878,3 +11878,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:11:48+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $26K,25715,,https://www.sec.gov/Archives/edgar/data/1870974/000192109426001353/0001921094-26-001353-index.htm,LOW
 2026-12-21T21:11:48+00:00,FORM_144,GIFT,"GIFTIFY, INC.",proposed sale $4K,3714,,https://www.sec.gov/Archives/edgar/data/1760233/000195917326008954/0001959173-26-008954-index.htm,LOW
 2026-12-21T21:11:48+00:00,STAKE_13G,,"Unusual Machines, Inc.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1956955/000168316826009702/0001683168-26-009702-index.htm,LOW
+2026-12-21T21:17:00+00:00,FORM_144,CRL,"CHARLES RIVER LABORATORIES INTERNATIONAL, INC.",proposed sale $73K,73453,,https://www.sec.gov/Archives/edgar/data/1804999/000196922326001300/0001969223-26-001300-index.htm,LOW
+2026-12-21T21:17:00+00:00,FORM_144,FANG,"Diamondback Energy, Inc.",proposed sale $860K,860450,,https://www.sec.gov/Archives/edgar/data/1704666/000192109426001357/0001921094-26-001357-index.htm,LOW
+2026-12-21T21:17:01+00:00,FORM_144,W,Wayfair Inc.,proposed sale $3.48M,3478556,,https://www.sec.gov/Archives/edgar/data/1620093/000195917326008957/0001959173-26-008957-index.htm,LOW
+2026-12-21T21:17:02+00:00,FORM_144,W,Wayfair Inc.,proposed sale $3.44M,3444279,,https://www.sec.gov/Archives/edgar/data/1620052/000195917326008956/0001959173-26-008956-index.htm,LOW
+2026-12-21T21:17:03+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $49K,49440,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000104/0000807249-26-000104-index.htm,LOW
+2026-12-21T21:17:04+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $310K,310228,,https://www.sec.gov/Archives/edgar/data/1738007/000192109426001356/0001921094-26-001356-index.htm,LOW
+2026-12-21T21:17:05+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $3.64M,3635667,,https://www.sec.gov/Archives/edgar/data/1730168/000192109426001355/0001921094-26-001355-index.htm,LOW
