@@ -11839,3 +11839,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T15:46:40+00:00,FORM_144,SLDP,"Solid Power, Inc.",proposed sale $116K,115548,,https://www.sec.gov/Archives/edgar/data/1879989/000195917326008938/0001959173-26-008938-index.htm,LOW
 2026-12-21T15:46:40+00:00,FORM_144,BKSY,BlackSky Technology Inc.,proposed sale $1.16M,1163400,,https://www.sec.gov/Archives/edgar/data/1753539/000194984626000743/0001949846-26-000743-index.htm,LOW
 2026-12-21T16:12:00+00:00,FORM_144,APP,AppLovin Corp,proposed sale $7.70M,7696382,,https://www.sec.gov/Archives/edgar/data/1751008/000195917326008939/0001959173-26-008939-index.htm,LOW
+2026-12-21T16:51:42+00:00,STAKE_13G,,LAROCQUE JOHN PAUL,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171223/000121390026131204/0001213900-26-131204-index.htm,LOW
