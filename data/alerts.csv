@@ -11946,3 +11946,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T22:31:40+00:00,FORM_144,AHR,"AMERICAN HEALTHCARE REIT, INC.",proposed sale $2.68M,2677829,,https://www.sec.gov/Archives/edgar/data/1632970/000162828026080722/0001628280-26-080722-index.htm,LOW
 2026-12-21T22:41:35+00:00,FORM_144,ENVX,ENOVIX CORPORATION,proposed sale $9K,8867,,https://www.sec.gov/Archives/edgar/data/2015855/000195004726012578/0001950047-26-012578-index.htm,LOW
 2026-12-21T22:41:35+00:00,STAKE_13G,,AMERICOLD REALTY TRUST,AMERICOLD REALTY TRUST (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1455863/000110465926139735/0001104659-26-139735-index.htm,LOW
+2026-12-21T22:51:45+00:00,INSIDER_BUY,MFM,ABERDEEN MUNICIPAL INCOME FUND,"JPMorgan Chase Bank, N.A. $60.00M",60000000,3,https://www.sec.gov/Archives/edgar/data/835271/000119312526505817/0001193125-26-505817-index.htm,LOW
+2026-12-21T22:51:47+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $35K,34870,,https://www.sec.gov/Archives/edgar/data/1571391/000157139126000017/0001571391-26-000017-index.htm,LOW
