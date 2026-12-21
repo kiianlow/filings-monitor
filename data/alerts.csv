@@ -11847,3 +11847,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T18:11:47+00:00,FORM_144,BUDZ,"WEED, INC.",proposed sale $22K,22067,,https://www.sec.gov/Archives/edgar/data/1442861/000109690626002051/0001096906-26-002051-index.htm,LOW
 2026-12-21T18:51:37+00:00,FORM_144,STC,STEWART INFORMATION SERVICES CORP,proposed sale $631K,630516,,https://www.sec.gov/Archives/edgar/data/1597141/000195917326008941/0001959173-26-008941-index.htm,LOW
 2026-12-21T19:02:00+00:00,FORM_144,UNFI,UNITED NATURAL FOODS INC,proposed sale $1.18M,1182285,,https://www.sec.gov/Archives/edgar/data/1917248/000195917326008942/0001959173-26-008942-index.htm,LOW
+2026-12-21T19:36:51+00:00,FORM_144,OPNW,"OpenWorld, Inc.",proposed sale $17K,17000,,https://www.sec.gov/Archives/edgar/data/1104038/000196530126000205/0001965301-26-000205-index.htm,LOW
