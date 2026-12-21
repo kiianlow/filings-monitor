@@ -11861,3 +11861,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T20:41:40+00:00,INSIDER_BUY,,Hamilton Lane Private Secondary Fund,Schardt Andrew $500K,499884,507,https://www.sec.gov/Archives/edgar/data/2041398/000121390026131317/0001213900-26-131317-index.htm,LOW
 2026-12-21T20:41:43+00:00,INSIDER_BUY,,Hamilton Lane Private Secondary Fund,Gildea Brian Charles $2.00M,2000506,629,https://www.sec.gov/Archives/edgar/data/2041398/000121390026131316/0001213900-26-131316-index.htm,LOW
 2026-12-21T20:41:45+00:00,INSIDER_BUY,,Hamilton Lane Private Infrastructure Fund,Gildea Brian Charles $300K,300089,629,https://www.sec.gov/Archives/edgar/data/2020510/000121390026131315/0001213900-26-131315-index.htm,LOW
+2026-12-21T20:46:33+00:00,INSIDER_BUY,,Hamilton Lane Private Assets Fund,Schardt Andrew $800K,800005,994,https://www.sec.gov/Archives/edgar/data/1816894/000121390026131314/0001213900-26-131314-index.htm,LOW
+2026-12-21T20:46:37+00:00,INSIDER_BUY,,Hamilton Lane Venture Capital & Growth Fund,Gildea Brian Charles $400K,400156,567,https://www.sec.gov/Archives/edgar/data/2047692/000121390026131319/0001213900-26-131319-index.htm,LOW
+2026-12-21T20:46:37+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $7.38M,7383712,,https://www.sec.gov/Archives/edgar/data/1730168/000195917326008952/0001959173-26-008952-index.htm,LOW
