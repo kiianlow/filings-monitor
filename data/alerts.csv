@@ -11919,3 +11919,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:32:17+00:00,FORM_144,IRON,"Disc Medicine, Inc.",proposed sale $416K,416300,,https://www.sec.gov/Archives/edgar/data/1951850/000195004726012554/0001950047-26-012554-index.htm,LOW
 2026-12-21T21:32:18+00:00,FORM_144,ANIP,"ANI PHARMACEUTICALS, INC.",proposed sale $65K,64869,,https://www.sec.gov/Archives/edgar/data/1773152/000195004726012553/0001950047-26-012553-index.htm,LOW
 2026-12-21T21:32:18+00:00,STAKE_13G,,"Slate Medicines, Inc.","Slate Medicines, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2117806/000110465926139641/0001104659-26-139641-index.htm,LOW
+2026-12-21T21:36:42+00:00,INSIDER_BUY,KNOP,KNOT Offshore Partners LP,Seglem Trygve $50.46M,50455300,0,https://www.sec.gov/Archives/edgar/data/1681573/000110465926139650/0001104659-26-139650-index.htm,LOW
+2026-12-21T21:36:47+00:00,FORM_144,DPZ,"Domino's Pizza, Inc.",proposed sale $3.66M,3657900,,https://www.sec.gov/Archives/edgar/data/1286681/000195824426000823/0001958244-26-000823-index.htm,LOW
+2026-12-21T21:36:48+00:00,FORM_144,BKSY,BLACKSKY TECHNOLOGY INC,proposed sale $230K,229560,,https://www.sec.gov/Archives/edgar/data/1753539/000196858226001297/0001968582-26-001297-index.htm,LOW
+2026-12-21T21:36:48+00:00,FORM_144,RIG,TRANSOCEAN LTD.,proposed sale $2.48M,2479000,,https://www.sec.gov/Archives/edgar/data/1451505/000195004726012567/0001950047-26-012567-index.htm,LOW
