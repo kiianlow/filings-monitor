@@ -11954,3 +11954,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T23:07:33+00:00,FORM_144,NRDY,Nerdy Inc,proposed sale $10K,10264,,https://www.sec.gov/Archives/edgar/data/1880166/000162828026080730/0001628280-26-080730-index.htm,LOW
 2026-12-21T23:11:44+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $35K,34870,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000016/0001496862-26-000016-index.htm,LOW
 2026-12-21T23:11:44+00:00,FORM_144,SSNC,"SS&C Technologies Holdings, Inc.",proposed sale $1.03M,1029609,,https://www.sec.gov/Archives/edgar/data/1882795/000196858226001299/0001968582-26-001299-index.htm,LOW
+2026-12-21T23:21:35+00:00,FORM_144,CLOV,"Clover Health Investments, Corp.",proposed sale $140K,139781,,https://www.sec.gov/Archives/edgar/data/2128794/000180117026000323/0001801170-26-000323-index.htm,LOW
+2026-12-21T23:21:35+00:00,FORM_144,CLOV,"Clover Health Investments, Corp.",proposed sale $54K,54363,,https://www.sec.gov/Archives/edgar/data/2128814/000180117026000321/0001801170-26-000321-index.htm,LOW
