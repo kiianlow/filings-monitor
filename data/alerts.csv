@@ -11937,3 +11937,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T22:01:47+00:00,FORM_144,SOPH,SOPHIA GENETICS SA,proposed sale $134K,133726,,https://www.sec.gov/Archives/edgar/data/2163082/000195004726012573/0001950047-26-012573-index.htm,LOW
 2026-12-21T22:01:48+00:00,STAKE_13G,,"First Watch Restaurant Group, Inc.","First Watch Restaurant Group, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1789940/000110465926139697/0001104659-26-139697-index.htm,LOW
 2026-12-21T22:06:45+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $426K,426296,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001358/0001921094-26-001358-index.htm,LOW
+2026-12-21T22:11:48+00:00,FORM_144,ARXS,"ARXIS, INC.",proposed sale $287K,287400,,https://www.sec.gov/Archives/edgar/data/2126572/000195824426000825/0001958244-26-000825-index.htm,LOW
+2026-12-21T22:11:49+00:00,FORM_144,VST,Vistra Corp.,proposed sale $30K,29780,,https://www.sec.gov/Archives/edgar/data/1703634/000195824426000824/0001958244-26-000824-index.htm,LOW
