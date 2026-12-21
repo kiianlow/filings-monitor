@@ -11849,3 +11849,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T19:02:00+00:00,FORM_144,UNFI,UNITED NATURAL FOODS INC,proposed sale $1.18M,1182285,,https://www.sec.gov/Archives/edgar/data/1917248/000195917326008942/0001959173-26-008942-index.htm,LOW
 2026-12-21T19:36:51+00:00,FORM_144,OPNW,"OpenWorld, Inc.",proposed sale $17K,17000,,https://www.sec.gov/Archives/edgar/data/1104038/000196530126000205/0001965301-26-000205-index.htm,LOW
 2026-12-21T19:51:45+00:00,STAKE_13G,,"Frazier Life Sciences Public Fund, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1863769/000123191926001751/0001231919-26-001751-index.htm,LOW
+2026-12-21T20:01:36+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $2.70M,2700268,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008943/0001959173-26-008943-index.htm,LOW
