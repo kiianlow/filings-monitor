@@ -11858,3 +11858,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T20:31:51+00:00,FORM_144,TWST,Twist Bioscience Corp,proposed sale $225K,225277,,https://www.sec.gov/Archives/edgar/data/1753655/000195917326008949/0001959173-26-008949-index.htm,LOW
 2026-12-21T20:36:48+00:00,FORM_144,CRWD,"CrowdStrike Holdings, Inc.",proposed sale $8.66M,8660225,,https://www.sec.gov/Archives/edgar/data/1778610/000195917326008951/0001959173-26-008951-index.htm,LOW
 2026-12-21T20:36:48+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $8K,7518,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008950/0001959173-26-008950-index.htm,LOW
+2026-12-21T20:41:40+00:00,INSIDER_BUY,,Hamilton Lane Private Secondary Fund,Schardt Andrew $500K,499884,507,https://www.sec.gov/Archives/edgar/data/2041398/000121390026131317/0001213900-26-131317-index.htm,LOW
+2026-12-21T20:41:43+00:00,INSIDER_BUY,,Hamilton Lane Private Secondary Fund,Gildea Brian Charles $2.00M,2000506,629,https://www.sec.gov/Archives/edgar/data/2041398/000121390026131316/0001213900-26-131316-index.htm,LOW
+2026-12-21T20:41:45+00:00,INSIDER_BUY,,Hamilton Lane Private Infrastructure Fund,Gildea Brian Charles $300K,300089,629,https://www.sec.gov/Archives/edgar/data/2020510/000121390026131315/0001213900-26-131315-index.htm,LOW
