@@ -11943,3 +11943,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T22:21:53+00:00,FORM_144,GABC,"GERMAN AMERICAN BANCORP, INC.",proposed sale $342K,341949,,https://www.sec.gov/Archives/edgar/data/2055298/000205529826000007/0002055298-26-000007-index.htm,LOW
 2026-12-21T22:26:47+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $1.40M,1400000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000126/0001974158-26-000126-index.htm,LOW
 2026-12-21T22:26:47+00:00,STAKE_13D,,BERKSHIRE HATHAWAY INC,BERKSHIRE HATHAWAY INC 38.4%,,,https://www.sec.gov/Archives/edgar/data/1067983/000119312526505717/0001193125-26-505717-index.htm,HIGH
+2026-12-21T22:31:40+00:00,FORM_144,AHR,"AMERICAN HEALTHCARE REIT, INC.",proposed sale $2.68M,2677829,,https://www.sec.gov/Archives/edgar/data/1632970/000162828026080722/0001628280-26-080722-index.htm,LOW
