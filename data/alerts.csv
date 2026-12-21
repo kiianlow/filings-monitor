@@ -11836,3 +11836,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T15:36:33+00:00,FORM_144,NUE,Nucor Corporation,proposed sale $1.93M,1926975,,https://www.sec.gov/Archives/edgar/data/1181114/000162828026080567/0001628280-26-080567-index.htm,LOW
 2026-12-21T15:36:34+00:00,FORM_144,NEXN,Nexxen International Ltd.,proposed sale $310K,309666,,https://www.sec.gov/Archives/edgar/data/1980196/000197640826001064/0001976408-26-001064-index.htm,LOW
 2026-12-21T15:41:39+00:00,FORM_144,EMR,Emerson Electric,proposed sale $640K,640000,,https://www.sec.gov/Archives/edgar/data/1363092/000162828026080569/0001628280-26-080569-index.htm,LOW
+2026-12-21T15:46:40+00:00,FORM_144,SLDP,"Solid Power, Inc.",proposed sale $116K,115548,,https://www.sec.gov/Archives/edgar/data/1879989/000195917326008938/0001959173-26-008938-index.htm,LOW
+2026-12-21T15:46:40+00:00,FORM_144,BKSY,BlackSky Technology Inc.,proposed sale $1.16M,1163400,,https://www.sec.gov/Archives/edgar/data/1753539/000194984626000743/0001949846-26-000743-index.htm,LOW
