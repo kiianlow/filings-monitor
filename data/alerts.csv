@@ -11833,3 +11833,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T15:01:42+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $128K,127898,,https://www.sec.gov/Archives/edgar/data/2103871/000195917326008936/0001959173-26-008936-index.htm,LOW
 2026-12-21T15:16:38+00:00,FORM_144,PGR,PROGRESSIVE CORP/OH/,proposed sale $278K,277780,,https://www.sec.gov/Archives/edgar/data/1665574/000195917326008937/0001959173-26-008937-index.htm,LOW
 2026-12-21T15:30:03+00:00,STAKE_13G,,McCright Douglas Ray,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170533/000217053326000001/0002170533-26-000001-index.htm,LOW
+2026-12-21T15:36:33+00:00,FORM_144,NUE,Nucor Corporation,proposed sale $1.93M,1926975,,https://www.sec.gov/Archives/edgar/data/1181114/000162828026080567/0001628280-26-080567-index.htm,LOW
+2026-12-21T15:36:34+00:00,FORM_144,NEXN,Nexxen International Ltd.,proposed sale $310K,309666,,https://www.sec.gov/Archives/edgar/data/1980196/000197640826001064/0001976408-26-001064-index.htm,LOW
