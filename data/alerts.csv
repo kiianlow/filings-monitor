@@ -11923,3 +11923,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T21:36:47+00:00,FORM_144,DPZ,"Domino's Pizza, Inc.",proposed sale $3.66M,3657900,,https://www.sec.gov/Archives/edgar/data/1286681/000195824426000823/0001958244-26-000823-index.htm,LOW
 2026-12-21T21:36:48+00:00,FORM_144,BKSY,BLACKSKY TECHNOLOGY INC,proposed sale $230K,229560,,https://www.sec.gov/Archives/edgar/data/1753539/000196858226001297/0001968582-26-001297-index.htm,LOW
 2026-12-21T21:36:48+00:00,FORM_144,RIG,TRANSOCEAN LTD.,proposed sale $2.48M,2479000,,https://www.sec.gov/Archives/edgar/data/1451505/000195004726012567/0001950047-26-012567-index.htm,LOW
+2026-12-21T21:42:05+00:00,FORM_144,ENVX,ENOVIX CORPORATION,proposed sale $214K,214058,,https://www.sec.gov/Archives/edgar/data/2015855/000195004726012570/0001950047-26-012570-index.htm,LOW
+2026-12-21T21:42:05+00:00,FORM_144,FEIM,"Frequency Electronics, Inc.",proposed sale $1.16M,1159845,,https://www.sec.gov/Archives/edgar/data/1412875/000196922326001301/0001969223-26-001301-index.htm,LOW
+2026-12-21T21:42:06+00:00,FORM_144,NU,NU HOLDINGS LTD.,proposed sale $6.38M,6381687,,https://www.sec.gov/Archives/edgar/data/1973445/000195004726012569/0001950047-26-012569-index.htm,LOW
+2026-12-21T21:42:06+00:00,FORM_144,BJRI,"BJ'S RESTAURANTS, INC.",proposed sale $178K,177552,,https://www.sec.gov/Archives/edgar/data/1376602/000195004726012568/0001950047-26-012568-index.htm,LOW
