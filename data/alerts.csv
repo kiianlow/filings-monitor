@@ -11824,3 +11824,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-21T13:57:22+00:00,INSIDER_BUY,TROX,Tronox Holdings plc,Srivisal John $297K,296735,3,https://www.sec.gov/Archives/edgar/data/1583731/000114036126048942/0001140361-26-048942-index.htm,LOW
 2026-12-21T13:57:23+00:00,FORM_144,IGIC,International General Insurance Holdings Ltd.,proposed sale $2.30M,2300000,,https://www.sec.gov/Archives/edgar/data/1808127/000110465926139424/0001104659-26-139424-index.htm,LOW
 2026-12-21T14:11:39+00:00,STAKE_13G,,"IMMUNIC, INC.","IMMUNIC, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1280776/000110465926139432/0001104659-26-139432-index.htm,LOW
+2026-12-21T14:54:10+00:00,FORM_144,MRCY,MERCURY SYSTEMS INC,proposed sale $89K,89110,,https://www.sec.gov/Archives/edgar/data/1289593/000195917326008935/0001959173-26-008935-index.htm,LOW
+2026-12-21T14:54:11+00:00,FORM_144,DE,DEERE & CO,proposed sale $11.69M,11687321,,https://www.sec.gov/Archives/edgar/data/1687890/000195917326008934/0001959173-26-008934-index.htm,LOW
+2026-12-21T14:54:11+00:00,FORM_144,EOG,EOG RESOURCES INC,proposed sale $341K,340619,,https://www.sec.gov/Archives/edgar/data/1862479/000195917326008933/0001959173-26-008933-index.htm,LOW
+2026-12-21T14:54:12+00:00,FORM_144,OKLO,Oklo Inc.,proposed sale $2K,2002,,https://www.sec.gov/Archives/edgar/data/2146790/000195917326008932/0001959173-26-008932-index.htm,LOW
+2026-12-21T14:54:13+00:00,FORM_144,BCRX,BIOCRYST PHARMACEUTICALS INC,proposed sale $157K,156836,,https://www.sec.gov/Archives/edgar/data/1584348/000195917326008931/0001959173-26-008931-index.htm,LOW
+2026-12-21T14:54:13+00:00,FORM_144,KEYS,"Keysight Technologies, Inc.",proposed sale $3.18M,3182496,,https://www.sec.gov/Archives/edgar/data/1601046/000195917326008930/0001959173-26-008930-index.htm,LOW
