@@ -12000,3 +12000,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:11:49+00:00,FORM_144,JACK,JACK IN THE BOX INC.,proposed sale $73K,72665,,https://www.sec.gov/Archives/edgar/data/2163031/000195004726012595/0001950047-26-012595-index.htm,LOW
 2026-12-22T21:11:49+00:00,FORM_144,DT,"DYNATRACE, INC.",proposed sale $265K,265121,,https://www.sec.gov/Archives/edgar/data/1983112/000195004726012594/0001950047-26-012594-index.htm,LOW
 2026-12-22T21:11:49+00:00,STAKE_13G,,Paradigm Biocapital Advisors LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1855655/000110465926140083/0001104659-26-140083-index.htm,LOW
+2026-12-22T21:16:39+00:00,INSIDER_BUY,KOD,Kodiak Sciences Inc.,BAKER BROS. ADVISORS LP $163.80M,163800000,4,https://www.sec.gov/Archives/edgar/data/1580575/000119312526506870/0001193125-26-506870-index.htm,LOW
+2026-12-22T21:17:00+00:00,FORM_144,KRRO,"Korro Bio, Inc.",proposed sale $52K,51857,,https://www.sec.gov/Archives/edgar/data/1997992/000195917326008971/0001959173-26-008971-index.htm,LOW
+2026-12-22T21:17:01+00:00,FORM_144,OKTA,"Okta, Inc.",proposed sale $2.32M,2318090,,https://www.sec.gov/Archives/edgar/data/1700626/000196858226001300/0001968582-26-001300-index.htm,LOW
+2026-12-22T21:17:01+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $1.09M,1087914,,https://www.sec.gov/Archives/edgar/data/1663169/000195004726012597/0001950047-26-012597-index.htm,LOW
+2026-12-22T21:17:02+00:00,FORM_144,IQV,IQVIA HOLDINGS INC.,proposed sale $2.14M,2136180,,https://www.sec.gov/Archives/edgar/data/1478242/000195004726012596/0001950047-26-012596-index.htm,LOW
