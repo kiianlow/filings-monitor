@@ -11985,3 +11985,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T17:51:50+00:00,INSIDER_CLUSTER,KTTA,Pasithea Therapeutics Corp.,Coastlands Capital LP $670K,670496,4,https://www.sec.gov/Archives/edgar/data/2068530/000110465926140009/0001104659-26-140009-index.htm,LOW
 2026-12-22T18:01:34+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $2.58M,2579924,,https://www.sec.gov/Archives/edgar/data/1886447/000195917326008966/0001959173-26-008966-index.htm,LOW
 2026-12-22T18:06:37+00:00,STAKE_13G,,"Zeff Capital, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1559603/000142050626002973/0001420506-26-002973-index.htm,LOW
+2026-12-22T18:21:38+00:00,FORM_144,OSBC,OLD SECOND BANCORP INC,proposed sale $908K,908304,,https://www.sec.gov/Archives/edgar/data/1184766/000194984626000746/0001949846-26-000746-index.htm,LOW
