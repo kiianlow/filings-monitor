@@ -11975,3 +11975,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T14:51:43+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $769K,768922,,https://www.sec.gov/Archives/edgar/data/1979088/000195917326008960/0001959173-26-008960-index.htm,LOW
 2026-12-22T15:06:32+00:00,FORM_144,ACHR,Archer Aviation Inc.,proposed sale $125K,124548,,https://www.sec.gov/Archives/edgar/data/1870608/000195917326008962/0001959173-26-008962-index.htm,LOW
 2026-12-22T15:06:32+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $472K,472039,,https://www.sec.gov/Archives/edgar/data/2128749/000195917326008961/0001959173-26-008961-index.htm,LOW
+2026-12-22T15:16:39+00:00,FORM_144,POR,PORTLAND GENERAL ELECTRIC CO /OR/,proposed sale $14K,14332,,https://www.sec.gov/Archives/edgar/data/2169442/000195917326008963/0001959173-26-008963-index.htm,LOW
