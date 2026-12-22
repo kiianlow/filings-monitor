@@ -11973,3 +11973,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T14:46:47+00:00,FORM_144,DELL,Dell Technologies Inc.,proposed sale $685K,684730,,https://www.sec.gov/Archives/edgar/data/1662205/000195917326008959/0001959173-26-008959-index.htm,LOW
 2026-12-22T14:46:48+00:00,STAKE_13G,,Manis Steven Anthony,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171306/000165495426010745/0001654954-26-010745-index.htm,LOW
 2026-12-22T14:51:43+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $769K,768922,,https://www.sec.gov/Archives/edgar/data/1979088/000195917326008960/0001959173-26-008960-index.htm,LOW
+2026-12-22T15:06:32+00:00,FORM_144,ACHR,Archer Aviation Inc.,proposed sale $125K,124548,,https://www.sec.gov/Archives/edgar/data/1870608/000195917326008962/0001959173-26-008962-index.htm,LOW
+2026-12-22T15:06:32+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $472K,472039,,https://www.sec.gov/Archives/edgar/data/2128749/000195917326008961/0001959173-26-008961-index.htm,LOW
