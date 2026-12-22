@@ -12027,3 +12027,13 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:36:59+00:00,FORM_144,NU,NU HOLDINGS LTD.,proposed sale $3.27M,3275000,,https://www.sec.gov/Archives/edgar/data/1973445/000195004726012611/0001950047-26-012611-index.htm,LOW
 2026-12-22T21:37:00+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $249K,248686,,https://www.sec.gov/Archives/edgar/data/2025804/000195004726012610/0001950047-26-012610-index.htm,LOW
 2026-12-22T21:37:00+00:00,FORM_144,REAX,THE REAL BROKERAGE INC.,proposed sale $236K,236250,,https://www.sec.gov/Archives/edgar/data/2136387/000195004726012609/0001950047-26-012609-index.htm,LOW
+2026-12-22T21:42:03+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $196K,195676,,https://www.sec.gov/Archives/edgar/data/2103303/000197449426000405/0001974494-26-000405-index.htm,LOW
+2026-12-22T21:42:04+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $91K,91215,,https://www.sec.gov/Archives/edgar/data/2103152/000197449426000403/0001974494-26-000403-index.htm,LOW
+2026-12-22T21:42:04+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $39K,39357,,https://www.sec.gov/Archives/edgar/data/2103492/000197449426000401/0001974494-26-000401-index.htm,LOW
+2026-12-22T21:42:05+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $39K,39357,,https://www.sec.gov/Archives/edgar/data/2103139/000197449426000399/0001974494-26-000399-index.htm,LOW
+2026-12-22T21:42:05+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $39K,39357,,https://www.sec.gov/Archives/edgar/data/2103199/000197449426000397/0001974494-26-000397-index.htm,LOW
+2026-12-22T21:42:06+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $56K,55910,,https://www.sec.gov/Archives/edgar/data/2103147/000197449426000395/0001974494-26-000395-index.htm,LOW
+2026-12-22T21:42:06+00:00,FORM_144,GROY,Gold Royalty Corp.,proposed sale $89K,88872,,https://www.sec.gov/Archives/edgar/data/2103138/000197449426000392/0001974494-26-000392-index.htm,LOW
+2026-12-22T21:42:07+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $604K,604000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000127/0001974158-26-000127-index.htm,LOW
+2026-12-22T21:42:07+00:00,FORM_144,DNTH,"DIANTHUS THERAPEUTICS OPCO, INC.",proposed sale $9.69M,9690089,,https://www.sec.gov/Archives/edgar/data/1690585/000195004726012613/0001950047-26-012613-index.htm,LOW
+2026-12-22T21:42:07+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $217K,216511,,https://www.sec.gov/Archives/edgar/data/1349347/000195004726012612/0001950047-26-012612-index.htm,LOW
