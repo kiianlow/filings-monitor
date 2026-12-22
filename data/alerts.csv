@@ -11969,3 +11969,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T12:26:37+00:00,STAKE_13G,,HOLD Alapkezelo Zrt.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2086358/000208635826000008/0002086358-26-000008-index.htm,LOW
 2026-12-22T13:21:31+00:00,STAKE_13D,,"Hestia Capital Management, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1815344/000119380526001666/0001193805-26-001666-index.htm,LOW
 2026-12-22T14:01:40+00:00,INSIDER_CLUSTER,BORR,Borr Drilling Ltd,Troim Tor Olav $2.50M,2499250,1,https://www.sec.gov/Archives/edgar/data/1715497/000162828026080780/0001628280-26-080780-index.htm,LOW
+2026-12-22T14:26:47+00:00,FORM_144,NBP,NovaBridge Biosciences,proposed sale $3K,3388,,https://www.sec.gov/Archives/edgar/data/2089237/000197449426000390/0001974494-26-000390-index.htm,LOW
