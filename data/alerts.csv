@@ -11993,3 +11993,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:01:35+00:00,FORM_144,CRTO,Criteo S.A.,proposed sale $564K,564101,,https://www.sec.gov/Archives/edgar/data/2056554/000197337926000403/0001973379-26-000403-index.htm,LOW
 2026-12-22T21:01:37+00:00,FORM_144,FCEL,FUELCELL ENERGY INC,proposed sale $399,399,,https://www.sec.gov/Archives/edgar/data/1477502/000195917326008968/0001959173-26-008968-index.htm,LOW
 2026-12-22T21:01:37+00:00,STAKE_13G,,"Deep Track Capital, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1856083/000117266126005508/0001172661-26-005508-index.htm,LOW
+2026-12-22T21:06:53+00:00,FORM_144,GDYN,"GRID DYNAMICS HOLDINGS, INC.",proposed sale $630K,630277,,https://www.sec.gov/Archives/edgar/data/1805657/000195004726012593/0001950047-26-012593-index.htm,LOW
+2026-12-22T21:06:54+00:00,FORM_144,ASAN,"ASANA, INC.",proposed sale $65K,65157,,https://www.sec.gov/Archives/edgar/data/2099916/000195004726012591/0001950047-26-012591-index.htm,LOW
+2026-12-22T21:06:54+00:00,FORM_144,ASAN,"ASANA, INC.",proposed sale $41K,40802,,https://www.sec.gov/Archives/edgar/data/2099916/000195004726012590/0001950047-26-012590-index.htm,LOW
