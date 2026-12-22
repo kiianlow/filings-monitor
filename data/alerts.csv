@@ -12037,3 +12037,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:42:07+00:00,FORM_144,BFLY,"Butterfly Network, Inc.",proposed sale $604K,604000,,https://www.sec.gov/Archives/edgar/data/1804176/000197415826000127/0001974158-26-000127-index.htm,LOW
 2026-12-22T21:42:07+00:00,FORM_144,DNTH,"DIANTHUS THERAPEUTICS OPCO, INC.",proposed sale $9.69M,9690089,,https://www.sec.gov/Archives/edgar/data/1690585/000195004726012613/0001950047-26-012613-index.htm,LOW
 2026-12-22T21:42:07+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $217K,216511,,https://www.sec.gov/Archives/edgar/data/1349347/000195004726012612/0001950047-26-012612-index.htm,LOW
+2026-12-22T21:51:47+00:00,FORM_144,KIM,MOVADO GROUP INC,proposed sale $86K,85899,,https://www.sec.gov/Archives/edgar/data/1976664/000162828026080939/0001628280-26-080939-index.htm,LOW
+2026-12-22T21:51:47+00:00,FORM_144,PINS,Pinterest,proposed sale $8.28M,8282603,,https://www.sec.gov/Archives/edgar/data/1782533/000162828026080937/0001628280-26-080937-index.htm,LOW
