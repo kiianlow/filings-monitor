@@ -11976,3 +11976,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T15:06:32+00:00,FORM_144,ACHR,Archer Aviation Inc.,proposed sale $125K,124548,,https://www.sec.gov/Archives/edgar/data/1870608/000195917326008962/0001959173-26-008962-index.htm,LOW
 2026-12-22T15:06:32+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $472K,472039,,https://www.sec.gov/Archives/edgar/data/2128749/000195917326008961/0001959173-26-008961-index.htm,LOW
 2026-12-22T15:16:39+00:00,FORM_144,POR,PORTLAND GENERAL ELECTRIC CO /OR/,proposed sale $14K,14332,,https://www.sec.gov/Archives/edgar/data/2169442/000195917326008963/0001959173-26-008963-index.htm,LOW
+2026-12-22T15:46:51+00:00,FORM_144,COR,"Cencora, Inc.",proposed sale $531K,531000,,https://www.sec.gov/Archives/edgar/data/1633897/000195917326008964/0001959173-26-008964-index.htm,LOW
+2026-12-22T15:46:52+00:00,FORM_144,PDEX,PRO DEX INC,proposed sale $1.44M,1442942,,https://www.sec.gov/Archives/edgar/data/1575056/000194984626000745/0001949846-26-000745-index.htm,LOW
+2026-12-22T15:46:52+00:00,FORM_144,ELMT,The Elmet Group Co.,proposed sale $1.55M,1552004,,https://www.sec.gov/Archives/edgar/data/2129376/000076593626000012/0000765936-26-000012-index.htm,LOW
