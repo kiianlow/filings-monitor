@@ -11983,3 +11983,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T16:41:34+00:00,FORM_144,ELMT,The Elmet Group Co.,proposed sale $1.55M,1552004,,https://www.sec.gov/Archives/edgar/data/2129376/000076593626000014/0000765936-26-000014-index.htm,LOW
 2026-12-22T17:11:45+00:00,FORM_144,LAMR,LAMAR ADVERTISING CO/NEW,proposed sale $472K,472260,,https://www.sec.gov/Archives/edgar/data/1107157/000197407826000454/0001974078-26-000454-index.htm,LOW
 2026-12-22T17:51:50+00:00,INSIDER_CLUSTER,KTTA,Pasithea Therapeutics Corp.,Coastlands Capital LP $670K,670496,4,https://www.sec.gov/Archives/edgar/data/2068530/000110465926140009/0001104659-26-140009-index.htm,LOW
+2026-12-22T18:01:34+00:00,FORM_144,COST,COSTCO WHOLESALE CORP /NEW,proposed sale $2.58M,2579924,,https://www.sec.gov/Archives/edgar/data/1886447/000195917326008966/0001959173-26-008966-index.htm,LOW
