@@ -12023,3 +12023,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:31:57+00:00,FORM_144,PLSE,"PULSE BIOSCIENCES, INC.",proposed sale $9.20M,9202100,,https://www.sec.gov/Archives/edgar/data/1625101/000195004726012608/0001950047-26-012608-index.htm,LOW
 2026-12-22T21:31:58+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $955K,955343,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001360/0001921094-26-001360-index.htm,LOW
 2026-12-22T21:31:58+00:00,STAKE_13G,,WADORS PATRICIA L,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1274559/000121390026131956/0001213900-26-131956-index.htm,LOW
+2026-12-22T21:36:55+00:00,INSIDER_CLUSTER,MTDR,Matador Resources Co,Baty Robert Gaines $30K,29995,4,https://www.sec.gov/Archives/edgar/data/1688490/000168849026000009/0001688490-26-000009-index.htm,LOW
+2026-12-22T21:36:59+00:00,FORM_144,NU,NU HOLDINGS LTD.,proposed sale $3.27M,3275000,,https://www.sec.gov/Archives/edgar/data/1973445/000195004726012611/0001950047-26-012611-index.htm,LOW
+2026-12-22T21:37:00+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $249K,248686,,https://www.sec.gov/Archives/edgar/data/2025804/000195004726012610/0001950047-26-012610-index.htm,LOW
+2026-12-22T21:37:00+00:00,FORM_144,REAX,THE REAL BROKERAGE INC.,proposed sale $236K,236250,,https://www.sec.gov/Archives/edgar/data/2136387/000195004726012609/0001950047-26-012609-index.htm,LOW
