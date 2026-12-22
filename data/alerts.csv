@@ -11964,3 +11964,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T02:16:39+00:00,STAKE_13G,,Foresite Capital Fund VI LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1932516/000110465926139804/0001104659-26-139804-index.htm,LOW
 2026-12-22T02:16:40+00:00,STAKE_13G,,"EnCap Partners GP, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1726182/000119312526505992/0001193125-26-505992-index.htm,LOW
 2026-12-22T11:16:47+00:00,INSIDER_CLUSTER,BZUN,Baozun Inc.,Qiu Wenbin $20K,19875,4,https://www.sec.gov/Archives/edgar/data/1975717/000110465926139833/0001104659-26-139833-index.htm,LOW
+2026-12-22T11:56:32+00:00,FORM_144,CGNT,Cognyte Software Ltd.,proposed sale $126K,125824,,https://www.sec.gov/Archives/edgar/data/1972766/000197640826001066/0001976408-26-001066-index.htm,LOW
+2026-12-22T11:56:33+00:00,FORM_144,CGNT,Cognyte Software Ltd.,proposed sale $361K,360979,,https://www.sec.gov/Archives/edgar/data/1972102/000197640826001065/0001976408-26-001065-index.htm,LOW
