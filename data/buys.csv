@@ -4727,3 +4727,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-22T22:06:57+00:00,2026-12-15,HGTY,"Hagerty, Inc.",KAUFFMAN ROBERT I,Director,180,15.06,2710,,0001999371-26-028333
 2026-12-22T22:16:43+00:00,2026-12-21,NAT,NORDIC AMERICAN TANKERS Ltd,Hansson Alexander,Director,500000,6.98,3490000,7.7,0000919574-26-008572
 2026-12-22T22:21:34+00:00,2026-12-22,VRA,"Vera Bradley, Inc.",Brockman Ivan,Director,10000,5.22,52167,80.0,0001853943-26-000010
+2026-12-22T22:31:53+00:00,2026-12-21,TEAM,Atlassian Corp,Cannon-Brookes Michael,"Director, CEO, Co-Founder, 10% owner",13400,129.45,1734631,2.1,0001666120-26-000060
