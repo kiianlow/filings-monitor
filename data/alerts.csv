@@ -12040,3 +12040,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:51:47+00:00,FORM_144,KIM,MOVADO GROUP INC,proposed sale $86K,85899,,https://www.sec.gov/Archives/edgar/data/1976664/000162828026080939/0001628280-26-080939-index.htm,LOW
 2026-12-22T21:51:47+00:00,FORM_144,PINS,Pinterest,proposed sale $8.28M,8282603,,https://www.sec.gov/Archives/edgar/data/1782533/000162828026080937/0001628280-26-080937-index.htm,LOW
 2026-12-22T21:56:55+00:00,FORM_144,TXG,"10X Genomics, Inc.",proposed sale $1.83M,1827250,,https://www.sec.gov/Archives/edgar/data/1786720/000196858226001301/0001968582-26-001301-index.htm,LOW
+2026-12-22T22:11:39+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $200K,200089,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001362/0001921094-26-001362-index.htm,LOW
+2026-12-22T22:11:39+00:00,STAKE_13G,,"MAGNITE, INC.","MAGNITE, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1595974/000110465926140169/0001104659-26-140169-index.htm,LOW
