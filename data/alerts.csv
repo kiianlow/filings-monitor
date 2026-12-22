@@ -12018,3 +12018,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:26:58+00:00,FORM_144,CRWV,COREWEAVE INC,proposed sale $3.15M,3153517,,https://www.sec.gov/Archives/edgar/data/2058038/000195004726012601/0001950047-26-012601-index.htm,LOW
 2026-12-22T21:26:59+00:00,FORM_144,AAPL,Apple Inc.,proposed sale $7.72M,7717113,,https://www.sec.gov/Archives/edgar/data/1780525/000195004726012600/0001950047-26-012600-index.htm,LOW
 2026-12-22T21:26:59+00:00,FORM_144,SOUN,"SOUNDHOUND AI, INC.",proposed sale $4K,4392,,https://www.sec.gov/Archives/edgar/data/1920484/000195004726012599/0001950047-26-012599-index.htm,LOW
+2026-12-22T21:31:57+00:00,FORM_144,NTSK,Netskope Inc,proposed sale $247K,247403,,https://www.sec.gov/Archives/edgar/data/2063196/000162828026080919/0001628280-26-080919-index.htm,LOW
+2026-12-22T21:31:57+00:00,FORM_144,SNAP,Snap Inc,proposed sale $68K,68124,,https://www.sec.gov/Archives/edgar/data/2096196/000192109426001361/0001921094-26-001361-index.htm,LOW
+2026-12-22T21:31:57+00:00,FORM_144,PLSE,"PULSE BIOSCIENCES, INC.",proposed sale $9.20M,9202100,,https://www.sec.gov/Archives/edgar/data/1625101/000195004726012608/0001950047-26-012608-index.htm,LOW
+2026-12-22T21:31:58+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $955K,955343,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001360/0001921094-26-001360-index.htm,LOW
+2026-12-22T21:31:58+00:00,STAKE_13G,,WADORS PATRICIA L,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1274559/000121390026131956/0001213900-26-131956-index.htm,LOW
