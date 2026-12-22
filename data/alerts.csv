@@ -12058,3 +12058,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T22:56:34+00:00,FORM_144,NCMI,"National CineMedia, Inc.",proposed sale $59K,58765,,https://www.sec.gov/Archives/edgar/data/1882162/000119312526507060/0001193125-26-507060-index.htm,LOW
 2026-12-22T22:56:34+00:00,STAKE_13G,,Xanadu Quantum Technologies Ltd,Xanadu Quantum Technologies Ltd (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2097163/000110465926140198/0001104659-26-140198-index.htm,LOW
 2026-12-22T23:01:37+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $8.81M,8812120,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005435/0000905148-26-005435-index.htm,LOW
+2026-12-22T23:06:57+00:00,STAKE_13D,,"ENGINE CAPITAL, L.P.", 7.3%,,,https://www.sec.gov/Archives/edgar/data/1580320/000092189526003369/0000921895-26-003369-index.htm,HIGH
