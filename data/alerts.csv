@@ -12042,3 +12042,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:56:55+00:00,FORM_144,TXG,"10X Genomics, Inc.",proposed sale $1.83M,1827250,,https://www.sec.gov/Archives/edgar/data/1786720/000196858226001301/0001968582-26-001301-index.htm,LOW
 2026-12-22T22:11:39+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $200K,200089,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001362/0001921094-26-001362-index.htm,LOW
 2026-12-22T22:11:39+00:00,STAKE_13G,,"MAGNITE, INC.","MAGNITE, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1595974/000110465926140169/0001104659-26-140169-index.htm,LOW
+2026-12-22T22:21:43+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $692K,691890,,https://www.sec.gov/Archives/edgar/data/2126752/000212675226000042/0002126752-26-000042-index.htm,LOW
+2026-12-22T22:21:43+00:00,FORM_144,EBAY,eBay Inc.,proposed sale $3.61M,3611554,,https://www.sec.gov/Archives/edgar/data/1495849/000195824426000826/0001958244-26-000826-index.htm,LOW
+2026-12-22T22:21:43+00:00,STAKE_13G,,"Cabaletta Bio, Inc.","Cabaletta Bio, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1759138/000121465926015721/0001214659-26-015721-index.htm,LOW
