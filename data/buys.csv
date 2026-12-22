@@ -4710,3 +4710,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-22T21:11:35+00:00,2026-12-21,AOUT,"American Outdoor Brands, Inc.",Gluchowski Gregory J. Jr.,Director,10000,16.74,167399,10.7,0001645593-26-000004
 2026-12-22T21:16:38+00:00,2026-12-18,XZO,"Exzeo Group, Inc.",Mitchell Kevin Andrew,"Director, President",12510,13.94,174389,1.8,0001193125-26-506871
 2026-12-22T21:16:39+00:00,2026-12-18,KOD,Kodiak Sciences Inc.,BAKER BROS. ADVISORS LP,"Director, 10% owner",1300000,126.00,163800000,6.4,0001193125-26-506870
+2026-12-22T21:21:40+00:00,2026-12-18,XZO,"Exzeo Group, Inc.",Baker Brook Armstrong,General Counsel,10020,13.94,139678,4.2,0001193125-26-506881
+2026-12-22T21:21:42+00:00,2026-12-18,XZO,"Exzeo Group, Inc.",Bulku Suela,Chief Financial Officer,10020,13.94,139678,3.3,0001193125-26-506877

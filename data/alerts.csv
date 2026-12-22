@@ -12005,3 +12005,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T21:17:01+00:00,FORM_144,OKTA,"Okta, Inc.",proposed sale $2.32M,2318090,,https://www.sec.gov/Archives/edgar/data/1700626/000196858226001300/0001968582-26-001300-index.htm,LOW
 2026-12-22T21:17:01+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $1.09M,1087914,,https://www.sec.gov/Archives/edgar/data/1663169/000195004726012597/0001950047-26-012597-index.htm,LOW
 2026-12-22T21:17:02+00:00,FORM_144,IQV,IQVIA HOLDINGS INC.,proposed sale $2.14M,2136180,,https://www.sec.gov/Archives/edgar/data/1478242/000195004726012596/0001950047-26-012596-index.htm,LOW
+2026-12-22T21:21:40+00:00,INSIDER_CLUSTER,XZO,"Exzeo Group, Inc.",Baker Brook Armstrong $140K,139678,4,https://www.sec.gov/Archives/edgar/data/2094018/000119312526506881/0001193125-26-506881-index.htm,LOW
+2026-12-22T21:21:42+00:00,INSIDER_CLUSTER,XZO,"Exzeo Group, Inc.",Bulku Suela $140K,139678,4,https://www.sec.gov/Archives/edgar/data/2093975/000119312526506877/0001193125-26-506877-index.htm,LOW
+2026-12-22T21:21:45+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $913K,912816,,https://www.sec.gov/Archives/edgar/data/1718083/000195004726012598/0001950047-26-012598-index.htm,LOW
