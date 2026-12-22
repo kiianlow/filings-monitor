@@ -11981,3 +11981,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T15:46:52+00:00,FORM_144,ELMT,The Elmet Group Co.,proposed sale $1.55M,1552004,,https://www.sec.gov/Archives/edgar/data/2129376/000076593626000012/0000765936-26-000012-index.htm,LOW
 2026-12-22T16:21:42+00:00,FORM_144,VMRK,VIVMARK RESIDENTIAL,proposed sale $1.67M,1669537,,https://www.sec.gov/Archives/edgar/data/1219726/000195917326008965/0001959173-26-008965-index.htm,LOW
 2026-12-22T16:41:34+00:00,FORM_144,ELMT,The Elmet Group Co.,proposed sale $1.55M,1552004,,https://www.sec.gov/Archives/edgar/data/2129376/000076593626000014/0000765936-26-000014-index.htm,LOW
+2026-12-22T17:11:45+00:00,FORM_144,LAMR,LAMAR ADVERTISING CO/NEW,proposed sale $472K,472260,,https://www.sec.gov/Archives/edgar/data/1107157/000197407826000454/0001974078-26-000454-index.htm,LOW
