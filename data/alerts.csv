@@ -12060,3 +12060,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T23:01:37+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $8.81M,8812120,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005435/0000905148-26-005435-index.htm,LOW
 2026-12-22T23:06:57+00:00,STAKE_13D,,"ENGINE CAPITAL, L.P.", 7.3%,,,https://www.sec.gov/Archives/edgar/data/1580320/000092189526003369/0000921895-26-003369-index.htm,HIGH
 2026-12-22T23:16:48+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,Barack Louis Jon $16K,16200,1,https://www.sec.gov/Archives/edgar/data/1939867/000162828026080989/0001628280-26-080989-index.htm,LOW
+2026-12-22T23:21:40+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,MOSIER MICHELLE O $26K,26000,1,https://www.sec.gov/Archives/edgar/data/1909747/000162828026080991/0001628280-26-080991-index.htm,LOW
