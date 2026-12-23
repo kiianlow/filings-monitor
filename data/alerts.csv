@@ -12130,3 +12130,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:21:45+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $3K,2517,,https://www.sec.gov/Archives/edgar/data/2137517/000196922326001304/0001969223-26-001304-index.htm,LOW
 2026-12-23T21:21:45+00:00,FORM_144,PSFE,Paysafe Ltd,proposed sale $48K,47716,,https://www.sec.gov/Archives/edgar/data/1968537/000195917326008982/0001959173-26-008982-index.htm,LOW
 2026-12-23T21:21:46+00:00,STAKE_13G,,Danaos Corp,Danaos Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1369241/000121390026132492/0001213900-26-132492-index.htm,LOW
+2026-12-23T21:26:46+00:00,INSIDER_BUY,PML,PIMCO MUNICIPAL INCOME FUND II,HAMMER DAVID S $321K,321250,2,https://www.sec.gov/Archives/edgar/data/1651747/000165174726000003/0001651747-26-000003-index.htm,LOW
+2026-12-23T21:26:47+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $42K,42167,,https://www.sec.gov/Archives/edgar/data/2150747/000192109426001365/0001921094-26-001365-index.htm,LOW
+2026-12-23T21:26:47+00:00,FORM_144,REAX,THE REAL BROKERAGE INC.,proposed sale $982K,981618,,https://www.sec.gov/Archives/edgar/data/2136387/000195004726012636/0001950047-26-012636-index.htm,LOW
+2026-12-23T21:26:48+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $266K,266170,,https://www.sec.gov/Archives/edgar/data/2106873/000192109426001364/0001921094-26-001364-index.htm,LOW
