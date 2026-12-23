@@ -4805,3 +4805,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-23T23:01:58+00:00,2026-12-21,PINE,"Alpine Income Property Trust, Inc.","CTO Realty Growth, Inc.",10% owner,1875,16.10,30186,0.6,0000023795-26-000005
 2026-12-23T23:31:49+00:00,2026-12-21,,Keenova Therapeutics plc,"Silver Point Capital, L.P.",10% owner,157000,87.50,13737500,2.6,0001193125-26-508899
 2026-12-23T23:41:33+00:00,2026-12-21,RAVE,"RAVE RESTAURANT GROUP, INC.",Rooney Jay,Interim President and CFO,50000,2.25,112400,NEW,0001140361-26-049487
+2026-12-23T23:46:41+00:00,2026-12-21,BPRE,Bluerock Private Real Estate Fund,KAMFAR RAMIN,Director,215000,11.55,2482805,4.9,0001398344-26-022224
+2026-12-23T23:46:41+00:00,2026-12-22,GECC,Great Elm Capital Corp.,"Great Elm Group, Inc.",10% owner,2350766,,0,188.9,0000950103-26-019781
