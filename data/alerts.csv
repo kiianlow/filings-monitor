@@ -12112,3 +12112,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:12:01+00:00,FORM_144,AJG,Arthur J. Gallagher & Co.,proposed sale $3.49M,3493979,,https://www.sec.gov/Archives/edgar/data/1482241/000195917326008980/0001959173-26-008980-index.htm,LOW
 2026-12-23T21:12:02+00:00,FORM_144,CIFR,CIPHER DIGITAL INC.,proposed sale $149K,149075,,https://www.sec.gov/Archives/edgar/data/1819989/000195004726012630/0001950047-26-012630-index.htm,LOW
 2026-12-23T21:12:05+00:00,STAKE_13D,,Brookfield Corp Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2161815/000110465926140593/0001104659-26-140593-index.htm,LOW
+2026-12-23T21:16:46+00:00,INSIDER_BUY,,Sixth Street Lending Partners,Waxman Alan $71.73M,71727262,1,https://www.sec.gov/Archives/edgar/data/1925309/000119312526508579/0001193125-26-508579-index.htm,LOW
+2026-12-23T21:16:52+00:00,INSIDER_BUY,GLNG,GOLAR LNG LTD,Staubo Karl Fredrik $675K,675000,1,https://www.sec.gov/Archives/edgar/data/2117342/000211734226000004/0002117342-26-000004-index.htm,LOW
+2026-12-23T21:16:54+00:00,INSIDER_CLUSTER,GLNG,GOLAR LNG LTD,Troim Tor Olav $4.52M,4522000,1,https://www.sec.gov/Archives/edgar/data/1709630/000170963026000007/0001709630-26-000007-index.htm,LOW
+2026-12-23T21:16:55+00:00,FORM_144,AVPT,"AvePoint, Inc.",proposed sale $666K,666233,,https://www.sec.gov/Archives/edgar/data/1865783/000196530126000206/0001965301-26-000206-index.htm,LOW
+2026-12-23T21:16:56+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $64K,63642,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000106/0000807249-26-000106-index.htm,LOW
+2026-12-23T21:16:56+00:00,STAKE_13G,,SHERWOOD NED L,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/902749/000121390026132486/0001213900-26-132486-index.htm,LOW
+2026-12-23T21:16:57+00:00,STAKE_13D,,XIAO Yanbing,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2168244/000192998026000669/0001929980-26-000669-index.htm,LOW
