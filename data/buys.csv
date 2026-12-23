@@ -4789,3 +4789,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-23T21:32:04+00:00,2026-12-21,ADI,ANALOG DEVICES INC,Oshana Robert,Chief of Software Digital & AI,15,364.10,5773,0.1,0002169531-26-000002
 2026-12-23T21:32:05+00:00,2026-12-21,LENZ,"LENZ Therapeutics, Inc.",Leonard Braden Michael,10% owner,66747,2.58,171957,1.6,0001373604-26-000095
 2026-12-23T21:32:06+00:00,2026-12-23-05:00,CMTV,COMMUNITY BANCORP /VT,Baker Bruce D,Director,230,46.93,10795,21.5,0001654954-26-010815
+2026-12-23T21:33:03+00:00,2026-12-22,,Blackstone Private Real Estate Credit & Income Fund,Blackstone Private Multi-Asset Credit & Income Fund,10% owner,260525,26.17,6817956,110.8,0001213900-26-132534
