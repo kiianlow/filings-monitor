@@ -12074,3 +12074,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T02:51:32+00:00,INSIDER_BUY,CMCT,Creative Media & Community Trust Corp,Kuba Shaul $2.55M,2553932,4,https://www.sec.gov/Archives/edgar/data/1601806/000160180626000009/0001601806-26-000009-index.htm,LOW
 2026-12-23T02:51:33+00:00,INSIDER_BUY,CMCT,Creative Media & Community Trust Corp,Shemesh Avraham $2.55M,2553932,4,https://www.sec.gov/Archives/edgar/data/1601805/000160180526000009/0001601805-26-000009-index.htm,LOW
 2026-12-23T02:51:33+00:00,INSIDER_BUY,CMCT,Creative Media & Community Trust Corp,RESSLER RICHARD S $2.55M,2553932,4,https://www.sec.gov/Archives/edgar/data/908311/000090429026000013/0000904290-26-000013-index.htm,LOW
+2026-12-23T02:56:31+00:00,STAKE_13D,,"Trafigura US Holdings, Inc.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170195/000119312526507184/0001193125-26-507184-index.htm,LOW
