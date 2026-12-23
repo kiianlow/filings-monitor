@@ -4738,3 +4738,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-22T23:36:54+00:00,2026-12-18,PYXS,"Pyxis Oncology, Inc.",GordonMD Global Investments LP,10% owner,153761,2.08,319614,1.0,0000919574-26-008574
 2026-12-23T00:01:44+00:00,2026-12-18,AMS,AMERICAN SHARED HOSPITAL SERVICES,Stachowiak Raymond C,"Director, Executive Chairman, 10% owner",36722,1.09,39882,3.9,0001437749-26-040617
 2026-12-23T00:21:42+00:00,2026-12-22,PSUS,"Pershing Square USA, Ltd.",Bakst Evan,Director,13580,36.82,500015,NEW,0001193125-26-507099
+2026-12-23T00:36:46+00:00,2026-12-21,GF,NEW GERMANY FUND INC,"Saba Capital Management, L.P.",10% owner,6090,9.84,59925,0.1,0001510281-26-000564
