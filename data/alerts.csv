@@ -12097,3 +12097,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T19:11:42+00:00,STAKE_13G,,Coastlands Capital LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2068530/000110465926140521/0001104659-26-140521-index.htm,LOW
 2026-12-23T19:31:47+00:00,INSIDER_CLUSTER,RCT,RedCloud Holdings plc,Senn Nikolaus Beat $398K,398233,13,https://www.sec.gov/Archives/edgar/data/2070908/000149315226058093/0001493152-26-058093-index.htm,LOW
 2026-12-23T19:41:48+00:00,FORM_144,FWONA,Liberty Media Corporation,proposed sale $100K,100052,,https://www.sec.gov/Archives/edgar/data/1560385/000196922326001302/0001969223-26-001302-index.htm,LOW
+2026-12-23T19:51:41+00:00,FORM_144,NJR,NEW JERSEY RESOURCES CORP,proposed sale $228K,227946,,https://www.sec.gov/Archives/edgar/data/1658452/000165845226000013/0001658452-26-000013-index.htm,LOW
+2026-12-23T19:51:42+00:00,FORM_144,CASY,CASEYS GENERAL STORES INC,proposed sale $791K,790910,,https://www.sec.gov/Archives/edgar/data/1441090/000195917326008978/0001959173-26-008978-index.htm,LOW
