@@ -12158,3 +12158,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T22:21:48+00:00,STAKE_13G,,"Xtend AI Robotics, Inc.","Xtend AI Robotics, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2111860/000121390026132619/0001213900-26-132619-index.htm,LOW
 2026-12-23T22:21:48+00:00,STAKE_13G,,Ares Private Markets Fund,Ares Private Markets Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876006/000119312526508826/0001193125-26-508826-index.htm,LOW
 2026-12-23T22:36:32+00:00,INSIDER_BUY,PRLD,Prelude Therapeutics Inc,ORBIMED ADVISORS LLC $8.00M,8000000,2,https://www.sec.gov/Archives/edgar/data/1808744/000094787126001130/0000947871-26-001130-index.htm,LOW
+2026-12-23T22:41:41+00:00,INSIDER_CLUSTER,PRLD,Prelude Therapeutics Inc,Bonita David P $8.00M,8000000,2,https://www.sec.gov/Archives/edgar/data/1678660/000094787126001131/0000947871-26-001131-index.htm,LOW
