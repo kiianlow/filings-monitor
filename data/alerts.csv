@@ -12100,3 +12100,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T19:51:41+00:00,FORM_144,NJR,NEW JERSEY RESOURCES CORP,proposed sale $228K,227946,,https://www.sec.gov/Archives/edgar/data/1658452/000165845226000013/0001658452-26-000013-index.htm,LOW
 2026-12-23T19:51:42+00:00,FORM_144,CASY,CASEYS GENERAL STORES INC,proposed sale $791K,790910,,https://www.sec.gov/Archives/edgar/data/1441090/000195917326008978/0001959173-26-008978-index.htm,LOW
 2026-12-23T20:16:38+00:00,FORM_144,XE,"X-Energy, Inc.",proposed sale $239K,238789,,https://www.sec.gov/Archives/edgar/data/2088896/000195917326008979/0001959173-26-008979-index.htm,LOW
+2026-12-23T21:07:16+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $2.76M,2760000,,https://www.sec.gov/Archives/edgar/data/2137517/000196922326001303/0001969223-26-001303-index.htm,LOW
+2026-12-23T21:07:17+00:00,FORM_144,AMRC,"AMERESCO, INC.",proposed sale $303K,302873,,https://www.sec.gov/Archives/edgar/data/1755243/000195004726012629/0001950047-26-012629-index.htm,LOW
+2026-12-23T21:07:17+00:00,STAKE_13G,,"Core Scientific, Inc./tx","Core Scientific, Inc./tx (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1839341/000159588826000180/0001595888-26-000180-index.htm,LOW
+2026-12-23T21:07:18+00:00,STAKE_13D,,"Ranger Energy Services, Inc.","Ranger Energy Services, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1699039/000149315226058138/0001493152-26-058138-index.htm,LOW
+2026-12-23T21:07:19+00:00,STAKE_13G,,"WOLFSPEED, INC.","WOLFSPEED, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/895419/000110465926140573/0001104659-26-140573-index.htm,LOW
