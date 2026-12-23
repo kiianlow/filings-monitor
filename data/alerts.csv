@@ -12080,3 +12080,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T14:11:49+00:00,FORM_144,MOV,MOVADO GROUP INC,proposed sale $86K,85899,,https://www.sec.gov/Archives/edgar/data/1976664/000162828026081041/0001628280-26-081041-index.htm,LOW
 2026-12-23T14:36:36+00:00,FORM_144,HRTG,Heritage Insurance Holdings,proposed sale $136K,136140,,https://www.sec.gov/Archives/edgar/data/1808766/000162828026081052/0001628280-26-081052-index.htm,LOW
 2026-12-23T14:51:40+00:00,FORM_144,ZD,"ZIFF DAVIS, INC.",proposed sale $133K,132685,,https://www.sec.gov/Archives/edgar/data/1491021/000195917326008972/0001959173-26-008972-index.htm,LOW
+2026-12-23T15:26:42+00:00,FORM_144,NUE,NUCOR CORP,proposed sale $4.19M,4190400,,https://www.sec.gov/Archives/edgar/data/1706490/000195917326008973/0001959173-26-008973-index.htm,LOW
+2026-12-23T15:26:42+00:00,FORM_144,ARR,"Armour Residential REIT, Inc.",proposed sale $117K,117029,,https://www.sec.gov/Archives/edgar/data/1428205/000194984626000747/0001949846-26-000747-index.htm,LOW
