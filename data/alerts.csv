@@ -12150,3 +12150,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:46:43+00:00,FORM_144,QSI,Quantum-Si Inc,proposed sale $35K,35192,,https://www.sec.gov/Archives/edgar/data/1816431/000150503426000005/0001505034-26-000005-index.htm,LOW
 2026-12-23T21:51:36+00:00,FORM_144,BEKE,KE Holdings Inc.,proposed sale $244K,243580,,https://www.sec.gov/Archives/edgar/data/1865749/000195824426000827/0001958244-26-000827-index.htm,LOW
 2026-12-23T21:51:37+00:00,FORM_144,QSI,Quantum-Si Inc,proposed sale $9K,9032,,https://www.sec.gov/Archives/edgar/data/1816431/000155773626000005/0001557736-26-000005-index.htm,LOW
+2026-12-23T21:56:33+00:00,INSIDER_CLUSTER,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean $178K,178205,1210,https://www.sec.gov/Archives/edgar/data/1816972/000121390026132562/0001213900-26-132562-index.htm,LOW
+2026-12-23T21:56:37+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $5.17M,5174000,,https://www.sec.gov/Archives/edgar/data/1568982/000196922326001306/0001969223-26-001306-index.htm,LOW
