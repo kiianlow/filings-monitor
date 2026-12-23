@@ -12063,3 +12063,7 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-22T23:21:40+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,MOSIER MICHELLE O $26K,26000,1,https://www.sec.gov/Archives/edgar/data/1909747/000162828026080991/0001628280-26-080991-index.htm,LOW
 2026-12-23T00:21:42+00:00,INSIDER_BUY,PSUS,"Pershing Square USA, Ltd.",Bakst Evan $500K,500015,0,https://www.sec.gov/Archives/edgar/data/2002660/000119312526507099/0001193125-26-507099-index.htm,LOW
 2026-12-23T00:26:31+00:00,STAKE_13G,,"Voyager Technologies, Inc./TX","Voyager Technologies, Inc./TX (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1788060/000090266426004948/0000902664-26-004948-index.htm,LOW
+2026-12-23T00:56:45+00:00,FORM_144,CHPT,"ChargePoint Holdings, Inc",proposed sale $47K,46729,,https://www.sec.gov/Archives/edgar/data/2078710/000162828026081005/0001628280-26-081005-index.htm,LOW
+2026-12-23T00:56:46+00:00,FORM_144,CHPT,"ChargePoint Holdings, Inc.",proposed sale $54K,53530,,https://www.sec.gov/Archives/edgar/data/2001123/000162828026081004/0001628280-26-081004-index.htm,LOW
+2026-12-23T00:56:47+00:00,FORM_144,CHPT,"ChargePoint Holdings, Inc",proposed sale $16K,16097,,https://www.sec.gov/Archives/edgar/data/2131098/000162828026081003/0001628280-26-081003-index.htm,LOW
+2026-12-23T00:56:48+00:00,FORM_144,CHPT,"ChargePoint Holdings, Inc.",proposed sale $60K,60357,,https://www.sec.gov/Archives/edgar/data/2014204/000162828026081001/0001628280-26-081001-index.htm,LOW
