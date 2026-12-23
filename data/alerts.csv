@@ -12148,3 +12148,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:41:56+00:00,FORM_144,CRM,"SALESFORCE, INC.",proposed sale $70K,70279,,https://www.sec.gov/Archives/edgar/data/1988207/000195004726012638/0001950047-26-012638-index.htm,LOW
 2026-12-23T21:41:57+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $1.69M,1692514,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000018/0001496862-26-000018-index.htm,LOW
 2026-12-23T21:46:43+00:00,FORM_144,QSI,Quantum-Si Inc,proposed sale $35K,35192,,https://www.sec.gov/Archives/edgar/data/1816431/000150503426000005/0001505034-26-000005-index.htm,LOW
+2026-12-23T21:51:36+00:00,FORM_144,BEKE,KE Holdings Inc.,proposed sale $244K,243580,,https://www.sec.gov/Archives/edgar/data/1865749/000195824426000827/0001958244-26-000827-index.htm,LOW
+2026-12-23T21:51:37+00:00,FORM_144,QSI,Quantum-Si Inc,proposed sale $9K,9032,,https://www.sec.gov/Archives/edgar/data/1816431/000155773626000005/0001557736-26-000005-index.htm,LOW
