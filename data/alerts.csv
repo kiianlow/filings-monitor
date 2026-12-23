@@ -12134,3 +12134,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:26:47+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $42K,42167,,https://www.sec.gov/Archives/edgar/data/2150747/000192109426001365/0001921094-26-001365-index.htm,LOW
 2026-12-23T21:26:47+00:00,FORM_144,REAX,THE REAL BROKERAGE INC.,proposed sale $982K,981618,,https://www.sec.gov/Archives/edgar/data/2136387/000195004726012636/0001950047-26-012636-index.htm,LOW
 2026-12-23T21:26:48+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $266K,266170,,https://www.sec.gov/Archives/edgar/data/2106873/000192109426001364/0001921094-26-001364-index.htm,LOW
+2026-12-23T21:32:02+00:00,INSIDER_BUY,,Blackstone Private Real Estate Credit & Income Fund,Blackstone Holdings IV L.P. $6.82M,6817956,1,https://www.sec.gov/Archives/edgar/data/2049733/000121390026132515/0001213900-26-132515-index.htm,LOW
+2026-12-23T21:32:07+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $6.36M,6357000,,https://www.sec.gov/Archives/edgar/data/2137517/000196922326001305/0001969223-26-001305-index.htm,LOW
+2026-12-23T21:32:08+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $5.05M,5047238,,https://www.sec.gov/Archives/edgar/data/1730168/000192109426001368/0001921094-26-001368-index.htm,LOW
+2026-12-23T21:32:08+00:00,FORM_144,AVGO,Broadcom Inc.,proposed sale $9.75M,9754312,,https://www.sec.gov/Archives/edgar/data/1730168/000192109426001367/0001921094-26-001367-index.htm,LOW
+2026-12-23T21:32:09+00:00,FORM_144,DNTH,"DIANTHUS THERAPEUTICS OPCO, INC.",proposed sale $4.63M,4634382,,https://www.sec.gov/Archives/edgar/data/1690585/000195004726012637/0001950047-26-012637-index.htm,LOW
+2026-12-23T21:32:09+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $6K,5728,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001366/0001921094-26-001366-index.htm,LOW
