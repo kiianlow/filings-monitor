@@ -12105,3 +12105,10 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:07:17+00:00,STAKE_13G,,"Core Scientific, Inc./tx","Core Scientific, Inc./tx (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1839341/000159588826000180/0001595888-26-000180-index.htm,LOW
 2026-12-23T21:07:18+00:00,STAKE_13D,,"Ranger Energy Services, Inc.","Ranger Energy Services, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1699039/000149315226058138/0001493152-26-058138-index.htm,LOW
 2026-12-23T21:07:19+00:00,STAKE_13G,,"WOLFSPEED, INC.","WOLFSPEED, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/895419/000110465926140573/0001104659-26-140573-index.htm,LOW
+2026-12-23T21:11:59+00:00,FORM_144,CEVA,CEVA INC,proposed sale $306K,305700,,https://www.sec.gov/Archives/edgar/data/1957115/000197640826001069/0001976408-26-001069-index.htm,LOW
+2026-12-23T21:12:00+00:00,FORM_144,ELVN,"Enliven Therapeutics, Inc.",proposed sale $652K,652080,,https://www.sec.gov/Archives/edgar/data/1882764/000197415826000128/0001974158-26-000128-index.htm,LOW
+2026-12-23T21:12:00+00:00,FORM_144,AHR,"AMERICAN HEALTHCARE REIT, INC.",proposed sale $65K,64940,,https://www.sec.gov/Archives/edgar/data/1941750/000162828026081124/0001628280-26-081124-index.htm,LOW
+2026-12-23T21:12:01+00:00,FORM_144,RGEN,REPLIGEN CORP,proposed sale $1.18M,1184552,,https://www.sec.gov/Archives/edgar/data/1261506/000195917326008981/0001959173-26-008981-index.htm,LOW
+2026-12-23T21:12:01+00:00,FORM_144,AJG,Arthur J. Gallagher & Co.,proposed sale $3.49M,3493979,,https://www.sec.gov/Archives/edgar/data/1482241/000195917326008980/0001959173-26-008980-index.htm,LOW
+2026-12-23T21:12:02+00:00,FORM_144,CIFR,CIPHER DIGITAL INC.,proposed sale $149K,149075,,https://www.sec.gov/Archives/edgar/data/1819989/000195004726012630/0001950047-26-012630-index.htm,LOW
+2026-12-23T21:12:05+00:00,STAKE_13D,,Brookfield Corp Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2161815/000110465926140593/0001104659-26-140593-index.htm,LOW
