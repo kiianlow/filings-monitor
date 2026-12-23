@@ -12144,3 +12144,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:33:05+00:00,STAKE_13G,,High Tide Inc.,High Tide Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1847409/000094787126001128/0000947871-26-001128-index.htm,LOW
 2026-12-23T21:36:32+00:00,INSIDER_BUY,BTMD,biote Corp.,325 CAPITAL LLC $5.54M,5539818,853,https://www.sec.gov/Archives/edgar/data/1972759/000092189526003390/0000921895-26-003390-index.htm,LOW
 2026-12-23T21:36:33+00:00,INSIDER_BUY,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC $6.48M,6477384,36,https://www.sec.gov/Archives/edgar/data/1972759/000092189526003389/0000921895-26-003389-index.htm,LOW
+2026-12-23T21:41:56+00:00,FORM_144,ARTV,"ARTIVA BIOTHERAPEUTICS, INC.",proposed sale $23K,22721,,https://www.sec.gov/Archives/edgar/data/2046802/000195004726012639/0001950047-26-012639-index.htm,LOW
+2026-12-23T21:41:56+00:00,FORM_144,CRM,"SALESFORCE, INC.",proposed sale $70K,70279,,https://www.sec.gov/Archives/edgar/data/1988207/000195004726012638/0001950047-26-012638-index.htm,LOW
+2026-12-23T21:41:57+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $1.69M,1692514,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000018/0001496862-26-000018-index.htm,LOW
