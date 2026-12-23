@@ -12092,3 +12092,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T17:36:45+00:00,INSIDER_CLUSTER,ESOA,Energy Services of America CORP,REYNOLDS MARSHALL T $865K,865000,2,https://www.sec.gov/Archives/edgar/data/1357971/000110465926140490/0001104659-26-140490-index.htm,LOW
 2026-12-23T17:41:37+00:00,INSIDER_CLUSTER,ESOA,Energy Services of America CORP,REYNOLDS DOUGLAS V $101K,101001,5,https://www.sec.gov/Archives/edgar/data/1357971/000110465926140492/0001104659-26-140492-index.htm,LOW
 2026-12-23T17:41:39+00:00,FORM_144,SNDX,Syndax Pharmaceuticals Inc,proposed sale $286K,285608,,https://www.sec.gov/Archives/edgar/data/1495411/000194984626000748/0001949846-26-000748-index.htm,LOW
+2026-12-23T19:06:42+00:00,FORM_144,TMUS,"T-Mobile US, Inc.",proposed sale $7.97M,7965191,,https://www.sec.gov/Archives/edgar/data/1283699/000195917326008976/0001959173-26-008976-index.htm,LOW
