@@ -12152,3 +12152,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:51:37+00:00,FORM_144,QSI,Quantum-Si Inc,proposed sale $9K,9032,,https://www.sec.gov/Archives/edgar/data/1816431/000155773626000005/0001557736-26-000005-index.htm,LOW
 2026-12-23T21:56:33+00:00,INSIDER_CLUSTER,PMPEX,Primark Meketa Private Equity Investments Fund,Kearns Sean $178K,178205,1210,https://www.sec.gov/Archives/edgar/data/1816972/000121390026132562/0001213900-26-132562-index.htm,LOW
 2026-12-23T21:56:37+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $5.17M,5174000,,https://www.sec.gov/Archives/edgar/data/1568982/000196922326001306/0001969223-26-001306-index.htm,LOW
+2026-12-23T22:01:40+00:00,INSIDER_BUY,DKI,DarkIris Inc.,Hong Zhifang $504K,504000,28,https://www.sec.gov/Archives/edgar/data/2121347/000149315226058198/0001493152-26-058198-index.htm,LOW
+2026-12-23T22:01:49+00:00,FORM_144,AME,AMETEK INC/,proposed sale $679K,679200,,https://www.sec.gov/Archives/edgar/data/1893078/000192109426001369/0001921094-26-001369-index.htm,LOW
+2026-12-23T22:01:50+00:00,STAKE_13G,,Orca Capital AG,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052389/000149315226058199/0001493152-26-058199-index.htm,LOW
