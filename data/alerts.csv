@@ -12095,3 +12095,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T19:06:42+00:00,FORM_144,TMUS,"T-Mobile US, Inc.",proposed sale $7.97M,7965191,,https://www.sec.gov/Archives/edgar/data/1283699/000195917326008976/0001959173-26-008976-index.htm,LOW
 2026-12-23T19:11:41+00:00,FORM_144,AZO,AUTOZONE INC,proposed sale $1.44M,1443642,,https://www.sec.gov/Archives/edgar/data/1601813/000195917326008977/0001959173-26-008977-index.htm,LOW
 2026-12-23T19:11:42+00:00,STAKE_13G,,Coastlands Capital LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2068530/000110465926140521/0001104659-26-140521-index.htm,LOW
+2026-12-23T19:31:47+00:00,INSIDER_CLUSTER,RCT,RedCloud Holdings plc,Senn Nikolaus Beat $398K,398233,13,https://www.sec.gov/Archives/edgar/data/2070908/000149315226058093/0001493152-26-058093-index.htm,LOW
