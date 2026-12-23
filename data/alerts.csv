@@ -12142,3 +12142,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:32:09+00:00,FORM_144,MAX,"MediaAlpha, Inc.",proposed sale $6K,5728,,https://www.sec.gov/Archives/edgar/data/1829946/000192109426001366/0001921094-26-001366-index.htm,LOW
 2026-12-23T21:33:03+00:00,INSIDER_BUY,,Blackstone Private Real Estate Credit & Income Fund,Blackstone Private Multi-Asset Credit & Income Fund $6.82M,6817956,1,https://www.sec.gov/Archives/edgar/data/2149592/000121390026132534/0001213900-26-132534-index.htm,LOW
 2026-12-23T21:33:05+00:00,STAKE_13G,,High Tide Inc.,High Tide Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1847409/000094787126001128/0000947871-26-001128-index.htm,LOW
+2026-12-23T21:36:32+00:00,INSIDER_BUY,BTMD,biote Corp.,325 CAPITAL LLC $5.54M,5539818,853,https://www.sec.gov/Archives/edgar/data/1972759/000092189526003390/0000921895-26-003390-index.htm,LOW
+2026-12-23T21:36:33+00:00,INSIDER_BUY,APEI,AMERICAN PUBLIC EDUCATION INC,325 CAPITAL LLC $6.48M,6477384,36,https://www.sec.gov/Archives/edgar/data/1972759/000092189526003389/0000921895-26-003389-index.htm,LOW
