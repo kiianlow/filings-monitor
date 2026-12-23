@@ -12089,3 +12089,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T16:41:38+00:00,STAKE_13G,,Streeterville Capital LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1851416/000185141626000042/0001851416-26-000042-index.htm,LOW
 2026-12-23T16:46:32+00:00,INSIDER_CLUSTER,GAIA,"GAIA, INC","Carson, LLC $355K",354586,2,https://www.sec.gov/Archives/edgar/data/2165314/000216208226000010/0002162082-26-000010-index.htm,LOW
 2026-12-23T17:11:34+00:00,INSIDER_BUY,,BROOKFIELD REAL ESTATE INCOME TRUST INC.,Brookfield Corp Ltd. $37.91M,37906997,52,https://www.sec.gov/Archives/edgar/data/2161815/000119312526507945/0001193125-26-507945-index.htm,LOW
+2026-12-23T17:36:45+00:00,INSIDER_CLUSTER,ESOA,Energy Services of America CORP,REYNOLDS MARSHALL T $865K,865000,2,https://www.sec.gov/Archives/edgar/data/1357971/000110465926140490/0001104659-26-140490-index.htm,LOW
