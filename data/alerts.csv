@@ -12083,3 +12083,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T15:26:42+00:00,FORM_144,NUE,NUCOR CORP,proposed sale $4.19M,4190400,,https://www.sec.gov/Archives/edgar/data/1706490/000195917326008973/0001959173-26-008973-index.htm,LOW
 2026-12-23T15:26:42+00:00,FORM_144,ARR,"Armour Residential REIT, Inc.",proposed sale $117K,117029,,https://www.sec.gov/Archives/edgar/data/1428205/000194984626000747/0001949846-26-000747-index.htm,LOW
 2026-12-23T15:51:39+00:00,FORM_144,PRVA,"Privia Health Group, Inc.",proposed sale $303K,302994,,https://www.sec.gov/Archives/edgar/data/1858398/000195917326008974/0001959173-26-008974-index.htm,LOW
+2026-12-23T15:56:29+00:00,STAKE_13G,,"Clywedog Therapeutics Holdings, Inc.","Clywedog Therapeutics Holdings, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2094256/000175392626002497/0001753926-26-002497-index.htm,LOW
