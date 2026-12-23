@@ -12119,3 +12119,14 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T21:16:56+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $64K,63642,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000106/0000807249-26-000106-index.htm,LOW
 2026-12-23T21:16:56+00:00,STAKE_13G,,SHERWOOD NED L,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/902749/000121390026132486/0001213900-26-132486-index.htm,LOW
 2026-12-23T21:16:57+00:00,STAKE_13D,,XIAO Yanbing,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2168244/000192998026000669/0001929980-26-000669-index.htm,LOW
+2026-12-23T21:21:41+00:00,FORM_144,LGND,LIGAND PHARMACEUTICALS INCORPORATED,proposed sale $2.93M,2932200,,https://www.sec.gov/Archives/edgar/data/1950232/000195004726012635/0001950047-26-012635-index.htm,LOW
+2026-12-23T21:21:41+00:00,FORM_144,NAVN,NAVAN INC,proposed sale $1.46M,1463670,,https://www.sec.gov/Archives/edgar/data/1853730/000195004726012634/0001950047-26-012634-index.htm,LOW
+2026-12-23T21:21:42+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $967K,967199,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001363/0001921094-26-001363-index.htm,LOW
+2026-12-23T21:21:42+00:00,FORM_144,ZIP,"ZIPRECRUITER, INC.",proposed sale $77K,77025,,https://www.sec.gov/Archives/edgar/data/1859442/000195004726012633/0001950047-26-012633-index.htm,LOW
+2026-12-23T21:21:43+00:00,FORM_144,VRT,Vertiv Holdings Co,proposed sale $19.55M,19550360,,https://www.sec.gov/Archives/edgar/data/1843242/000195004726012632/0001950047-26-012632-index.htm,LOW
+2026-12-23T21:21:43+00:00,FORM_144,NN,NextNav Inc.,proposed sale $27K,26584,,https://www.sec.gov/Archives/edgar/data/1865631/000195004726012631/0001950047-26-012631-index.htm,LOW
+2026-12-23T21:21:44+00:00,FORM_144,SOFI,"SoFi Technologies, Inc.",proposed sale $388K,388232,,https://www.sec.gov/Archives/edgar/data/2032458/000196858226001302/0001968582-26-001302-index.htm,LOW
+2026-12-23T21:21:44+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $235K,235150,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008983/0001959173-26-008983-index.htm,LOW
+2026-12-23T21:21:45+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $3K,2517,,https://www.sec.gov/Archives/edgar/data/2137517/000196922326001304/0001969223-26-001304-index.htm,LOW
+2026-12-23T21:21:45+00:00,FORM_144,PSFE,Paysafe Ltd,proposed sale $48K,47716,,https://www.sec.gov/Archives/edgar/data/1968537/000195917326008982/0001959173-26-008982-index.htm,LOW
+2026-12-23T21:21:46+00:00,STAKE_13G,,Danaos Corp,Danaos Corp (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1369241/000121390026132492/0001213900-26-132492-index.htm,LOW
