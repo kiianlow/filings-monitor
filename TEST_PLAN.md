@@ -31,9 +31,9 @@ One test reads a real repo file on purpose: the earnings watchlist is checked ag
 | `test_modules.py` | 91 | congress (row parsing on real filing layouts, page breaks, same-day trades, option tags, stocks and options only, famous members at any size, others from $250,001, only qualifying lines shown, retries, alert cap, year rollover, trade log upgrade), Trump (ticker resolution, OCR rows, aggregation, discovery fallback) |
 | `test_outcomes.py` | 65 | event outcomes: tracked Forex Factory titles, calendar cache and refresh, a moved release, every message's exact text (CPI, PPI, jobs, Fed), reaction labels at the thresholds, waiting for BLS and for Yahoo, give-up after 3 hours, once per release and per month, late note, BLS reference month and keys, the Fed statement and feed (including the 9 Dec 2026 page's encoding); earnings results: exact text, after hours, pre-market, weekend and unknown-time reports, Beat/Miss/In line, waiting and giving up, the daily read, the run budget, privacy (logs, state, outbox, sealed cache re-sealed every run) |
 | `test_digests.py` | 22 | earnings and events: week selection, send once per week, `--force`, failure announced once, incomplete data, time zones, a blank line between days |
-| `test_repo.py` | 37 | the rules in the README: workflow pins, timeouts, commit steps that cannot fail a job, branch name passed through env, halts removed with its history kept, separate concurrency groups, pinned dependencies (yfinance only for outcomes), no credentials in the repo, the status contract, one writer per state file, the outcomes workflow |
+| `test_repo.py` | 53 | the rules in the README: workflow pins, every Action pinned to a commit, the heartbeat's cron run standing down after a clock run (its shell step runs against a fake `gh`), timeouts, commit steps that cannot fail a job, branch name passed through env, halts removed with its history kept, separate concurrency groups, pinned dependencies (yfinance only for outcomes), no credentials in the repo, the status contract, one writer per state file, the outcomes workflow |
 
-Total: 404.
+Total: 420.
 
 ## Results, 18 Nov 2026
 

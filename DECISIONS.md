@@ -111,6 +111,7 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 - **Chosen:** kept in the owner's local `audit/` folder. **Status:** Permanent.
 
 ### D22. How changes reach the repo
+- **SUPERSEDED 23 Dec 2026 by D38:** the repo is kiianlow's own now and the fork is deleted. Until then:
 - `gh` on the owner's Mac is **kiianlow** (read-only here). Branches go to the fork `kiianlow/filings-monitor` (Actions off), pull requests to `kiianwanted-byte/filings-monitor`; merges need the owner's account. Commits use the GitHub no-reply address. The owner has "Keep my email addresses private" on.
 - **Status:** Permanent until the owner changes access.
 
@@ -118,10 +119,10 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 - **Problem:** the Senate site refuses GitHub's servers. **Status:** Permanent unless a free reachable source appears.
 
 ### D24. Kick token without expiry
-- **Problem:** an expiring token adds a yearly chore that stops halts if missed. **Status:** Owner (decided 18 Nov 2026: keep non-expiring).
+- **Problem:** an expiring token adds a yearly chore that stops halts if missed. **Status:** Owner (decided 18 Nov 2026: keep non-expiring). Remade by kiianlow on 23 Dec 2026 with the repo move, because the old token belonged to kiianwanted-byte.
 
 ### D25. "OPTIONS KICK FAILED" warning left as it is
-- **Problem:** it lives in the OPTIONS bot's block of the shared `Kick.gs`, which must stay byte-identical (parity test). **Status:** Review only together with the OPTIONS bot.
+- **Problem:** it lives in the OPTIONS bot's block of the shared `Kick.gs`, which must stay byte-identical (parity test). **Status:** Done 23 Dec 2026: it says STOCKS KICK FAILED, changed together with STOCKS SCOUT (Kiian, 22 Dec 2026).
 
 ---
 
@@ -196,3 +197,22 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - **Details (Claude):** a report with no time (Yahoo writes 00:00) belongs to the session in which its EPS first shows. A weekend report is sent on Monday with Monday's pre-market move. No EPS 18 hours after the report (weekends excepted): given up quietly, since Yahoo's future dates can be estimates.
 - **Status:** Owner.
 
+---
+
+## The repo move of 23 Dec 2026
+
+### D38. The repo lives under kiianlow (Kiian)
+- **Problem:** two of his bots sat on a second GitHub account, so every change went through a fork and a second login.
+- **Chosen:** GitHub's transfer, which keeps history, secrets and redirects. Branches are made in this repo. The repo stays public (a private one would need about five times the free Actions minutes).
+- **Status:** Owner. Never create a repo or fork at the old address: it ends the redirects.
+
+### D39. Trump and the heartbeat start from the clock (Kiian asked, method Claude)
+- **Problem:** both ran from GitHub's cron only, and that cron drifts by hours.
+- **Chosen:** `Kick.gs` starts `trump.yml` once per Singapore day from 10:00 and `heartbeat.yml` once per 6-hour slot (00, 06, 12, 18 UTC). The crons stay as the backup. Trump remembers what it sent, so a second run is harmless. The heartbeat keeps no memory, so its cron run first asks GitHub whether a clock run went green in the last 6 h 5 min and then stands down. If GitHub cannot say, it runs.
+- **Trade-off:** if the clock dies right after a run, the first cron heartbeat stands down and the next one, 6 hours later, runs.
+- **Status:** Permanent.
+
+### D40. GitHub Actions pinned to commits (Kiian, 2 Dec 2026)
+- **Chosen:** the commits the v4 and v5 tags pointed to on 23 Dec 2026 (checkout v4.4.0, setup-python v5.6.0), so nothing about the runs changed. A test refuses a bare tag.
+- **Trade-off:** fixes no longer arrive by themselves. Move the pin on purpose, and run Diagnostics after.
+- **Status:** Owner.

@@ -39,8 +39,8 @@ None is approved or open. Raise one only if Kiian asks (his rule of 16 Dec 2026:
 
 1. **Alert-value analysis**: price move 1 day / 1 week / 1 month after each alert type, from `data/*.csv` and `data/halts.csv`. Needs a free price source. Medium effort. Depends on: a few months of data.
 2. **Congress options detail**: strike and expiry from the filer's description line, shown on the card. Medium effort, parser change: replay real PTRs (see `tests/test_modules.py` fixtures) before shipping.
-3. **Pin GitHub Actions to commit SHAs** (security finding S10, low). Small. Only if the owner agrees; his rule keeps v4/v5.
-4. **Bump `actions/checkout` / `setup-python`** when GitHub stops forcing Node 24 on v4/v5, or if the owner lifts the version rule. Small; run Diagnostics after.
+3. Pin GitHub Actions to commit SHAs (security finding S10): done 23 Dec 2026 (D40).
+4. **Bump `actions/checkout` / `setup-python`** (move the pinned commit) when GitHub stops forcing Node 24 on v4/v5, or if the owner lifts the version rule. Small; run Diagnostics after.
 5. **Remove `box()` / `BOX_WIDTH`** once `fmtest` is no longer wanted (it is the only user). Small.
 
 ## 4. Owner decisions (all settled)
@@ -50,9 +50,9 @@ None is approved or open. Raise one only if Kiian asks (his rule of 16 Dec 2026:
 | Cluster floor | $250,000 (owner will change it himself) |
 | Widen stake alerts | no |
 | Finnhub key (market cap floor, earnings fallback) | settled: no key (Kiian, 2 Dec 2026) |
-| Pin actions to SHAs | settled: yes, done during the repo move to kiianlow (Kiian, 2 Dec 2026). Kiian plans the move for the weekend of 19-20 Dec 2026, possibly with the Apps Script project too |
-| Remove `kiianlow` as collaborator on `csp-scanner`; delete the fork `kiianlow/filings-monitor` | settled: both go away with the repo move (the fork must be deleted before a transfer to kiianlow) |
+| Pin actions to SHAs | settled: yes (Kiian, 2 Dec 2026), done 23 Dec 2026 with the repo move |
+| Remove `kiianlow` as collaborator on `csp-scanner`; delete the fork `kiianlow/filings-monitor` | settled: the fork was deleted and both repos moved to kiianlow on 23 Dec 2026 |
 
 ## 5. Not possible / decided
 
-Senate trades (blocked site), kick token expiry (owner: never expires), "OPTIONS KICK FAILED" restyle (inside the OPTIONS bot's protected block). See `DECISIONS.md`.
+Senate trades (blocked site), kick token expiry (owner: never expires). See `DECISIONS.md`.

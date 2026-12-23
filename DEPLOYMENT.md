@@ -26,7 +26,7 @@ The Python side first, then Apps Script. `Kick.gs` starts `outcomes.yml`, which 
 8. Run `checkTriggers` (both triggers, once each), `testKick` (`monitor.yml -> 204`, `outcomes.yml -> 204`) and `testStatusJson` (six rows, the first named OUTCOMES, none stale).
 9. Builds HQ: map SCOUT CONGRESS to the OUTCOMES row instead of HALTS (done with the Builds HQ release after DROPS).
 
-Rollback copies of the Apps Script files as they were live before this upgrade (`Kick.gs` of 16 Dec, `Status.gs` of 22 Nov): `~/congress-upgrade/apps-script/live-16dec/`, and the CONGRESS folder on Drive.
+Rollback copies of the Apps Script files as they were live before this upgrade (`Kick.gs` of 16 Dec, `Status.gs` of 22 Nov): the CONGRESS folder on Drive, `apps-script`. The copies as live from 16 to 23 Dec 2026 are there too, marked LIVE 16 Dec 2026: after the repo move they need the new owner (`kiianlow`) in `KICK_REPO`, `CSP_REPO` and `GH_USER` before they work.
 
 ## Before deploying anything
 
@@ -57,11 +57,11 @@ Never upload or edit anything under `state/` or `data/`.
 
 ## Deploying Apps Script changes
 
-The Apps Script project is shared with the options scanner (`Kick.gs` starts its jobs too) and with SNKRS, TCG and CSP (they report to `Status.gs`). Rules:
+The Apps Script project is shared with the options scanner (`Kick.gs` starts its jobs too) and with SNKRS, TCG and STOCKS SCOUT (they report to `Status.gs`). Rules:
 
 1. Paste whole files. Select all in the editor, paste, save. Copy the file from TextEdit (or, from a terminal, `LANG=en_US.UTF-8 pbcopy < file`): a copy that is not UTF-8 turns characters like `·` into `¬∑`. Never type code into the editor: it inserts its own characters. If someone is helping, have them check the saved file against the source afterwards.
 2. **Never run anything named `setup` or `deleteTriggers`.** The current `Setup.gs` no longer has them. `checkTriggers` is the safe way to look.
-3. After changing `Status.gs`: **Deploy > Manage deployments > pencil > Version: New version > Deploy**. Never **New deployment**: it changes the web address, and SNKRS, TCG and CSP keep reporting to the old one and all go stale with no error.
+3. After changing `Status.gs`: **Deploy > Manage deployments > pencil > Version: New version > Deploy**. Never **New deployment**: it changes the web address, and SNKRS, TCG and STOCKS keep reporting to the old one and all go stale with no error.
    Any new `Status.gs` must keep the JSON mode (see "Status.gs JSON mode" below). Without it, each Builds HQ call gets the plain link's behaviour and posts a SCOUT STATUS card, up to one every 5 minutes per Builds HQ server, and its four SCOUT dots show "Can't check". If the JSON mode has to go, ask the owner to set `SCOUT_STATUS_JSON` to `0` on Builds HQ first.
 4. Deploy the Python side first when both change. `Kick.gs` starts the Monday digests, and only the current `earnings.py` and `events.py` refuse to send a digest twice.
 
@@ -69,16 +69,16 @@ The Apps Script project is shared with the options scanner (`Kick.gs` starts its
 
 1. Run `checkTriggers`. The log must say `kickFilings` and `scoutStatusDaily` are both present, once each.
 2. Run `testKick`. Both lines (`monitor.yml`, `outcomes.yml`) must say `204`.
-3. Run `testKickExtras`. `congress.yml -> 204`.
+3. Run `testKickExtras`. `congress.yml -> 204`, and it shows when `trump.yml` and `heartbeat.yml` were last started by the clock.
 4. Run `testKickCsp`. Both lines `204`. (Outside their windows the options jobs exit without sending.)
-5. Open the STATUS CHECK link: the message in SCOUT, no longer pinned since 23 Nov 2026, so search the channel for it. A card arrives with `WARNINGS` in the chat list and six rows: OUTCOMES (HALTS until 16 Dec 2026), SNKRS, TCG, FILINGS, CSP, KICK.
+5. Open the STATUS CHECK link: the message in SCOUT, no longer pinned since 23 Nov 2026, so search the channel for it. A card arrives with `WARNINGS` in the chat list and six rows: OUTCOMES (HALTS until 16 Dec 2026), SNKRS, TCG, FILINGS, STOCKS (CSP until 23 Dec 2026), KICK.
 6. Run `testStatusJson`. It prints the same six rows as JSON and posts nothing. This is the mode Builds HQ reads.
 
 ## Status.gs JSON mode (Builds HQ)
 
 Since 22 Nov 2026. The status link with `&format=json` added answers the six rows as JSON (the first row is OUTCOMES since 16 Dec 2026, HALTS before): `name`, `stale`, `error`, `age_ms`, `limit_hours` and `detail` (the advice, only when stale). It posts nothing to SCOUT. The key check comes first, as for the card. The plain link still posts the card, and the daily card and stamp mode are unchanged.
 
-Kiian's private Builds HQ site calls only this mode: when one of its pages is open, or when his iPhone widget refreshes, at most once a minute per Builds HQ server. After a failed call it waits 5 minutes (20 seconds when a newly started server got no answer at all). It shows a green or red dot for SCOUT SNKRS (SNKRS row), SCOUT TCG (TCG), SCOUT OPTIONS (CSP) and SCOUT CONGRESS (HALTS, FILINGS and KICK, red if any of the three is). With the 16 Dec 2026 upgrade HALTS becomes OUTCOMES. The OUTCOMES row's `limit_hours` is 3, but it counts only weekday 06:00-20:00 New York time: Builds HQ must use the `stale` field, not compare `age_ms` with the limit, or the dot goes red every night. The link lives only in Builds HQ's `SCOUT_STATUS_URL` setting on Vercel, never in this repo. Rollback copy of the 18 Nov file: Drive, CONGRESS folder.
+Kiian's private Builds HQ site calls only this mode: when one of its pages is open, or when his iPhone widget refreshes, at most once a minute per Builds HQ server. After a failed call it waits 5 minutes (20 seconds when a newly started server got no answer at all). It shows a green or red dot for SCOUT SNKRS (SNKRS row), SCOUT TCG (TCG), STOCKS SCOUT (STOCKS, CSP until 23 Dec 2026) and SCOUT CONGRESS (HALTS, FILINGS and KICK, red if any of the three is). With the 16 Dec 2026 upgrade HALTS becomes OUTCOMES. The OUTCOMES row's `limit_hours` is 3, but it counts only weekday 06:00-20:00 New York time: Builds HQ must use the `stale` field, not compare `age_ms` with the limit, or the dot goes red every night. The link lives only in Builds HQ's `SCOUT_STATUS_URL` setting on Vercel, never in this repo. Rollback copy of the 18 Nov file: Drive, CONGRESS folder.
 
 ## Rolling back
 
@@ -97,8 +97,8 @@ Kiian's private Builds HQ site calls only this mode: when one of its pages is op
 | `SEC_USER_AGENT` | GitHub secret | change it |
 | `MY_TICKERS` | GitHub secret (private list, not a credential) | edit the secret. The sealed earnings cache in `state/` resets itself: an earnings result already sent that day may come again |
 | `BLS_API_KEY` | GitHub secret, optional | register again at BLS and replace it |
-| `GH_DISPATCH_TOKEN` | Apps Script Script Property | make a new fine-grained token with Actions read and write on `filings-monitor` and `csp-scanner`, replace the property, run `testKick` and `testKickCsp` |
-| `STATUS_KEY` | Apps Script Script Property, the status link (the SCOUT message and Builds HQ's `SCOUT_STATUS_URL`), and the SNKRS, TCG and CSP configs | change all of them together, or those bots go stale and Builds HQ's SCOUT dots show "Can't check". If the link is lost, run `showCspSecrets`: it logs the key and the web app address |
+| `GH_DISPATCH_TOKEN` | Apps Script Script Property | as kiianlow, make a new fine-grained token with Actions read and write on `filings-monitor` and `csp-scanner`, replace the property, run `testKick` and `testKickCsp` |
+| `STATUS_KEY` | Apps Script Script Property, the status link (the SCOUT message and Builds HQ's `SCOUT_STATUS_URL`), and the SNKRS, TCG and STOCKS SCOUT configs | change all of them together, or those bots go stale and Builds HQ's SCOUT dots show "Can't check". If the link is lost, run `showCspSecrets`: it logs the key and the web app address |
 
 ## Recovery
 

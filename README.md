@@ -28,7 +28,7 @@ Trading halts were removed on 16 Dec 2026 (Kiian found them no help). `data/halt
 ```
 Apps Script "Filings monitor"                GitHub Actions (this repo)
   Kick.gs    every 5 min  ── dispatch ──►    monitor.yml, outcomes.yml, congress.yml,
-  Status.gs  daily + status link + JSON        earnings.yml, events.yml
+  Status.gs  daily + status link + JSON        earnings.yml, events.yml, trump.yml, heartbeat.yml
         │                                    cron backups on every workflow
         │ reads state/*.json                 each run commits state/ and data/ back
         ▼                                            │
@@ -125,7 +125,7 @@ Each module has a `test` mode that prints what it can reach and what it would do
 
 ## Tests
 
-`python -m pytest` runs 404 tests in about a second. They use a temporary folder for state, a fake Telegram, and block the network. The **Tests** workflow runs them, plus `pyflakes`, whenever code changes. See `TEST_PLAN.md`.
+`python -m pytest` runs 420 tests in about a second. They use a temporary folder for state, a fake Telegram, and block the network. The **Tests** workflow runs them, plus `pyflakes`, whenever code changes. See `TEST_PLAN.md`.
 
 ## Rules that must not be broken
 
@@ -136,7 +136,7 @@ Each of these has taken the live bot down at least once. `tests/test_repo.py` ch
 3. A failed state commit never fails a job (`continue-on-error`, retries, `exit 0`).
 4. No guessing. An unknown ticker stays blank; a parse failure is reported, not papered over.
 5. Code commits never touch `state/` or `data/`.
-6. `ubuntu-24.04`, Python 3.11 and the workflow file names stay as they are. `Kick.gs` starts workflows by file name.
+6. `ubuntu-24.04`, Python 3.11 and the workflow file names stay as they are. `Kick.gs` starts workflows by file name. GitHub Actions are pinned to a commit.
 7. `outcomes.py` keeps writing `last_ok` to `state/outcomes_state.json` and `monitor.py` keeps writing ISO timestamps to `state/health.json`. `Status.gs` reads both.
 8. Every message keeps the `CONGRESS` header and the bank emoji, and buzzes. Cards keep their plaintext block. The short messages have none, by choice.
 9. The heartbeat stays silent when healthy.

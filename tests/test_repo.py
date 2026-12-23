@@ -3,7 +3,11 @@ Guards for the rules that have each broken the live bot at least once.
 These read the repo's own files; they do not run anything.
 """
 
+import os
 import re
+import subprocess
+import textwrap
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -23,7 +27,8 @@ def wf(name):
 
 def test_the_workflow_files_kick_gs_starts_still_exist():
     """Kick.gs dispatches these by file name. A rename makes every kick 404."""
-    for name in ("monitor.yml", "outcomes.yml", "congress.yml", "earnings.yml", "events.yml"):
+    for name in ("monitor.yml", "outcomes.yml", "congress.yml", "earnings.yml",
+                 "events.yml", "trump.yml", "heartbeat.yml"):
         assert (ROOT / ".github" / "workflows" / name).exists(), name
         assert "workflow_dispatch:" in wf(name), name
 
@@ -52,6 +57,60 @@ def test_a_state_commit_can_never_fail_a_job(name):
 def test_each_workflow_has_its_own_concurrency_group():
     groups = [re.search(r"group: (\S+)", wf(n)).group(1) for n in STATE_WRITERS]
     assert len(set(groups)) == len(groups)
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
+def test_every_action_is_pinned_to_a_commit(path):
+    """23 Dec 2026: a tag can be moved to other code, a commit cannot."""
+    uses = re.findall(r"uses: (.+)", path.read_text())
+    assert uses
+    for line in uses:
+        assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+", line), line
+
+
+def _stand_down(tmp_path, reply, code=0):
+    """Run the heartbeat's first step with a fake gh. Returns its output and
+    the arguments gh was given."""
+    text = wf("heartbeat.yml")
+    step = text[text.index("- name: Stand down"):text.index("- name: Checkout")]
+    script = textwrap.dedent(step[step.index("run: |\n") + len("run: |\n"):])
+    fake = tmp_path / "gh"
+    fake.write_text(f'#!/bin/bash\necho "$@" > {tmp_path}/args\n'
+                    f"echo '{reply}'\nexit {code}\n")
+    fake.chmod(0o755)
+    out = tmp_path / "out"
+    out.write_text("")
+    subprocess.run(["bash", "-e", "-c", script], check=True, env={
+        "PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(out),
+        "GITHUB_REPOSITORY": "o/r"})
+    return out.read_text(), (tmp_path / "args").read_text()
+
+
+def test_the_heartbeat_cron_stands_down_after_a_clock_run(tmp_path):
+    """23 Dec 2026: Kick.gs starts the heartbeat too. Without this, a real
+    problem is reported twice in every 6-hour slot."""
+    out, args = _stand_down(tmp_path, "1")
+    assert out == "ran=yes\n"
+    assert "actions/workflows/heartbeat.yml/runs" in args
+    assert "event=workflow_dispatch" in args and "status=success" in args
+    since = datetime.strptime(re.search(r"created=%3E%3D(\S+?)&", args + "&").group(1),
+                              "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    age = datetime.now(timezone.utc) - since
+    assert timedelta(hours=6) < age < timedelta(hours=6, minutes=10)
+
+
+@pytest.mark.parametrize("reply,code", [("0", 0), ("", 1), ("", 0), ("oops", 0), ("0", 1)])
+def test_the_heartbeat_cron_runs_when_the_clock_did_not_or_nobody_can_say(tmp_path, reply, code):
+    assert _stand_down(tmp_path, reply, code)[0] == ""
+
+
+def test_only_a_cron_heartbeat_can_stand_down():
+    text = wf("heartbeat.yml")
+    assert "actions: read" in text
+    assert "if: github.event_name == 'schedule'" in text
+    steps = text[text.index("- name: Checkout"):]
+    assert steps.count("- name: ") == 4
+    assert steps.count("if: steps.clock.outputs.ran != 'yes'") == 4
 
 
 def test_heartbeat_workflow_cannot_write_to_the_repo():
@@ -206,6 +265,6 @@ def test_state_writers_check_out_the_branch_tip_and_never_leave_a_rebase(name):
     """A queued run must start from the newest state, not the state that was
     current when it was queued, or it repeats the previous run's alerts."""
     text = wf(name)
-    co = text.index("actions/checkout@v4")
+    co = text.index("actions/checkout@")
     assert "ref: ${{ github.ref_name }}" in text[co:co + 500], name
     assert "git rebase --abort 2>/dev/null || true" in text, name

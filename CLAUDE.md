@@ -13,8 +13,9 @@ Owner: not a developer. He deploys by merging pull requests on GitHub and by pas
 ```
 Apps Script "Filings monitor" (Google)          GitHub Actions (this repo, public)
   Kick.gs   every 5 min ── workflow_dispatch ──►  monitor.yml (always), outcomes.yml (06:00-20:00 New York,
-            also kicks congress.yml every 30 min,   weekdays), congress.yml, earnings.yml / events.yml (Mon 07:00 SGT)
-            the Monday digests, and csp-scanner     every workflow also has a cron as a backup
+            also kicks congress.yml every 30 min,   weekdays), congress.yml, earnings.yml / events.yml (Mon 07:00 SGT),
+            the Monday digests, trump, the          trump.yml (daily 10:00 SGT), heartbeat.yml (every 6 h);
+            heartbeat, and csp-scanner              every workflow also has a cron as a backup
   Status.gs SCOUT STATUS card (status link,       each run commits state/*.json and data/*.csv to main
             daily 09:00 if stale) + stamp endpoint + JSON mode for Builds HQ
         ▲ reads state/*.json from this repo                 │
@@ -23,7 +24,7 @@ Apps Script "Filings monitor" (Google)          GitHub Actions (this repo, publi
 
 - **The repository is the database.** `state/` = JSON (seen lists, queues, health stamps, caches, outboxes). `data/` = CSV history. Each workflow commits only its own files (one writer per file).
 - **GitHub cron drifts 5 to 60+ minutes**, so the Apps Script clock (`Kick.gs`) starts workflows on time; crons stay as backup.
-- The Apps Script code is **not in this repo** (`Config.gs` holds the private chat id). Live project: "Filings monitor" in the kiianwanted Google account. Newest copies (16 Dec 2026): owner's local folder `~/congress-upgrade/apps-script/`: `new/` to paste, `live-16dec/` as live before this upgrade, Node tests in `tests/`. Older audit copies: `~/Desktop/Claude Audits/CONGRESS/apps-script/`.
+- The Apps Script code is **not in this repo** (`Config.gs` holds the private chat id). Live project: "Filings monitor" in the kiianwanted Google account. The live copies are in Google Drive, Claude Builds, CONGRESS folder, `apps-script`: the two files marked LIVE with the newest date (23 Dec 2026), the 16 Dec 2026 copies as the rollback, and the Node simulation `sim.js`. Nothing about them is only on a Mac any more. The project itself stays in the kiianwanted Google account.
 
 ## Stack
 
@@ -40,7 +41,7 @@ Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesse
 | `trump.py` | OGE Form 278-T PDFs found via open-cabinet.org, downloaded only from `*.oge.gov`, OCR; `data/trump_trades.csv` |
 | `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback if a key is set) |
 | `events.py` | Monday digest: high-impact US economic events in Singapore time (Forex Factory JSON) |
-| `tests/` | 404 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
+| `tests/` | 420 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
 | `.github/workflows/` | monitor, outcomes, congress, trump, earnings, events, heartbeat, diagnostics, tests |
 
 ## Data (repo-as-database)
@@ -82,15 +83,16 @@ Fear & Greed, event outcomes and earnings results use `monitor.short_message()` 
 ```bash
 pip install -r requirements.txt -r requirements-dev.txt
 pip install -r requirements-outcomes.txt  # only for dry runs of outcomes.py
-python -m pytest -q                      # 404 tests, ~1 s, no network
+python -m pytest -q                      # 420 tests, ~1 s, no network
 python -m pyflakes *.py tests/*.py       # prints nothing when clean
 ```
-Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block wrapping; `rows_of()` gives block lines. For a threshold or parser change, replay the committed CSVs (or real filings) old vs new before shipping. The Tests workflow runs pytest + pyflakes on every pull request. Apps Script: `cd ~/congress-upgrade/apps-script && node --test tests/*.test.js` (153 tests, 16 Dec 2026: options parity against the 16 Dec file, Status.gs changed only in its first row, a simulated winter and summer week of kicks).
+Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block wrapping; `rows_of()` gives block lines. For a threshold or parser change, replay the committed CSVs (or real filings) old vs new before shipping. The Tests workflow runs pytest + pyflakes on every pull request. Apps Script: `sim.js` in the Drive folder above runs with plain Node and compares a new `Kick.gs` and `Status.gs` with the live ones over a simulated week of 5-minute ticks (9 checks, 23 Dec 2026).
 
 ## Deployment
 
-- Python: pull request → green **Tests** → merge. The `gh` login on the owner's Mac is **kiianlow** (read-only here): push a branch to the fork `kiianlow/filings-monitor` (its Actions are off) and open a PR. Merging needs the owner's account (kiianwanted-byte), e.g. the desktop app's browser pane when he has signed in there and asked you to merge.
-- Apps Script: owner pastes whole files (put one on his clipboard with `LANG=en_US.UTF-8 pbcopy < file`, then verify the saved copy by fingerprint). After any `Status.gs` change: Deploy > Manage deployments > pencil > **New version**. Never "New deployment" (new URL, SNKRS/TCG/CSP go stale silently). Never type code into the Apps Script editor (it auto-inserts characters). Then run `testStatusJson` (prints the JSON mode, posts nothing). Every new `Status.gs` keeps the JSON mode: Builds HQ reads it (`DEPLOYMENT.md`, "Status.gs JSON mode").
+- The repo is `kiianlow/filings-monitor` since 23 Dec 2026 (it was under kiianwanted-byte, and the old fork is deleted). Never create a repo or fork named filings-monitor under kiianwanted-byte: it kills GitHub's redirect.
+- Python: branch in this repo → tests and pyflakes pass → merge to `main`, with the owner's go-ahead. `main` moves every few minutes with state commits, so fetch right before merging. A pull request also runs **Tests**; so does a push of code to `main`.
+- Apps Script: owner pastes whole files (put one on his clipboard with `LANG=en_US.UTF-8 pbcopy < file`, then verify the saved copy by fingerprint). After any `Status.gs` change: Deploy > Manage deployments > pencil > **New version**. Never "New deployment" (new URL, SNKRS/TCG/STOCKS go stale silently). Never type code into the Apps Script editor (it auto-inserts characters). Then run `testStatusJson` (prints the JSON mode, posts nothing). Every new `Status.gs` keeps the JSON mode: Builds HQ reads it (`DEPLOYMENT.md`, "Status.gs JSON mode").
 - After a Python deploy: watch the next Filings Monitor run; run **Diagnostics** and **Filings Heartbeat** by hand. After the 16 Dec 2026 upgrade also run **Event Outcomes** once by hand: it creates `state/outcomes_state.json`, which the OUTCOMES row of Status.gs reads.
 - Full procedure, checks and rollback: `DEPLOYMENT.md`.
 
@@ -99,24 +101,19 @@ Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block
 1. Free only; the repo stays **public** (Actions minutes). No paid APIs.
 2. One writer per state/data file; separate concurrency groups; checkout uses `ref: ${{ github.ref_name }}` so a queued run starts from the newest state.
 3. A failed state commit never fails a job (`continue-on-error`, rebase retries, `exit 0`).
-4. Keep `ubuntu-24.04`, Python 3.11, `actions/checkout@v4`, `actions/setup-python@v5`, and the workflow **file names** (Kick.gs dispatches by name).
+4. Keep `ubuntu-24.04`, Python 3.11, and the workflow **file names** (Kick.gs dispatches by name). GitHub Actions are pinned to a commit SHA with the version in a comment (checkout v4.4.0, setup-python v5.6.0; owner's choice, done 23 Dec 2026). A test refuses a bare tag.
 5. Status contract: `outcomes.py` writes `last_ok` to `state/outcomes_state.json` (the OUTCOMES row, which replaced HALTS on 16 Dec 2026), `monitor.py` writes ISO stamps to `state/health.json`; `Status.gs` reads both. Builds HQ reads the OUTCOMES, FILINGS and KICK rows for SCOUT CONGRESS.
-6. Heartbeat silent when healthy; a red heartbeat run means Telegram refused the bot (that red run is what emails the owner).
+6. `heartbeat.yml` on its cron stands down when a clock run went green in the last 6 h 5 min, so a problem is reported once per slot. Kick.gs must start it before :17 (it does, at :00). Heartbeat silent when healthy; a red heartbeat run means Telegram refused the bot (that red run is what emails the owner).
 7. Every message keeps the CONGRESS header and 🏛️ tag, and buzzes (`disable_notification: false`). Every card keeps its plaintext block. The short messages (Fear & Greed, event outcomes, earnings results) have no block, by Kiian's choice (16 Dec 2026).
 8. No token or key in code, docs or logs (`scrub()` redacts log lines). The chat id is private too.
-9. `Kick.gs` is shared with the OPTIONS bot (`csp-scanner`, now STOCKS SCOUT): its CSP block must stay byte-identical to the one Kiian pasted on 16 Dec 2026 (`live-16dec/Kick.gs`, the brief kicked at 07:30 Singapore; parity test).
+9. `Kick.gs` is shared with STOCKS SCOUT (`csp-scanner`, once the OPTIONS bot): change its CSP block only together with that bot. On 23 Dec 2026 only two things in it changed: the repo owner, and the warning title (STOCKS KICK FAILED, was OPTIONS).
 10. Never run or recreate the removed `setup()` / `deleteTriggers()`; use `checkTriggers` / `repairTriggers`.
 11. Audit reports (incl. a security report) stay out of this public repo; they are in the owner's local `audit/` folder.
 12. `MY_TICKERS` (Kiian's holdings and watchlist) never appears in code, tests, docs, commits, logs or state in the clear. A `MY_TICKERS`-only alert leaves the same public trace as a name nobody follows, never uses the outbox and logs no send attempt. The filings monitor stores nothing about those stocks. The earnings cache in `outcomes_state.json` is sealed (`monitor.seal`). Tests use made-up tickers. Keep tickers from his list out of comments and docs too.
 
-## Open items (16 Dec 2026)
+## Open items (23 Dec 2026)
 
-| Item | Owner | When |
-|---|---|---|
-| Go live: merge the `congress-upgrade` pull request, add the `MY_TICKERS` secret, paste `Kick.gs` and `Status.gs` (Status.gs as a New version), run Event Outcomes once (`DEPLOYMENT.md`) | Kiian | when he says ship it |
-| Builds HQ: map SCOUT CONGRESS to the OUTCOMES row instead of HALTS, and use each row's `stale` field | Claude, with the Builds HQ ship after DROPS | same release |
-| First live check from GitHub's runners: BLS API, Fed feed, Yahoo (yfinance), Nasdaq quote and list, Wikipedia. Run Diagnostics after the merge | Claude or Kiian | the day of the merge |
-| Optional `BLS_API_KEY` (free, about 2 minutes to register) | Kiian | any time |
+None for this repo. Settled: the 16 Dec 2026 upgrade is live, Builds HQ reads the OUTCOMES row, Diagnostics ran green. `BLS_API_KEY` is optional.
 
 ## Documents
 

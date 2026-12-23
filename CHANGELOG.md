@@ -2,6 +2,18 @@
 
 Newest first. One entry per deploy. Each entry says what changed, why, how it was tested, and anything decided on the owner's behalf so it can be reversed.
 
+## 2026-12-23 — Repo moved to kiianlow, Trump and the heartbeat on the clock, Actions pinned
+
+| Change | What it does |
+|---|---|
+| Repo move (Kiian) | `kiianwanted-byte/filings-monitor` is now `kiianlow/filings-monitor`, by GitHub's transfer. The old fork is deleted. New `GH_DISPATCH_TOKEN` made by kiianlow. Docs name the new owner, and the Drive folder instead of a Mac folder that no longer exists |
+| Trump and heartbeat (Kiian) | `Kick.gs` starts `trump.yml` once a day from 10:00 Singapore and `heartbeat.yml` every 6 hours. Both crons stay as the backup |
+| Heartbeat cron stands down (Claude) | With two starters a lasting problem would be reported twice per slot. The cron run now asks GitHub first and does nothing if a clock run went green in the last 6 h 5 min. Needs `actions: read` |
+| Actions pinned (Kiian, 2 Dec 2026) | Every `uses:` names a commit, the version in a comment. Same code as the v4 and v5 tags of the day |
+| Names (Kiian) | The status row CSP is STOCKS, and OPTIONS KICK FAILED is STOCKS KICK FAILED. `Status.gs` still takes a stamp named CSP |
+
+Tested: Python 420 of 420, `pyflakes` clean. The new tests fail on the old files. The stand-down query was tried against the live repo. `Kick.gs` and `Status.gs`: 9 of 9 in a Node simulation, which shows every earlier kick unchanged over a week of 5-minute ticks. A fresh-eyes review found the double heartbeat warning before anything was pasted.
+
 ## 2026-12-16 — CONGRESS upgrade: event outcomes, earnings results, names that matter, halts removed
 
 Built on branch `congress-upgrade` from Kiian's plan of 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). Live since 16 Dec 2026: pull request #10 merged (`38445dc91`), the two Apps Script files pasted and checked by Kiian (see `CURRENT_STATE.md`). His choices are marked (Kiian) and are listed again in `DECISIONS.md` (D26 to D37).

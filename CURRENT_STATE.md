@@ -1,5 +1,18 @@
 # Current state
 
+## 23 Dec 2026: moved to kiianlow
+
+The repo moved from `kiianwanted-byte/filings-monitor` to `kiianlow/filings-monitor` on 23 Dec 2026 by GitHub's transfer. History, pull requests and secrets came along, and old links redirect. It stays public. The Apps Script project "Filings monitor" stays in the kiianwanted Google account, with a new `GH_DISPATCH_TOKEN` made by kiianlow.
+
+| Change | Where |
+|---|---|
+| Trump and the heartbeat start from the clock, their crons are the backup | `Kick.gs`, `heartbeat.yml`, `trump.yml` |
+| The heartbeat's cron run stands down after a green clock run | `heartbeat.yml`, tests |
+| Every GitHub Action pinned to a commit | all workflows, test |
+| Status row CSP is now STOCKS, warning is now STOCKS KICK FAILED | `Status.gs`, `Kick.gs` |
+
+Tests: 420 of 420 Python, `pyflakes` clean, 9 of 9 in the Apps Script simulation.
+
 ## 16 Dec 2026: CONGRESS upgrade live
 
 Live since 16 Dec 2026, Singapore late morning. Pull request #10 (one commit, `upgrade`) merged by Kiian at 02:50 UTC (merge `38445dc91`); Tests green on the pull request and on `main`. Kiian added the `MY_TICKERS` secret. Event Outcomes run by hand: green, created `state/outcomes_state.json`, and sent the 15 Dec PPI outcome (late, with its Released line). Diagnostics run by hand: green, and every line of "Event outcomes connectivity" said OK from GitHub's machines (Forex Factory, BLS API v1 without a key, Fed feed, Yahoo ES=F, earnings dates); earnings connectivity found MU and NKE reporting 17 Dec. Kiian pasted the new `Kick.gs` (578 lines) and `Status.gs` (683 lines), deployed `Status.gs` as a new version, and reported `checkTriggers`, `testKick` (monitor.yml and outcomes.yml 204) and `testStatusJson` (six rows, OUTCOMES first, none stale) all correct. Not yet seen live: a scheduled outcome (next tracked release: jobs report, 8 Jan 2027), an earnings result (MU, 17 Dec after the US close), a Fear & Greed shift in the new format, and the next Monday digest (21 Dec). Builds HQ still maps SCOUT CONGRESS to the old HALTS row until its next release.
@@ -99,7 +112,7 @@ None known.
 
 ## Known limitations
 
-- GitHub cron drifts; Kick.gs covers monitor, outcomes (06:00-20:00 New York on weekdays), congress, the digests (halts until 16 Dec 2026). Trump and heartbeat rely on cron.
+- GitHub cron drifts; Kick.gs covers monitor, outcomes (06:00-20:00 New York on weekdays), congress, the digests (halts until 16 Dec 2026). Trump (daily) and the heartbeat (every 6 h) are started by Kick.gs too since 23 Dec 2026.
 - (Until 16 Dec 2026) Nasdaq's bot filter blocks about 1 in 80 halts runs; that halt arrives one run (about 5 minutes) late.
 - A Telegram read timeout is retried and can duplicate a message (accepted, D3).
 - Congress: scanned or handwritten PTRs cannot be read; they are announced as "OPEN MANUALLY". Options detail (strike, expiry) is not extracted.
@@ -115,7 +128,7 @@ None in progress. Optional ideas are in `NEXT_STEPS.md`.
 
 ## Git state at handover
 
-- Branch `main` on `kiianwanted-byte/filings-monitor`. Last code merge `fbd9ba28d` (PR #7). Later commits on `main` are the bots' state commits.
+- Branch `main` on `kiianwanted-byte/filings-monitor` (`kiianlow/filings-monitor` since 23 Dec 2026). Last code merge `fbd9ba28d` (PR #7). Later commits on `main` are the bots' state commits.
 - Important commits (merges of PRs #1 to #7): `d2679b829` audit and upgrade, `e1186e8df` halts bot-check retry, `72898c3cc` independent-review fixes, `bd52c983f` gentler halts retry, `c34bb10a7` second-review fixes, `197c9efd2` tidier boxes, `fbd9ba28d` card redesign.
 - This handover (CLAUDE.md, CURRENT_STATE.md, PROJECT_HANDOVER.md, DECISIONS.md, NEXT_STEPS.md, and edits to README.md, TEST_PLAN.md, DEPLOYMENT.md) is a docs-only change made after `fbd9ba28d`; check `git log` for whether it has been merged.
 - No other uncommitted work was left in the owner's local clone.
