@@ -1,5 +1,9 @@
 # Current state
 
+## 24 Dec 2026: every alert is a card again
+
+On branch `claude/congress-message-style`, not live until merged. Event results, earnings results and the "no official figure" notice use the same card as every other alert (D43). Fear & Greed is unchanged. Tests: 460 of 460 Python, `pyflakes` clean. Not yet seen in Telegram: the first real US release after the merge is the check.
+
 ## 23 Dec 2026: moved to kiianlow
 
 The repo moved from `kiianwanted-byte/filings-monitor` to `kiianlow/filings-monitor` on 23 Dec 2026 by GitHub's transfer. History, pull requests and secrets came along, and old links redirect. It stays public. The Apps Script project "Filings monitor" stays in the kiianwanted Google account, with a new `GH_DISPATCH_TOKEN` made by kiianlow.

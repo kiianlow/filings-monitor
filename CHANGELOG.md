@@ -2,6 +2,24 @@
 
 Newest first. One entry per deploy. Each entry says what changed, why, how it was tested, and anything decided on the owner's behalf so it can be reversed.
 
+## 2026-12-24 — Every alert is a card again
+
+Kiian, on the message of 13:49 SGT: "This is not the right message style for Congress, completely off." The run log shows that message was the first combined US figures result (Core PCE, GDP, durable goods, claims). It used the short style, made for one line, and wrapped into a wall of text.
+
+| Change | What it does |
+|---|---|
+| Event results are cards (Kiian asked, layout Claude) | One line per figure: actual, expected, one word. The market's reaction (BULLISH, BEARISH, LITTLE REACTION) is the tag beside the title, and the S&P futures move is the last line. The release time is always under the title (D43) |
+| Earnings results are cards | `EARNINGS · ACME · BEAT`, then EPS, expected and the move, one per line |
+| The "no official figure" notice is a card | Tag NO FIGURE, with a Do line saying where to look |
+| Shorter words | "As expected" reads "In line". Labels are 10 letters or fewer (Claims, Durables, Ex-transp.), so the columns line up |
+| Titles | The Monday digests and two notices use " · " like every other title, not " - " |
+| Stake note | Every stake alert carried the sentence about passive 13G stakes, activist 13D ones too. Each form has its own note now |
+| Heartbeat | "1 problem" and "2 alerts", not "1 problem(s)" and "2 alert(s)" |
+
+Fear & Greed stays as Kiian worded it on 16 Dec 2026: the shift and nothing else. When a message goes out, and what triggers it, did not change.
+
+Tested: Python 460 of 460, `pyflakes` clean. All 172 messages the suite produces were checked: CONGRESS header there, valid Telegram HTML, no block line over 32 characters. A fresh-eyes review compared the old and new wording functions over 200,000 random figures: no difference in a number, a word or a threshold. It found four small points, all fixed. Not tried in Telegram itself before the deploy.
+
 ## 2026-12-24 — Results for the other big US figures
 
 | Change | What it does |

@@ -25,7 +25,7 @@ from datetime import date, datetime, timezone, timedelta
 
 import requests
 
-from monitor import (card, log, telegram, load_json, stamp, flush_outbox,
+from monitor import (card, DOT, log, telegram, load_json, stamp, flush_outbox,
                      digest_already_sent, STATE_DIR)
 
 USER_AGENT = os.environ.get("SEC_USER_AGENT", "FilingsMonitor")
@@ -208,7 +208,7 @@ def run_digest(force=False):
               failed_week=week)
         # Say so once. The backup runs try again quietly.
         if force or state.get("failed_week") != week:
-            telegram(card("US EVENTS - NO DATA", [
+            telegram(card(f"US EVENTS{DOT}NO DATA", [
                 ("Problem", "calendar feed returned nothing"),
                 ("Likely", "feed moved or blocked"),
                 ("Next", "retrying over the next hours"),
@@ -227,7 +227,7 @@ def run_digest(force=False):
         # before saving state, so the state file aged out and a quiet week
         # looked identical to a broken module.
         log("events: no US events matched this week")
-        telegram(card("WEEK AHEAD - US EVENTS", [
+        telegram(card(f"WEEK AHEAD{DOT}US EVENTS", [
             ("Status", "No high impact US events scheduled this week"),
         ], sub="All times Singapore"), silent=False)
         stamp("events_state.json", count=0, sent_week=week, sent_at=sent_at)
@@ -235,7 +235,7 @@ def run_digest(force=False):
 
     # One entry per event: day, date, time, event, in that order, as asked.
     # A long event name continues under its own column.
-    telegram(card("WEEK AHEAD - US EVENTS", rows, sub="All times Singapore"),
+    telegram(card(f"WEEK AHEAD{DOT}US EVENTS", rows, sub="All times Singapore"),
              silent=False)
 
     stamp("events_state.json", count=len(events), sent_week=week,

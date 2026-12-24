@@ -22,7 +22,7 @@ from datetime import datetime, timezone, timedelta
 
 import requests
 
-from monitor import (card, log, telegram, load_json, stamp, flush_outbox,
+from monitor import (card, DOT, log, telegram, load_json, stamp, flush_outbox,
                      digest_already_sent, STATE_DIR)
 
 USER_AGENT = os.environ.get("SEC_USER_AGENT", "FilingsMonitor")
@@ -264,7 +264,7 @@ def run_digest(force=False):
 
     if not digest:
         # A real quiet week. Say so plainly and count it as a healthy run.
-        telegram(card("WEEK AHEAD - EARNINGS", [
+        telegram(card(f"WEEK AHEAD{DOT}EARNINGS", [
             ("Status", f"None of the {len(WATCHLIST)} large caps report "
                        "this week"),
         ], sub=span, note=note))
@@ -274,7 +274,7 @@ def run_digest(force=False):
 
     body = list(digest) + [None, ("Watching", f"{len(WATCHLIST)} large caps")]
 
-    telegram(card("WEEK AHEAD - EARNINGS", body, sub=span,
+    telegram(card(f"WEEK AHEAD{DOT}EARNINGS", body, sub=span,
                   note=(note + ". " if note else "")
                        + "You cannot beat the market to a release. This is "
                          "so you are not holding into one blind."))

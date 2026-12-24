@@ -354,7 +354,7 @@ def test_scanned_filing_gets_the_open_manually_message(house, tg):
     house["index"] = [filing("20004")]
     house["pdf"]["20004"] = []
     run_house()
-    assert body_of(tg.texts[0]).startswith("<b>CONGRESS FILING - OPEN MANUALLY</b>")
+    assert body_of(tg.texts[0]).startswith("<b>CONGRESS FILING · OPEN MANUALLY</b>")
 
 
 def test_pdf_that_fails_to_download_is_retried_not_reported_as_unreadable(house, tg):
@@ -377,7 +377,7 @@ def test_pdf_that_never_downloads_is_reported_after_six_tries(house, tg):
         assert tg.sent == [] and "H|20006" not in seen
     seen, _ = run_house()
     assert "H|20006" in seen
-    assert body_of(tg.texts[0]).startswith("<b>CONGRESS FILING - OPEN MANUALLY</b>")
+    assert body_of(tg.texts[0]).startswith("<b>CONGRESS FILING · OPEN MANUALLY</b>")
 
 
 def test_alert_cap_leaves_the_remaining_filings_for_the_next_run(house, tg, monkeypatch):
