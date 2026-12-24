@@ -4809,3 +4809,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-23T23:46:41+00:00,2026-12-22,GECC,Great Elm Capital Corp.,"Great Elm Group, Inc.",10% owner,2350766,,0,188.9,0000950103-26-019781
 2026-12-24T00:41:39+00:00,2026-12-23,JUSH,Jushi Holdings Inc.,Cacioppo James,"Director, Chief Executive Officer, 10% owner",500000,0.25,123000,9.3,0001628280-26-081191
 2026-12-24T00:46:34+00:00,2026-12-22,API,"Agora, Inc.",Zhao Bin,"Director, Chief Executive Officer",23672,4.02,95181,0.8,0001193125-26-508951
+2026-12-24T02:11:33+00:00,2025-07-25,NGTF,"NightFood Holdings, Inc.",CHAN JIMMY,Chief Executive Officer,1000,0.01,10,NEW,0001493152-26-058263
