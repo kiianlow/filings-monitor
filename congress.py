@@ -451,7 +451,7 @@ def send_parse_failure(chamber, member, filed_date, link):
     global alerts_sent
     if alerts_sent >= MAX_ALERTS_PER_RUN:
         return
-    telegram(card("CONGRESS FILING - OPEN MANUALLY", [("Filed", dmy(filed_date))],
+    telegram(card(f"CONGRESS FILING{DOT}OPEN MANUALLY", [("Filed", dmy(filed_date))],
                   tag="MEDIUM", sub=f"{member}{DOT}{chamber}",
                   do="Open the PDF: the trade details could not be read "
                      "automatically.",

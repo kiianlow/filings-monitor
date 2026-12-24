@@ -142,6 +142,7 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - **Problem:** the Monday digest says what is coming, not what came out.
 - **Chosen:** one short message per release: actual against expected with a word, then the S&P 500 futures move in the 15 minutes after it. Bullish at +0.30% or more, Bearish at -0.30% or less, otherwise Little reaction. He agreed to label by the market's measured first reaction, not by a fixed rule of what the numbers mean. Expected from the Forex Factory feed events.py reads. Actual from the BLS API and the Fed's own press release feed. Futures from Yahoo (ES=F, 5-minute bars). The Fed message buzzes like every other (Kiian).
 - **Trade-offs:** Yahoo's futures data runs about 10 minutes behind, so the message comes about 25 minutes after the release, not 15. The BLS API without a key allows 25 requests a day per address. The bot reads each release once, so this is enough. A free key (`BLS_API_KEY`) raises it to 500.
+- **Changed 24 Dec 2026 (D43):** the message is a card, not a short message. The rest stands.
 - **Status:** Owner. Review the ±0.30% threshold after a few months of messages.
 
 ### D29. How outcomes are worded and timed (Claude)
@@ -150,6 +151,7 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - Inflation and the jobless rate compare at the 0.1 shown. Payrolls within 10K of the forecast read "As expected" (the monthly figure's sampling error is about ±100K).
 - The Fed line: Hike, Cut or Hold with the new range. "Expected a hike" comes from the forecast against the previous rate (Forex Factory gives the top of the range). "As expected" when the actual top matches the forecast, else "Surprise".
 - Each release is tried on every run until the official figure appears. After 3 hours without one, a single message says so. A release first seen over 24 hours late is dropped quietly. One reference month is sent once only. A message more than an hour late says when the release came out (Singapore time).
+- **Changed 24 Dec 2026 (D43):** "As expected" now reads "In line", and the release time is always shown, not only on late messages.
 - **Status:** Review.
 
 ### D30. yfinance only in the outcomes job (Claude)
@@ -230,3 +232,10 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - **Rejected:** FRED (timed out from GitHub), the Labor Department's claims page (refuses scripts), `yfinance`'s own calendar call (it reads a real 0.0% as no figure).
 - **Trade-offs:** weekly jobless claims mean one more short message on most Thursdays. When a figure is missing an hour after the release, the message goes out and says so. When CPI, PPI, the jobs report or the Fed share the minute, only their message tells the market's move.
 - **Status:** Owner. **Reverse:** take the row out of `DATA` in `outcomes.py`.
+
+### D43. Event and earnings results are cards; only Fear & Greed is short (Kiian asked, layout Claude, 24 Dec 2026)
+- **Problem:** Claude had given these results the short style Kiian worded for Fear & Greed. With one figure it held. The first message with five figures wrapped into a wall of text. Kiian: "This is not the right message style for Congress, completely off."
+- **Chosen:** the fleet card for both. One figure per line (actual, expected, one word), the market's reaction as the tag beside the title, the release time under it. Labels of 10 letters or fewer, so the columns line up in the 32-wide block.
+- **Rejected:** long labels on two lines (back to the wrapping), and a card for Fear & Greed (its text is Kiian's own).
+- **Trade-off:** some labels are short forms: Ex-transp. is durable goods without transport, Ex-autos is retail sales without cars, Jobless is the unemployment rate.
+- **Status:** Owner.

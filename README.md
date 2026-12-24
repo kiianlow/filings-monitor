@@ -66,8 +66,8 @@ The dials are plain constants at the top of each file, each with a comment sayin
 | `STAKES_NOTABLE_ONLY` | monitor.py | `True` | 13D/13G alerts for the watchlist only |
 | `NOTABLE_MEMBERS`, `PUSH_MIN_AMOUNT` | congress.py | list, $250,001 | who alerts at any size, and the floor for everyone else |
 | `BULLISH_PCT`, `BEARISH_PCT` | outcomes.py | +0.3%, -0.3% | S&P futures move in 15 min that reads Bullish or Bearish |
-| `PAYROLLS_IN_LINE_K` | outcomes.py | 10K | payrolls this close to the forecast read "As expected" |
-| `CLAIMS_IN_LINE_K` | outcomes.py | 5K | jobless claims this close to the forecast read "As expected" |
+| `PAYROLLS_IN_LINE_K` | outcomes.py | 10K | payrolls this close to the forecast read "In line" |
+| `CLAIMS_IN_LINE_K` | outcomes.py | 5K | jobless claims this close to the forecast read "In line" |
 | `OPENINGS_IN_LINE_K` | outcomes.py | 50K | the same for monthly job openings |
 | `DATA_WAIT_MIN` | outcomes.py | 60 | several figures at one time: wait this long for all, then send the ones that are out |
 | `OUTCOME_GIVE_UP_MIN` | outcomes.py | 180 | no official figure by then: say so once |
@@ -76,21 +76,7 @@ The dials are plain constants at the top of each file, each with a comment sayin
 
 ## Messages
 
-Fear & Greed, event outcomes and earnings results are short (`monitor.short_message()`, Kiian's choice):
-
-```
-FEAR & GREED                         bold title
-                                     blank line
-Extreme Fear -> Fear                 the fact, nothing else
-
-CPI
-                                     
-Headline 0.4% vs 0.3% expected · Hotter
-Core 0.3% vs 0.3% expected · As expected
-S&P futures -0.45% in 15 min · Bearish
-```
-
-Every other alert is a card in the same shape as the OPTIONS bot's, which shares the SCOUT channel (`monitor.card()`):
+Every alert is a card in the same shape as the OPTIONS bot's, which shares the SCOUT channel (`monitor.card()`):
 
 ```
 INSIDER BUY · ACME · MEDIUM          bold title: what, ticker, priority
@@ -103,6 +89,20 @@ Do: ...                              only when there is something to do
 Bought on the open market...         note, in italics
 Open SEC filing                      short tappable link
 ```
+
+A result with several figures is the same card with a small table (`outcomes.py`):
+
+```
+CPI · BEARISH                        bold title, then the market's reaction
+Consumer prices · 21:30 SGT 10 Dec
+           Actual  Exp.
+Headline     0.4%  0.3% Hotter
+Core         0.3%  0.3% In line
+
+S&P fut    -0.45% in 15 min
+```
+
+Fear & Greed is the one short message (`monitor.short_message()`, Kiian's choice): the bold title, a blank line, then only the shift, for example `Extreme Fear -> Fear`.
 
 All times are Singapore time. There is no emoji in a title or inside the block; the 🏛️ that starts every message is the bot's tag.
 
@@ -128,7 +128,7 @@ Each module has a `test` mode that prints what it can reach and what it would do
 
 ## Tests
 
-`python -m pytest` runs 420 tests in about a second. They use a temporary folder for state, a fake Telegram, and block the network. The **Tests** workflow runs them, plus `pyflakes`, whenever code changes. See `TEST_PLAN.md`.
+`python -m pytest` runs 460 tests in about a second. They use a temporary folder for state, a fake Telegram, and block the network. The **Tests** workflow runs them, plus `pyflakes`, whenever code changes. See `TEST_PLAN.md`.
 
 ## Rules that must not be broken
 
@@ -141,7 +141,7 @@ Each of these has taken the live bot down at least once. `tests/test_repo.py` ch
 5. Code commits never touch `state/` or `data/`.
 6. `ubuntu-24.04`, Python 3.11 and the workflow file names stay as they are. `Kick.gs` starts workflows by file name. GitHub Actions are pinned to a commit.
 7. `outcomes.py` keeps writing `last_ok` to `state/outcomes_state.json` and `monitor.py` keeps writing ISO timestamps to `state/health.json`. `Status.gs` reads both.
-8. Every message keeps the `CONGRESS` header and the bank emoji, and buzzes. Cards keep their plaintext block. The short messages have none, by choice.
+8. Every message keeps the `CONGRESS` header and the bank emoji, and buzzes. Cards keep their plaintext block. Only Fear & Greed has none, by choice.
 9. The heartbeat stays silent when healthy.
 10. No token or key in code, docs or logs.
 11. `MY_TICKERS` never appears in code, docs, logs or state in the clear.

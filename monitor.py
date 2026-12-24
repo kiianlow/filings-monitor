@@ -841,10 +841,10 @@ def card(title, rows, tag="", sub="", do="", note="", link="",
 
 def short_message(title, lines):
     """
-    The short form Kiian asked for on 16 Dec 2026, for Fear & Greed, event
-    outcomes and earnings results: a bold title, a blank line, then a few
-    plain lines. No block, no note, no link. Used instead of card() where
-    he wants only the fact:
+    The short form Kiian asked for on 16 Dec 2026, for Fear & Greed only: a
+    bold title, a blank line, then the fact. No block, no note, no link.
+    Event outcomes and earnings results used it too until 24 Dec 2026; they
+    are cards now, like every other alert.
 
         <b>FEAR & GREED</b>
 
@@ -2458,8 +2458,11 @@ def handle_stake(item):
         card(title, rows, tag=priority_tag(priority, notable),
              sub=f"{item['company']}{DOT}"
                  + ("13D, activist" if activist else "13G, passive"),
-             note="Non-institutional filer. Passive 13G stakes in small "
-                  "caps often go unreported for days.",
+             # Per form since 24 Dec 2026: the passive note also went out on
+             # activist stakes.
+             note=("A 13D filer may push the company for changes."
+                   if activist else "A 13G filer holds the stake passively, "
+                                    "with no plan to push for changes."),
              link=item["link"], link_text="Open SEC filing"),
         priority)
 
@@ -3062,7 +3065,8 @@ def heartbeat(now=None):
         if ages and max(ages) >= 1:
             who = path.stem.replace("outbox_", "")
             problems.append((f"{who} send",
-                             f"{len(box_items)} alert(s) undelivered, "
+                             f"{len(box_items)} alert"
+                             f"{'' if len(box_items) == 1 else 's'} undelivered, "
                              f"oldest {round(max(ages))}h"))
 
     if not problems and tg_ok:
@@ -3084,8 +3088,9 @@ def heartbeat(now=None):
                 if HEALTH_NAMES.get(n, n) not in flagged]
     rows += [None, ("Still ok", ", ".join(still_ok) if still_ok else "none")]
     sent = telegram(card("FILINGS NEED ATTENTION", rows, tag="HIGH",
-                         sub=f"{len(problems)} problem(s) found by the "
-                             "heartbeat",
+                         sub=f"{len(problems)} problem"
+                             f"{'' if len(problems) == 1 else 's'} found by "
+                             "the heartbeat",
                          do="Open the Actions tab, run Diagnostics, and "
                             "send the output to Claude."), silent=False)
     if not sent:

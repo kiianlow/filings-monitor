@@ -4,16 +4,34 @@ and earnings results."""
 import base64
 import json
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
 
 import monitor
 import outcomes
-from conftest import body_of
+from conftest import body_of, rows_of
 
 UTC = timezone.utc
 NY = ZoneInfo("America/New_York")
+
+
+def fig(label, actual, expected="", word=""):
+    """A table line as the card draws it: label, actual, expected, word."""
+    return f"{label:<11}{actual:>6} {expected:>5} {word}".rstrip()
+
+
+def outcome(title, sub, *rows):
+    """The whole expected card: bold title and tag, subtitle, block."""
+    name, _, tag = title.partition(" | ")
+    head = f"<b>{name}</b>" + (f" · {tag}" if tag else "")
+    return (f"{head}\n{sub}\n"
+            '<pre><code class="language-plaintext">' + "\n".join(rows)
+            + "</code></pre>")
+
+
+HEAD = " " * 11 + "Actual  Exp."
 
 
 def ny(y, mo, d, h, mi=0):
@@ -179,10 +197,11 @@ def test_cpi_outcome_message(world):
     assert world.calls["bls"] == 0 and monitor_texts() == []
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
     assert body_of(monitor_texts()[0]) == (
-        "<b>CPI</b>\n\n"
-        "Headline 0.4% vs 0.3% expected · Hotter\n"
-        "Core 0.3% vs 0.3% expected · As expected\n"
-        "S&amp;P futures -0.45% in 15 min · Bearish")
+        outcome("CPI | BEARISH", "Consumer prices · 21:30 SGT 10 Dec", HEAD,
+                "Headline     0.4%  0.3% Hotter",
+                "Core         0.3%  0.3% In line",
+                "",
+                "S&amp;P fut    -0.45% in 15 min"))
     outcomes.run(now=CPI_AT + timedelta(minutes=31))         # sent once only
     assert len(monitor_texts()) == 1
     assert "CPI|2026-12-10T13:30Z" in state()["sent"]
@@ -200,19 +219,20 @@ def test_ppi_core_is_final_demand_less_foods_and_energy(world):
     world.bars["ES=F"] = bars_around(PPI_AT, 7112.25, 7092.75)
     outcomes.run(now=PPI_AT + timedelta(minutes=26))
     assert body_of(monitor_texts()[0]) == (
-        "<b>PPI</b>\n\n"
-        "Headline -0.1% vs -0.1% expected · As expected\n"
-        "Core 0.4% vs 0.2% expected · Hotter\n"
-        "S&amp;P futures -0.27% in 15 min · Little reaction")
+        outcome("PPI | LITTLE REACTION", "Producer prices · 21:30 SGT 15 Dec", HEAD,
+                "Headline    -0.1% -0.1% In line",
+                "Core         0.4%  0.2% Hotter",
+                "",
+                "S&amp;P fut    -0.27% in 15 min"))
     assert world.bls_args[0][0] == ("WPSFD4", "WPSFD49104")
 
 
 def test_cooler_and_missing_forecast(world):
     cpi_world(world, head=(337.476, 337.196), forecast=("0.1%", ""))
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
-    msg = body_of(monitor_texts()[0])
-    assert "Headline -0.1% vs 0.1% expected · Cooler" in msg
-    assert "Core 0.3% · no forecast in the calendar" in msg
+    rows = rows_of(monitor_texts()[0])
+    assert fig("Headline", "-0.1%", "0.1%", "Cooler") in rows
+    assert fig("Core", "0.3%", "n/a") in rows
 
 
 def test_figure_not_out_yet_is_tried_again_each_run_then_sent_once(world):
@@ -236,7 +256,10 @@ def test_no_official_figure_after_three_hours_gives_up_once_and_says_so(world):
     outcomes.run(now=CPI_AT + timedelta(minutes=186))
     assert len(monitor_texts()) == 1
     assert body_of(monitor_texts()[0]) == (
-        "<b>CPI</b>\n\nNo official figure 3 hours after the release.\nCheck bls.gov.")
+        outcome("CPI | NO FIGURE", "Consumer prices · 21:30 SGT 10 Dec",
+                "Status     no official figure 3",
+                "           hours after the",
+                "           release") + "\n<b>Do:</b> Check bls.gov.")
     st = state()
     assert "CPI|2026-12-10T13:30Z" in st["gave_up"]
     assert "CPI" in st["last_error"] and st["fail_count"] >= 1
@@ -249,26 +272,28 @@ def test_futures_bars_late_wait_then_send_without_the_move(world):
     outcomes.run(now=CPI_AT + timedelta(minutes=30))
     assert monitor_texts() == []                         # waits for the bar
     outcomes.run(now=CPI_AT + timedelta(minutes=61))
-    msg = body_of(monitor_texts()[0])
-    assert msg.endswith("S&amp;P futures move not available")
+    assert body_of(monitor_texts()[0]).startswith("<b>CPI</b>\n")     # no tag
+    assert rows_of(monitor_texts()[0])[-1] == "S&amp;P fut    not available"
     assert outcomes.MARKET_WAIT_MIN == 60
 
 
-@pytest.mark.parametrize("after,label", [
-    (7021.0, "+0.30% in 15 min · Bullish"), (7020.3, "+0.29% in 15 min · Little reaction"),
-    (6979.0, "-0.30% in 15 min · Bearish"), (6979.7, "-0.29% in 15 min · Little reaction"),
+@pytest.mark.parametrize("after,shown,label", [
+    (7021.0, "+0.30%", "BULLISH"), (7020.3, "+0.29%", "LITTLE REACTION"),
+    (6979.0, "-0.30%", "BEARISH"), (6979.7, "-0.29%", "LITTLE REACTION"),
 ])
-def test_reaction_labels_use_the_shown_number(world, after, label):
+def test_reaction_labels_use_the_shown_number(world, after, shown, label):
     cpi_world(world, move=(7000.0, after))
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
-    assert body_of(monitor_texts()[0]).endswith(label)
+    assert body_of(monitor_texts()[0]).startswith(f"<b>CPI</b> · {label}\n")
+    assert rows_of(monitor_texts()[0])[-1] == f"S&amp;P fut    {shown} in 15 min"
     assert (outcomes.BULLISH_PCT, outcomes.BEARISH_PCT) == (0.3, -0.3)
 
 
-def test_a_late_message_says_when_the_release_was(world):
+@pytest.mark.parametrize("minutes", [26, 120])
+def test_every_message_says_when_the_release_was(world, minutes):
     cpi_world(world)
-    outcomes.run(now=CPI_AT + timedelta(hours=2))
-    assert body_of(monitor_texts()[0]).split("\n")[2] == "Released 21:30 SGT 10 Dec"
+    outcomes.run(now=CPI_AT + timedelta(minutes=minutes))
+    assert body_of(monitor_texts()[0]).split("\n")[1] == "Consumer prices · 21:30 SGT 10 Dec"
 
 
 def test_a_release_a_day_old_is_dropped_quietly(world):
@@ -286,7 +311,7 @@ def test_bls_reference_month_across_new_year(world):
                  "CUSR0000SA0L1E": {(2026, 11): 100.0, (2026, 12): 100.3}}
     world.bars["ES=F"] = bars_around(jan, 7000.0, 7000.0)
     outcomes.run(now=jan + timedelta(minutes=26))
-    assert "Headline 0.2% vs 0.2% expected" in body_of(monitor_texts()[0])
+    assert fig("Headline", "0.2%", "0.2%", "In line") in rows_of(monitor_texts()[0])
     assert world.bls_args[0][1:] == (2025, 2026)      # a year back, for y/y
 
 
@@ -304,25 +329,26 @@ def test_jobs_outcome_message(world):
     jobs_world(world)
     outcomes.run(now=JOBS_AT + timedelta(minutes=26))
     assert body_of(monitor_texts()[0]) == (
-        "<b>JOBS</b>\n\n"
-        "Payrolls +64K vs +50K expected · Stronger\n"
-        "Unemployment 4.6% vs 4.5% expected · Weaker\n"
-        "S&amp;P futures +0.12% in 15 min · Little reaction")
+        outcome("JOBS | LITTLE REACTION", "Monthly jobs report · 21:30 SGT 4 Dec", HEAD,
+                "Payrolls     +64K  +50K Stronger",
+                "Jobless      4.6%  4.5% Weaker",
+                "",
+                "S&amp;P fut    +0.12% in 15 min"))
 
 
-def test_payrolls_within_10k_are_as_expected_and_a_fall_is_weaker(world):
+def test_payrolls_within_10k_are_in_line_and_a_fall_is_weaker(world):
     jobs_world(world, payrolls=(159071, 159125), rate=4.4)
     outcomes.run(now=JOBS_AT + timedelta(minutes=26))
-    msg = body_of(monitor_texts()[0])
-    assert "Payrolls +54K vs +50K expected · As expected" in msg
-    assert "Unemployment 4.4% vs 4.5% expected · Stronger" in msg
+    rows = rows_of(monitor_texts()[0])
+    assert fig("Payrolls", "+54K", "+50K", "In line") in rows
+    assert fig("Jobless", "4.4%", "4.5%", "Stronger") in rows
     assert outcomes.PAYROLLS_IN_LINE_K == 10
 
 
 def test_negative_payrolls(world):
     jobs_world(world, payrolls=(159215, 159209), forecast=("-10K", "4.5%"))
     outcomes.run(now=JOBS_AT + timedelta(minutes=26))
-    assert "Payrolls -6K vs -10K expected · As expected" in body_of(monitor_texts()[0])
+    assert fig("Payrolls", "-6K", "-10K", "In line") in rows_of(monitor_texts()[0])
 
 
 # ---------------------------------------------------------------- Fed
@@ -359,10 +385,12 @@ def test_fed_rate_outcome_message(world):
     fed_world(world, outcomes.parse_fed_statement(STATEMENTS["hike"]))
     outcomes.run(now=FED_AT + timedelta(minutes=26))
     assert body_of(monitor_texts()[0]) == (
-        "<b>FED RATE</b>\n\n"
-        "Hike 0.25% to 4.00-4.25%\n"
-        "Expected a hike · As expected\n"
-        "S&amp;P futures -0.46% in 15 min · Bearish")
+        outcome("FED RATE | BEARISH", "Fed decision · 03:00 SGT 10 Dec",
+                "Decision   Hike 0.25%",
+                "Rate       4.00-4.25%",
+                "Expected   a hike · In line",
+                "",
+                "S&amp;P fut    -0.46% in 15 min"))
     assert monitor.session.sent[0]["disable_notification"] is False   # buzzes
 
 
@@ -370,8 +398,8 @@ def test_fed_surprise_and_hold_wording(world):
     fed_world(world, outcomes.parse_fed_statement(STATEMENTS["hold"]),
               forecast="3.75%", previous="4.00%")
     outcomes.run(now=FED_AT + timedelta(minutes=26))
-    msg = body_of(monitor_texts()[0])
-    assert "Hold at 3.75-4.00%" in msg and "Expected a cut · Surprise" in msg
+    assert rows_of(monitor_texts()[0])[:3] == [
+        "Decision   Hold", "Rate       3.75-4.00%", "Expected   a cut · Surprise"]
 
 
 def test_fed_statement_not_out_yet_waits(world):
@@ -462,9 +490,10 @@ def test_earnings_result_message_after_the_close(mine):
     mine.earn["ZZQA"][0]["reported"] = 0.95
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=40))
     assert body_of(monitor_texts()[0]) == (
-        "<b>EARNINGS · ZZQA</b>\n\n"
-        "EPS $0.95 vs $0.85 expected · Beat\n"
-        "After hours +4.2%")
+        outcome("EARNINGS · ZZQA | BEAT", "Quarterly result",
+                "EPS         $0.95",
+                "Expected    $0.85",
+                "After hours +4.2%"))
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=45))
     assert len(monitor_texts()) == 1                          # once per report
 
@@ -482,17 +511,18 @@ def test_pre_market_report_is_measured_against_the_previous_close(mine):
     mine.bars["ZZQA"] = stock_bars(50.0, datetime(2026, 12, 15), pre=51.05, prev_close=50.0)
     outcomes.run(now=PRE_LIKE + timedelta(minutes=45))
     assert body_of(monitor_texts()[0]) == (
-        "<b>EARNINGS · ZZQA</b>\n\n"
-        "EPS -$0.12 vs -$0.15 expected · Beat\n"
-        "Pre-market +2.1%")
+        outcome("EARNINGS · ZZQA | BEAT", "Quarterly result",
+                "EPS        -$0.12",
+                "Expected   -$0.15",
+                "Pre-market +2.1%"))
 
 
-@pytest.mark.parametrize("reported,word", [(0.80, "Miss"), (0.85, "In line"), (0.855, "In line"),
-                                           (0.87, "Beat")])
+@pytest.mark.parametrize("reported,word", [(0.80, "MISS"), (0.85, "IN LINE"), (0.855, "IN LINE"),
+                                           (0.87, "BEAT")])
 def test_beat_miss_in_line(mine, reported, word):
     mine.earn["ZZQA"][0]["reported"] = reported
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=40))
-    assert f"expected · {word}" in body_of(monitor_texts()[0])
+    assert body_of(monitor_texts()[0]).startswith(f"<b>EARNINGS · ZZQA</b> · {word}\n")
 
 
 def test_no_after_hours_trade_yet_waits_then_says_so(mine):
@@ -501,7 +531,7 @@ def test_no_after_hours_trade_yet_waits_then_says_so(mine):
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=40))
     assert monitor_texts() == []
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=91))
-    assert body_of(monitor_texts()[0]).endswith("After hours: no trades yet")
+    assert rows_of(monitor_texts()[0])[-1] == "After hours no trades yet"
 
 
 def test_no_eps_after_18_hours_gives_up_quietly(mine):
@@ -638,7 +668,8 @@ def test_share_class_symbols_are_asked_of_yahoo_in_its_own_spelling(world, monke
     outcomes.run(now=AFTER_CLOSE + timedelta(minutes=40))
     assert set(asked) == {"ZZQ-B"}
     assert body_of(monitor_texts()[0]) == (
-        "<b>EARNINGS · ZZQ.B</b>\n\nEPS $1.10 vs $1.00 expected · Beat\nAfter hours +1.0%")
+        outcome("EARNINGS · ZZQ.B | BEAT", "Quarterly result", "EPS         $1.10",
+                "Expected    $1.00", "After hours +1.0%"))
 
 
 def test_parse_symbols_keeps_the_class_separator():
@@ -782,7 +813,8 @@ def test_a_weekend_report_is_sent_on_monday_with_the_pre_market_move(mine):
     mine.bars["ZZQA"] = bars + [(mon, 102.0)]
     outcomes.run(now=ny(2026, 12, 21, 6, 30))
     assert body_of(monitor_texts()[0]) == (
-        "<b>EARNINGS · ZZQA</b>\n\nEPS $1.10 vs $1.00 expected · Beat\nPre-market +2.0%")
+        outcome("EARNINGS · ZZQA | BEAT", "Quarterly result", "EPS        $1.10",
+                "Expected   $1.00", "Pre-market +2.0%"))
 
 
 def test_a_report_with_no_time_is_measured_from_the_session_it_appears_in(mine):
@@ -796,7 +828,7 @@ def test_a_report_with_no_time_is_measured_from_the_session_it_appears_in(mine):
     assert monitor_texts() == []
     mine.earn["ZZQA"][0]["reported"] = 0.95
     outcomes.run(now=ny(2026, 12, 14, 16, 40))
-    assert body_of(monitor_texts()[0]).endswith("After hours +3.0%")
+    assert rows_of(monitor_texts()[0])[-1] == "After hours +3.0%"
 
 
 def test_fed_feed_date_without_a_zone_is_read_as_utc():
@@ -816,7 +848,7 @@ def test_a_report_with_no_time_gets_until_the_next_morning(mine):
     outcomes.run(now=ny(2026, 12, 14, 16, 30))
     mine.earn["ZZQA"][0]["reported"] = 0.95
     outcomes.run(now=ny(2026, 12, 14, 18, 15))
-    assert body_of(monitor_texts()[0]).endswith("After hours +3.0%")
+    assert rows_of(monitor_texts()[0])[-1] == "After hours +3.0%"
 
 
 def test_an_empty_feed_does_not_wipe_the_week(world):
@@ -871,7 +903,7 @@ def test_a_no_time_report_first_seen_next_morning_is_measured_after_the_close(mi
     outcomes.run(now=ny(2026, 12, 14, 19, 55))
     mine.earn["ZZQA"][0]["reported"] = 0.95
     outcomes.run(now=ny(2026, 12, 15, 6, 5))
-    assert body_of(monitor_texts()[0]).endswith("Pre-market +10.0%")
+    assert rows_of(monitor_texts()[0])[-1] == "Pre-market +10.0%"
 
 
 def test_a_failed_calendar_read_is_retried_after_30_minutes_not_every_run(world):
@@ -950,13 +982,14 @@ def test_several_figures_at_one_time_make_one_message(world):
     data_world(world)
     outcomes.run(now=DATA_AT + timedelta(minutes=26))
     assert [body_of(t) for t in monitor_texts()] == [
-        "<b>US DATA</b>\n\n"
-        "Core PCE inflation 0.2% vs 0.2% expected · As expected\n"
-        "GDP 4.3% vs 4.3% expected · As expected\n"
-        "Jobless claims 181K vs 190K expected · Stronger\n"
-        "Durable goods -1.6% vs -0.7% expected · Weaker\n"
-        "Durable goods without transport -0.2% vs 0.4% expected · Weaker\n"
-        "S&amp;P futures +0.05% in 15 min · Little reaction"]
+        outcome("US DATA | LITTLE REACTION", "Released 21:30 SGT 23 Dec", HEAD,
+                "Core PCE     0.2%  0.2% In line",
+                "GDP          4.3%  4.3% In line",
+                "Claims       181K  190K Stronger",
+                "Durables    -1.6% -0.7% Weaker",
+                "Ex-transp.  -0.2%  0.4% Weaker",
+                "",
+                "S&amp;P fut    +0.05% in 15 min")]
     outcomes.run(now=DATA_AT + timedelta(minutes=31))         # sent once only
     assert len(monitor_texts()) == 1 and DATA_KEY in state()["sent"]
     assert state()["actuals"] == {}
@@ -969,9 +1002,12 @@ def test_a_figure_alone_gets_its_own_title_and_a_real_zero_is_shown(world):
     world.yahoo = [("Retail Sales MM", at, 0.0), ("Retail Sales Ex-Autos MM", at, 0.0)]
     world.bars["ES=F"] = bars_around(at, 7000.0, 7000.0)
     outcomes.run(now=at + timedelta(minutes=26))
-    assert body_of(monitor_texts()[0]).startswith(
-        "<b>RETAIL SALES</b>\n\nRetail sales 0.0% vs 0.2% expected · Weaker\n"
-        "Retail sales without cars 0.0% vs 0.4% expected · Weaker\n")
+    assert body_of(monitor_texts()[0]) == (
+        outcome("RETAIL SALES | LITTLE REACTION", "Released 21:30 SGT 16 Dec", HEAD,
+                "Retail       0.0%  0.2% Weaker",
+                "Ex-autos     0.0%  0.4% Weaker",
+                "",
+                "S&amp;P fut    +0.00% in 15 min"))
     assert world.calls["pages"] == 0                  # no BEA figure was listed
 
 
@@ -983,8 +1019,9 @@ def test_a_late_figure_is_waited_for_then_named(world):
     outcomes.run(now=DATA_AT + timedelta(minutes=59))
     assert monitor_texts() == []
     outcomes.run(now=DATA_AT + timedelta(minutes=61))
-    text = body_of(monitor_texts()[0])
-    assert "Jobless claims · no figure yet" in text and "GDP 4.3%" in text
+    rows = rows_of(monitor_texts()[0])
+    assert "Claims     no figure yet" in rows
+    assert fig("GDP", "4.3%", "4.3%", "In line") in rows
     outcomes.run(now=DATA_AT + timedelta(minutes=66))
     assert len(monitor_texts()) == 1
 
@@ -997,9 +1034,10 @@ def test_a_late_figure_that_comes_in_time_is_added_to_the_ones_already_read(worl
     assert state()["actuals"][DATA_KEY]["gdp"] == 4.3
     world.pages, world.yahoo = {}, claims              # the other sources went away
     outcomes.run(now=DATA_AT + timedelta(minutes=31))
-    text = body_of(monitor_texts()[0])
-    assert "Core PCE inflation 0.2%" in text and "Jobless claims 181K" in text
-    assert "no figure yet" not in text
+    rows = rows_of(monitor_texts()[0])
+    assert fig("Core PCE", "0.2%", "0.2%", "In line") in rows
+    assert fig("Claims", "181K", "190K", "Stronger") in rows
+    assert "no figure yet" not in monitor_texts()[0]
 
 
 def test_no_figure_at_all_gives_up_once_after_three_hours(world):
@@ -1010,8 +1048,10 @@ def test_no_figure_at_all_gives_up_once_after_three_hours(world):
     outcomes.run(now=DATA_AT + timedelta(minutes=181))
     outcomes.run(now=DATA_AT + timedelta(minutes=186))
     assert [body_of(t) for t in monitor_texts()] == [
-        "<b>US DATA</b>\n\nNo official figure 3 hours after the release.\n"
-        "Check forexfactory.com/calendar."]
+        outcome("US DATA | NO FIGURE", "Released 21:30 SGT 23 Dec",
+                "Status     no official figure 3",
+                "           hours after the",
+                "           release") + "\n<b>Do:</b> Check forexfactory.com/calendar."]
     assert DATA_KEY in state()["gave_up"]
 
 
@@ -1020,9 +1060,9 @@ def test_yahoo_steps_in_when_the_bea_has_no_answer(world):
     world.pages = {}
     world.yahoo += [("GDP Final", DATA_AT, 4.3)]
     outcomes.run(now=DATA_AT + timedelta(minutes=26))
-    text = body_of(monitor_texts()[0])
-    assert "Core PCE inflation 0.9% vs 0.2% expected · Hotter" in text
-    assert "GDP 4.3%" in text
+    rows = rows_of(monitor_texts()[0])
+    assert fig("Core PCE", "0.9%", "0.2%", "Hotter") in rows
+    assert fig("GDP", "4.3%", "4.3%", "In line") in rows
 
 
 def test_yahoo_steps_in_when_the_bls_has_no_answer(world, monkeypatch):
@@ -1036,11 +1076,12 @@ def test_yahoo_steps_in_when_the_bls_has_no_answer(world, monkeypatch):
     world.yahoo[1] = ("Core CPI MM, SA", CPI_AT, 0.3)
     outcomes.run(now=CPI_AT + timedelta(minutes=31))
     assert body_of(monitor_texts()[0]) == (
-        "<b>CPI</b>\n\n"
-        "Headline 0.4% vs 0.3% expected · Hotter\n"
-        "Core 0.3% vs 0.3% expected · As expected\n"
-        "Year on year 2.8% vs 2.9% expected · Cooler\n"
-        "S&amp;P futures -0.45% in 15 min · Bearish")
+        outcome("CPI | BEARISH", "Consumer prices · 21:30 SGT 10 Dec", HEAD,
+                "Headline     0.4%  0.3% Hotter",
+                "Core         0.3%  0.3% In line",
+                "Yearly       2.8%  2.9% Cooler",
+                "",
+                "S&amp;P fut    -0.45% in 15 min"))
 
 
 def test_the_yearly_rate_and_wages_show_only_when_listed(world):
@@ -1048,7 +1089,7 @@ def test_the_yearly_rate_and_wages_show_only_when_listed(world):
     world.feed.append(ev("CPI y/y", CPI_AT, "2.9%", "3.0%"))
     world.bls["CUUR0000SA0"] = {(2025, 11): 324.0, (2026, 11): 336.0}
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
-    assert "Year on year 3.7% vs 2.9% expected · Hotter" in monitor_texts()[0]
+    assert fig("Yearly", "3.7%", "2.9%", "Hotter") in rows_of(monitor_texts()[0])
     jobs_world(world)
     world.bls["CES0500000003"] = {(2026, 10): 36.80, (2026, 11): 36.87}
     outcomes.STATE_FILE.unlink()
@@ -1057,7 +1098,7 @@ def test_the_yearly_rate_and_wages_show_only_when_listed(world):
     world.feed.append(ev("Average Hourly Earnings m/m", JOBS_AT, "0.3%", "0.2%"))
     outcomes.STATE_FILE.unlink()
     outcomes.run(now=JOBS_AT + timedelta(minutes=26))
-    assert "Wages 0.2% vs 0.3% expected · Cooler" in monitor_texts()[-1]
+    assert fig("Wages", "0.2%", "0.3%", "Cooler") in rows_of(monitor_texts()[-1])
 
 
 def test_job_openings_come_from_the_bls_two_months_back(world):
@@ -1070,8 +1111,10 @@ def test_job_openings_come_from_the_bls_two_months_back(world):
     world.bls["JTS000000000000000JOL"][(2026, 11)] = 7421.0
     outcomes.run(now=at + timedelta(minutes=31))
     assert body_of(monitor_texts()[0]) == (
-        "<b>JOB OPENINGS</b>\n\nJob openings 7.42M vs 7.65M expected · Weaker\n"
-        "S&amp;P futures +0.00% in 15 min · Little reaction")
+        outcome("JOB OPENINGS | LITTLE REACTION", "Released 23:00 SGT 6 Jan", HEAD,
+                "Openings    7.42M 7.65M Weaker",
+                "",
+                "S&amp;P fut    +0.00% in 15 min"))
 
 
 def test_only_figures_on_the_monday_list_are_tracked():
@@ -1085,17 +1128,43 @@ def test_only_figures_on_the_monday_list_are_tracked():
 
 
 @pytest.mark.parametrize("part,actual,forecast,line", [
-    ("claims", 194.0, "190K", "Jobless claims 194K vs 190K expected · As expected"),
-    ("claims", 196.0, "190K", "Jobless claims 196K vs 190K expected · Weaker"),
-    ("adp", 76.0, "50K", "ADP payrolls +76K vs +50K expected · Stronger"),
-    ("adp", -20.0, "5K", "ADP payrolls -20K vs +5K expected · Weaker"),
-    ("ism_prices", 70.2, "68.0", "ISM factory prices 70.2 vs 68.0 expected · Hotter"),
-    ("ism_services", 55.8, "56.0", "ISM services 55.8 vs 56.0 expected · Weaker"),
-    ("openings", 7690.0, "7.65M", "Job openings 7.69M vs 7.65M expected · As expected"),
-    ("sentiment", 56.4, "", "Consumer sentiment 56.4 · no forecast in the calendar"),
+    ("claims", 194.0, "190K", ("Claims", "194K", "190K", "In line")),
+    ("claims", 196.0, "190K", ("Claims", "196K", "190K", "Weaker")),
+    ("adp", 76.0, "50K", ("ADP jobs", "+76K", "+50K", "Stronger")),
+    ("adp", -20.0, "5K", ("ADP jobs", "-20K", "+5K", "Weaker")),
+    ("ism_prices", 70.2, "68.0", ("ISM prices", "70.2", "68.0", "Hotter")),
+    ("ism_services", 55.8, "56.0", ("ISM serv.", "55.8", "56.0", "Weaker")),
+    ("openings", 7690.0, "7.65M", ("Openings", "7.69M", "7.65M", "In line")),
+    ("sentiment", 56.4, "", ("Sentiment", "56.4", "n/a")),
 ])
 def test_data_lines(part, actual, forecast, line):
-    assert outcomes.data_line(part, actual, forecast) == line
+    label, value = outcomes.data_row(part, actual, forecast)
+    assert f"{label:<11}{value}" == fig(*line)
+
+
+def test_every_table_line_fits_the_card_and_keeps_its_columns():
+    """32 characters is the card's width; a label over 10 would push the
+    figures of the whole table to the right."""
+    names = {**outcomes.LABELS}
+    assert all(len(x) <= 10 for x in names.values()), names
+    wide = [outcomes.figure_row(x, "-10.5%", "-9.9%", "Stronger") for x in names.values()]
+    block = monitor._card_body([outcomes.FIGURE_HEAD, *wide]).split("\n")
+    assert len(block) == len(wide) + 1 and max(map(len, block)) == 32
+
+
+def test_a_forecast_too_wide_for_the_table_wraps_the_word_and_loses_nothing():
+    row = outcomes.data_row("durable", -9.3, "-10.7%")
+    assert monitor._card_body([row]).split("\n") == [
+        "Durables    -9.3% -10.7%", "           Stronger"]
+
+
+def test_no_message_uses_the_short_form_except_fear_and_greed():
+    """Kiian, 24 Dec 2026: every CONGRESS alert is a card. Fear & Greed is
+    only the shift, by his own wording (16 Dec 2026)."""
+    root = Path(outcomes.__file__).parent
+    uses = {p.name: p.read_text(encoding="utf-8").count("short_message(")
+            for p in root.glob("*.py")}
+    assert {k: v for k, v in uses.items() if v} == {"monitor.py": 2}   # def and F&G
 
 
 def test_every_data_row_has_a_line_and_a_yahoo_name():
@@ -1112,7 +1181,7 @@ def test_every_data_row_has_a_line_and_a_yahoo_name():
         if names[part]:
             assert [p for p, r in outcomes.DATA.items()
                     if r[3] and outcomes.re.fullmatch(r[3], names[part])] == [part]
-        assert outcomes.data_line(part, 1.0, "1.0").startswith(row[2])
+        assert outcomes.data_row(part, 1.0, "1.0")[0] == row[2]
 
 
 def test_core_pce_is_the_last_column_of_the_table():
@@ -1169,8 +1238,9 @@ def test_a_missing_part_of_cpi_is_waited_for_then_named(world):
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
     assert monitor_texts() == []
     outcomes.run(now=CPI_AT + timedelta(minutes=61))
-    assert "Year on year · no figure yet" in monitor_texts()[0]
-    assert "Headline 0.4%" in monitor_texts()[0]
+    rows = rows_of(monitor_texts()[0])
+    assert "Yearly     no figure yet" in rows
+    assert fig("Headline", "0.4%", "0.3%", "Hotter") in rows
 
 
 @pytest.mark.parametrize("day", [(2025, 4, 29), (2025, 5, 6)])   # both had March
@@ -1188,9 +1258,9 @@ def test_the_market_move_is_told_once_when_cpi_shares_the_minute(world):
     world.yahoo = [("Initial Jobless Clm", CPI_AT, 221.0)]
     outcomes.run(now=CPI_AT + timedelta(minutes=26))
     texts = [body_of(t) for t in monitor_texts()]
-    assert len(texts) == 2 and "Bearish" in texts[0]
-    assert texts[1] == ("<b>JOBLESS CLAIMS</b>\n\n"
-                        "Jobless claims 221K vs 190K expected · Weaker")
+    assert len(texts) == 2 and "BEARISH" in texts[0]
+    assert texts[1] == outcome("JOBLESS CLAIMS", "Released 21:30 SGT 10 Dec", HEAD,
+                               "Claims       221K  190K Weaker")
 
 
 def test_a_corrected_release_time_does_not_send_the_figures_again(world):
@@ -1243,12 +1313,12 @@ def test_a_figure_named_as_missing_is_still_sent_when_it_comes_out_later(world):
     world.feed = [ev("JOLTS Job Openings", at, "7.65M"), ev("ISM Services PMI", at, "56.0")]
     world.yahoo = [("ISM N-Mfg PMI", at, 55.8)]
     outcomes.run(now=at + timedelta(minutes=61))
-    assert "Job openings · no figure yet" in monitor_texts()[0]
+    assert "Openings   no figure yet" in rows_of(monitor_texts()[0])
     world.feed[0]["date"] = later.isoformat()                  # moved to 17:00
     world.bls = {"JTS000000000000000JOL": {(2026, 11): 7421.0}}
     outcomes.run(now=later + timedelta(minutes=61))
     assert len(monitor_texts()) == 2
-    assert "Job openings 7.42M vs 7.65M expected" in monitor_texts()[1]
+    assert fig("Openings", "7.42M", "7.65M", "Weaker") in rows_of(monitor_texts()[1])
 
 
 def test_a_give_up_message_is_saved_at_once(world, monkeypatch):

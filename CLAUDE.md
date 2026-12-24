@@ -41,7 +41,7 @@ Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesse
 | `trump.py` | OGE Form 278-T PDFs found via open-cabinet.org, downloaded only from `*.oge.gov`, OCR; `data/trump_trades.csv` |
 | `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback) |
 | `events.py` | Monday digest: high-impact US economic events in Singapore time (Forex Factory JSON) |
-| `tests/` | 420 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
+| `tests/` | 460 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
 | `.github/workflows/` | monitor, outcomes, congress, trump, earnings, events, heartbeat, diagnostics, tests |
 
 ## Data (repo-as-database)
@@ -66,7 +66,7 @@ GitHub repository secrets: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `SEC_USER_AGENT
 
 ## Messages
 
-Fear & Greed, event outcomes and earnings results use `monitor.short_message()` (Kiian, 16 Dec 2026): a bold title, a blank line, a few plain lines, no block, no note, no link. Every other alert is built with `monitor.card()`, the same shape as the OPTIONS bot:
+Every alert is built with `monitor.card()`, the same shape as the OPTIONS bot. Fear & Greed alone uses `monitor.short_message()` (Kiian, 16 Dec 2026): a bold title, a blank line, the shift. Do not use the short form for anything with more than one fact (D43; a test checks this). The card:
 `<b>TITLE · TICKER</b> · PRIORITY` / plain subtitle / plaintext number block (32 wide, 11-char label column, wraps under its column) / optional `<b>Why:</b>` (insider buys) / optional `<b>Do:</b>` / `<i>note</i>` / short tappable link. `telegram()` adds the `CONGRESS` chat-list header and the 🏛️ tag. Apps Script messages use the `WARNINGS` header and 🩺.
 
 ## Conventions
@@ -83,7 +83,7 @@ Fear & Greed, event outcomes and earnings results use `monitor.short_message()` 
 ```bash
 pip install -r requirements.txt -r requirements-dev.txt
 pip install -r requirements-outcomes.txt  # only for dry runs of outcomes.py
-python -m pytest -q                      # 420 tests, ~1 s, no network
+python -m pytest -q                      # 460 tests, ~1 s, no network
 python -m pyflakes *.py tests/*.py       # prints nothing when clean
 ```
 Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block wrapping; `rows_of()` gives block lines. For a threshold or parser change, replay the committed CSVs (or real filings) old vs new before shipping. The Tests workflow runs pytest + pyflakes on every pull request. Apps Script: `sim.js` in the Drive folder above runs with plain Node and compares a new `Kick.gs` and `Status.gs` with the live ones over a simulated week of 5-minute ticks (9 checks, 23 Dec 2026).
@@ -104,7 +104,7 @@ Read a sent message in a test with `body_of(tg.texts[0])`; `flat()` undoes block
 4. Keep `ubuntu-24.04`, Python 3.11, and the workflow **file names** (Kick.gs dispatches by name). GitHub Actions are pinned to a commit SHA with the version in a comment (checkout v4.4.0, setup-python v5.6.0; owner's choice, done 23 Dec 2026). A test refuses a bare tag.
 5. Status contract: `outcomes.py` writes `last_ok` to `state/outcomes_state.json` (the OUTCOMES row, which replaced HALTS on 16 Dec 2026), `monitor.py` writes ISO stamps to `state/health.json`; `Status.gs` reads both. Builds HQ reads the OUTCOMES, FILINGS and KICK rows for SCOUT CONGRESS.
 6. `heartbeat.yml` on its cron stands down when a clock run went green in the last 6 h 5 min, so a problem is reported once per slot. Kick.gs must start it before :17 (it does, at :00). Heartbeat silent when healthy; a red heartbeat run means Telegram refused the bot (that red run is what emails the owner).
-7. Every message keeps the CONGRESS header and 🏛️ tag, and buzzes (`disable_notification: false`). Every card keeps its plaintext block. The short messages (Fear & Greed, event outcomes, earnings results) have no block, by Kiian's choice (16 Dec 2026).
+7. Every message keeps the CONGRESS header and 🏛️ tag, and buzzes (`disable_notification: false`). Every card keeps its plaintext block. Only Fear & Greed has no block, by Kiian's choice (16 Dec 2026). Event outcomes and earnings results are cards since 24 Dec 2026.
 8. No token or key in code, docs or logs (`scrub()` redacts log lines). The chat id is private too.
 9. `Kick.gs` is shared with STOCKS SCOUT (`csp-scanner`, once the OPTIONS bot): change its CSP block only together with that bot. On 23 Dec 2026 only two things in it changed: the repo owner, and the warning title (STOCKS KICK FAILED, was OPTIONS).
 10. Never run or recreate the removed `setup()` / `deleteTriggers()`; use `checkTriggers` / `repairTriggers`.

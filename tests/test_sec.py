@@ -494,6 +494,20 @@ def test_watchlist_stake_alerts_high_with_the_stake_size(sec, tg):
     assert msg.startswith("<b>WATCHLIST STAKE") and "Stake      9.9% of class" in msg
     # "(activist)" became the subtitle's "13D, activist"
     assert sub.endswith("13D, activist") and "★ WATCHLIST" in head
+    # the note fits the form (24 Dec 2026): it used to call every stake passive
+    assert "<i>A 13D filer may push the company for changes.</i>" in msg
+
+
+def test_a_passive_watchlist_stake_gets_the_passive_note(sec, tg):
+    it = item(form="SC 13G", company="Target Inc", actual="SCHEDULE 13G")
+    folder = it["link"][:it["link"].rfind("/")]
+    sec.pages[it["link"]] = stake_page("Pershing Square Capital Management, L.P.")
+    sec.pages[f"{folder}/index.json"] = json.dumps({"directory": {"item": [{"name": "sc13g.htm"}]}})
+    sec.pages[f"{folder}/sc13g.htm"] = "<p>Percent of class represented by amount in row (11): 6.1%</p>"
+    assert monitor.handle_stake(it) is True
+    msg = body_of(tg.texts[0])
+    assert msg.split("\n")[1].endswith("13G, passive")
+    assert "holds the stake passively" in msg and "13D" not in msg
 
 
 def test_first_time_stake_by_an_unknown_holder_is_logged_not_pushed(sec, tg):

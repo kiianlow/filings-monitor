@@ -51,6 +51,7 @@ def test_sec_feed_silent_for_13_hours_is_reported_not_after_four_days(fleet):
     msg = body_of(fleet.texts[0])
     assert msg.startswith("<b>FILINGS NEED ATTENTION</b>")
     assert "last ok 13h ago (limit 12h)" in flat(msg)
+    assert msg.split("\n")[1] == "1 problem found by the heartbeat"
     assert "Still ok" in msg and "144" in msg
     # readable names (18 Nov 2026): not a bare "4", not internal labels
     assert "Form 4     last ok 13h ago" in rows_of(msg)
@@ -121,8 +122,16 @@ def test_alerts_stuck_in_an_outbox_for_over_an_hour_are_reported(fleet):
     monitor.heartbeat()
     msg = body_of(fleet.texts[0])
     msg = flat(msg)
-    assert "trump send" in msg and "2 alert(s) undelivered, oldest 3h" in msg
+    assert "trump send" in msg and "2 alerts undelivered, oldest 3h" in msg
     assert "congress send" not in msg.lower()
+
+
+def test_one_stuck_alert_reads_as_one(fleet):
+    monitor.save_json(monitor.STATE_DIR / "outbox_trump.json",
+                      [{"text": "a", "at": iso(3)}])
+    monitor.heartbeat()
+    msg = flat(body_of(fleet.texts[0]))
+    assert "1 alert undelivered, oldest 3h" in msg and "1 problem found" in msg
 
 
 def test_revoked_token_fails_the_run_because_no_message_can_say_so(fleet):

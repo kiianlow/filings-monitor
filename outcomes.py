@@ -2,36 +2,43 @@
 """
 outcomes.py - what came out of the big US releases, and earnings results
 
-Added 16 Dec 2026 at Kiian's request. Two kinds of short message, in the
-same plain style as the Fear & Greed one (bold title, blank line, a few
-lines, no block):
+Added 16 Dec 2026 at Kiian's request. Two kinds of message, both cards in
+the same shape as every other CONGRESS alert (monitor.card). Until 24 Dec
+2026 they were plain lines like the Fear & Greed message, which wrapped into
+a wall of text once a release had several figures (Kiian: "not the right
+message style for Congress").
 
   After a Fed rate decision, CPI, PPI or the jobs report, about 25 minutes
   after the release (Yahoo's futures data runs about 10 minutes behind):
 
-      CPI
+      CPI · BEARISH
+      Consumer prices · 21:30 SGT 10 Dec
+                 Actual  Exp.
+      Headline     0.4%  0.3% Hotter
+      Core         0.3%  0.3% In line
 
-      Headline 0.4% vs 0.3% expected · Hotter
-      Core 0.3% vs 0.3% expected · As expected
-      S&P futures -0.45% in 15 min · Bearish
+      S&P fut    -0.45% in 15 min
 
   After the other big US figures on the Monday list (Core PCE, GDP, retail
   sales, ISM, ADP, jobless claims, durable goods, consumer sentiment), one
   message per release time (added 24 Dec 2026, Kiian: "ensure that i will
   receive the events results"):
 
-      US DATA
+      US DATA · LITTLE REACTION
+      Released 21:30 SGT 23 Dec
+                 Actual  Exp.
+      Core PCE     0.2%  0.2% In line
+      GDP          4.3%  4.3% In line
+      Claims       181K  190K Stronger
 
-      Core PCE inflation 0.2% vs 0.2% expected · As expected
-      GDP 4.3% vs 4.3% expected · As expected
-      Jobless claims 181K vs 190K expected · Stronger
-      S&P futures +0.05% in 15 min · Little reaction
+      S&P fut    +0.05% in 15 min
 
   After a company on the private MY_TICKERS list reports:
 
-      EARNINGS · ACME
-
-      EPS $0.95 vs $0.85 expected · Beat
+      EARNINGS · ACME · BEAT
+      Quarterly result
+      EPS         $0.95
+      Expected    $0.85
       After hours +4.2%
 
 Where the numbers come from:
@@ -82,9 +89,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 from events import THIS_WEEK, fetch_week, wanted
-from monitor import (DOT, STATE_DIR, flush_outbox, load_json, log,
+from monitor import (DOT, STATE_DIR, card, flush_outbox, load_json, log,
                      parse_symbols, save_json, seal, secret_key,
-                     short_message, telegram, unseal)
+                     telegram, unseal)
 
 STATE_FILE = STATE_DIR / "outcomes_state.json"
 
@@ -106,7 +113,6 @@ MARKET_WAIT_MIN = 60          # wait this long for Yahoo's futures bars, then
                               # send without the move
 OUTCOME_GIVE_UP_MIN = 180     # no official figure by then: say so, stop trying
 OUTCOME_MAX_AGE_H = 24        # older than this when first seen: no longer news
-LATE_NOTE_MIN = 60            # a message later than this says when it came out
 
 # The reaction label, on the move as shown (two decimals), so the word and
 # the number never disagree. 0.3% in 15 minutes is a clear move for S&P 500
@@ -114,7 +120,7 @@ LATE_NOTE_MIN = 60            # a message later than this says when it came out
 BULLISH_PCT = 0.3
 BEARISH_PCT = -0.3
 
-# Payrolls this close to the forecast, in thousands, read "As expected".
+# Payrolls this close to the forecast, in thousands, read "In line".
 # The monthly figure's own sampling error is about +/-100K, so a 10K miss
 # is noise. Inflation and the unemployment rate compare at the 0.1 shown.
 PAYROLLS_IN_LINE_K = 10
@@ -188,44 +194,47 @@ TRACKED = {
 #   part: (Forex Factory titles, message title when it is alone, label,
 #          Yahoo calendar name or None, how it is written, how it is worded)
 DATA = {
-    "pce": (("core pce price index m/m",), "PCE INFLATION", "Core PCE inflation",
+    "pce": (("core pce price index m/m",), "PCE INFLATION", "Core PCE",
             r"Core PCE Price Index MM", "pct", "price"),
     "gdp": (("advance gdp q/q", "prelim gdp q/q", "final gdp q/q"), "GDP", "GDP",
             r"GDP (Advance|2nd Estimate|Prelim|Final)", "pct", "growth"),
-    "retail": (("retail sales m/m",), "RETAIL SALES", "Retail sales",
+    "retail": (("retail sales m/m",), "RETAIL SALES", "Retail",
                r"Retail Sales MM", "pct", "growth"),
     "retail_core": (("core retail sales m/m",), "RETAIL SALES",
-                    "Retail sales without cars",
+                    "Ex-autos",
                     r"Retail Sales Ex-Autos MM", "pct", "growth"),
     "ism_factory": (("ism manufacturing pmi",), "ISM MANUFACTURING",
-                    "ISM manufacturing", r"ISM Manufacturing PMI", "index", "growth"),
+                    "ISM mfg", r"ISM Manufacturing PMI", "index", "growth"),
     "ism_prices": (("ism manufacturing prices",), "ISM MANUFACTURING",
-                   "ISM factory prices", r"ISM Mfg Prices Paid", "index", "price"),
-    "ism_services": (("ism services pmi",), "ISM SERVICES", "ISM services",
+                   "ISM prices", r"ISM Mfg Prices Paid", "index", "price"),
+    "ism_services": (("ism services pmi",), "ISM SERVICES", "ISM serv.",
                      r"ISM N-Mfg PMI", "index", "growth"),
-    "adp": (("adp non-farm employment change",), "ADP JOBS", "ADP payrolls",
+    "adp": (("adp non-farm employment change",), "ADP JOBS", "ADP jobs",
             r"ADP National Employment", "jobs", "growth"),
-    "claims": (("unemployment claims",), "JOBLESS CLAIMS", "Jobless claims",
+    "claims": (("unemployment claims",), "JOBLESS CLAIMS", "Claims",
                r"Initial Jobless Clm", "claims", "claims"),
-    "openings": (("jolts job openings",), "JOB OPENINGS", "Job openings",
+    "openings": (("jolts job openings",), "JOB OPENINGS", "Openings",
                  None, "openings", "growth"),       # not in Yahoo's calendar
     "wage_costs": (("employment cost index q/q",), "WAGE COSTS", "Wage costs",
                    r"Employment Costs", "pct", "price"),
-    "durable": (("durable goods orders m/m",), "DURABLE GOODS", "Durable goods",
+    "durable": (("durable goods orders m/m",), "DURABLE GOODS", "Durables",
                 r"Durable Goods", "pct", "growth"),
     "durable_core": (("core durable goods orders m/m",), "DURABLE GOODS",
-                     "Durable goods without transport",
+                     "Ex-transp.",
                      r"Durables Ex-Transport", "pct", "growth"),
     "sentiment": (("prelim uom consumer sentiment", "revised uom consumer sentiment"),
-                  "CONSUMER SENTIMENT", "Consumer sentiment",
+                  "CONSUMER SENTIMENT", "Sentiment",
                   r"U Mich Sentiment (Prelim|Final)", "index", "growth"),
     "confidence": (("cb consumer confidence",), "CONSUMER CONFIDENCE",
-                   "Consumer confidence", r"Consumer Confidence", "index", "growth"),
+                   "Confidence", r"Consumer Confidence", "index", "growth"),
 }
 TRACKED.update({title: ("DATA", part) for part, row in DATA.items() for title in row[0]})
 
 TITLES = {"CPI": "CPI", "PPI": "PPI", "JOBS": "JOBS", "FED": "FED RATE",
           "DATA": "US DATA"}
+# The plain words under the title. The other figures are named in the block.
+SUBTITLES = {"CPI": "Consumer prices", "PPI": "Producer prices",
+             "JOBS": "Monthly jobs report", "FED": "Fed decision"}
 PART_ORDER = {"CPI": ("headline", "core", "yearly"), "PPI": ("headline", "core"),
               "JOBS": ("payrolls", "unemployment", "wages"), "FED": ("rate",),
               "DATA": tuple(DATA)}
@@ -780,45 +789,62 @@ def futures_move(when):
     return (after[-1] / before[-1] - 1) * 100
 
 
-def market_line(move):
+def market_word(move):
+    """The market's measured first reaction, the tag beside the title."""
     if move is None:
-        return "S&P futures move not available"
+        return ""
     m = tidy(move, 2)
-    word = ("Bullish" if m >= BULLISH_PCT else
-            "Bearish" if m <= BEARISH_PCT else "Little reaction")
-    return f"S&P futures {m:+.2f}% in {MARKET_WINDOW_MIN} min{DOT}{word}"
+    return ("BULLISH" if m >= BULLISH_PCT else
+            "BEARISH" if m <= BEARISH_PCT else "LITTLE REACTION")
+
+
+def market_row(move):
+    return ("S&P fut", "not available" if move is None
+            else f"{tidy(move, 2):+.2f}% in {MARKET_WINDOW_MIN} min")
 
 
 # ---------------------------------------------------------------
-# The messages
+# The messages: cards like every other CONGRESS alert (24 Dec 2026)
 # ---------------------------------------------------------------
+
+FIGURE_HEAD = ("", "Actual  Exp.")
+
+
+def figure_row(label, actual, expected="", word=""):
+    """One line of the table: label (11, card's column), actual (6), expected
+    (5) and a word of at most 8 letters, 32 wide together. Labels stay at 10
+    characters or fewer so the column does not move. A 6-character
+    forecast (-10.4% for durable goods, 10.05M openings) is one too many next
+    to "Stronger": card() then puts the word on its own line, nothing is cut."""
+    return label, f"{actual:>6} {expected:>5} {word}".rstrip()
+
 
 def _word(diff, up, down):
-    return up if diff > 0 else down if diff < 0 else "As expected"
+    return up if diff > 0 else down if diff < 0 else "In line"
 
 
-def inflation_line(label, actual, forecast):
+def percent_row(label, actual, forecast, up="Hotter", down="Cooler", sign=1):
+    """`sign` -1 where a higher number is the weaker one (the jobless rate)."""
     fc = ff_number(forecast)
     if fc is None:
-        return f"{label} {actual:.1f}%{DOT}no forecast in the calendar"
-    diff = tidy(actual - tidy(fc, 1), 1)
-    return (f"{label} {actual:.1f}% vs {tidy(fc, 1):.1f}% expected"
-            f"{DOT}{_word(diff, 'Hotter', 'Cooler')}")
+        return figure_row(label, f"{actual:.1f}%", "n/a")
+    fc = tidy(fc, 1)
+    return figure_row(label, f"{actual:.1f}%", f"{fc:.1f}%",
+                      _word(sign * tidy(actual - fc, 1), up, down))
 
 
-def payrolls_line(actual, forecast):
+def payrolls_row(actual, forecast):
     fc = ff_number(forecast)
     if fc is None:
-        return f"Payrolls {actual:+d}K{DOT}no forecast in the calendar"
+        return figure_row("Payrolls", f"{actual:+d}K", "n/a")
     diff = actual - fc
-    word = ("As expected" if abs(diff) <= PAYROLLS_IN_LINE_K
+    word = ("In line" if abs(diff) <= PAYROLLS_IN_LINE_K
             else _word(diff, "Stronger", "Weaker"))
-    return f"Payrolls {actual:+d}K vs {int(round(fc)):+d}K expected{DOT}{word}"
+    return figure_row("Payrolls", f"{actual:+d}K", f"{int(round(fc)):+d}K", word)
 
 
-def data_line(part, actual, forecast):
-    """One line of a DATA message, for example
-    'GDP 4.3% vs 4.3% expected · As expected'."""
+def data_row(part, actual, forecast):
+    """One line of a DATA message: GDP, 4.3%, 4.3%, In line."""
     _, _, label, _, form, words = DATA[part]
     fc = ff_number(forecast)
 
@@ -827,22 +853,22 @@ def data_line(part, actual, forecast):
                 "jobs": f"{round(x):+d}K", "claims": f"{round(x)}K",
                 "openings": f"{x / 1000:.2f}M"}[form]
     if fc is None:
-        return f"{label} {show(actual)}{DOT}no forecast in the calendar"
+        return figure_row(label, show(actual), "n/a")
     diff = tidy(actual - tidy(fc, 1), 1)
     band = {"jobs": PAYROLLS_IN_LINE_K, "claims": CLAIMS_IN_LINE_K,
             "openings": OPENINGS_IN_LINE_K}.get(form, 0)
     if abs(diff) <= band:
-        word = "As expected"
+        word = "In line"
     elif words == "price":
         word = _word(diff, "Hotter", "Cooler")
     else:
         # More people claiming is the weaker labour market.
         word = _word(-diff if words == "claims" else diff, "Stronger", "Weaker")
-    return f"{label} {show(actual)} vs {show(fc)} expected{DOT}{word}"
+    return figure_row(label, show(actual), show(fc), word)
 
 
-LABELS = {"headline": "Headline", "core": "Core", "yearly": "Year on year",
-          "payrolls": "Payrolls", "unemployment": "Unemployment", "wages": "Wages",
+LABELS = {"headline": "Headline", "core": "Core", "yearly": "Yearly",
+          "payrolls": "Payrolls", "unemployment": "Jobless", "wages": "Wages",
           **{part: row[2] for part, row in DATA.items()}}
 
 
@@ -861,69 +887,62 @@ def outcome_title(rel):
     return names.pop() if rel["kind"] == "DATA" and len(names) == 1 else TITLES[rel["kind"]]
 
 
-def jobless_line(actual, forecast):
-    fc = ff_number(forecast)
-    if fc is None:
-        return f"Unemployment {actual:.1f}%{DOT}no forecast in the calendar"
-    diff = tidy(actual - tidy(fc, 1), 1)
-    # A higher jobless rate is the weaker labour market.
-    return (f"Unemployment {actual:.1f}% vs {tidy(fc, 1):.1f}% expected"
-            f"{DOT}{_word(-diff, 'Stronger', 'Weaker')}")
+def outcome_sub(rel):
+    """What it is and when it came out, always in Singapore time."""
+    t = parse_time(rel["when"]).astimezone(SGT)
+    at = f"{t:%H:%M} SGT {t.day} {t:%b}"
+    what = SUBTITLES.get(rel["kind"])
+    return f"{what}{DOT}{at}" if what else f"Released {at}"
 
 
-def fed_lines(decision, part):
+def fed_rows(decision, part):
     lo, hi = decision["low"], decision["high"]
-    if decision["action"] == "Hold":
-        first = f"Hold at {lo:.2f}-{hi:.2f}%"
-    elif decision["change"] is not None:
-        first = f"{decision['action']} {decision['change']:.2f}% to {lo:.2f}-{hi:.2f}%"
-    else:
-        first = f"{decision['action']} to {lo:.2f}-{hi:.2f}%"
+    step = decision["change"]
+    rows = [("Decision", decision["action"] + (f" {step:.2f}%" if step else "")),
+            ("Rate", f"{lo:.2f}-{hi:.2f}%")]
     # Forex Factory gives the top of the range as the forecast.
     fc, prev = ff_number(part.get("forecast")), ff_number(part.get("previous"))
     if fc is None:
-        return [first, "No forecast in the calendar"]
-    surprise = "As expected" if abs(fc - hi) < 0.005 else "Surprise"
+        return rows + [("Expected", "n/a")]
+    surprise = "In line" if abs(fc - hi) < 0.005 else "Surprise"
     if prev is None:
-        return [first, f"Expected top of {fc:.2f}%{DOT}{surprise}"]
+        return rows + [("Expected", [f"top {fc:.2f}%", surprise])]
     expect = "a hike" if fc > prev else "a cut" if fc < prev else "a hold"
-    return [first, f"Expected {expect}{DOT}{surprise}"]
+    return rows + [("Expected", [expect, surprise])]
 
 
-def outcome_message(rel, actual, move, now, shared=False):
+def outcome_message(rel, actual, move, shared=False):
     """`shared`: a bigger release came out at the same minute, so the market's
     move is told in that message only."""
-    kind, when = rel["kind"], parse_time(rel["when"])
-    parts = rel.get("parts") or {}
-    lines = []
-    if now - when > timedelta(minutes=LATE_NOTE_MIN):
-        t = when.astimezone(SGT)
-        lines.append(f"Released {t:%H:%M} SGT {t.day} {t:%b}")
-    if kind == "FED":
-        lines += fed_lines(actual, parts.get("rate") or {})
+    kind, parts = rel["kind"], rel.get("parts") or {}
+    rows = (fed_rows(actual, parts.get("rate") or {}) if kind == "FED"
+            else [FIGURE_HEAD])
     for part in PART_ORDER[kind] if kind != "FED" else ():
         if part in missing_parts(rel, actual):
-            lines.append(f"{LABELS[part]}{DOT}no figure yet")
+            rows.append((LABELS[part], "no figure yet"))
         if part not in actual or (part in ONLY_IF_LISTED and part not in parts):
             continue
         fc = (parts.get(part) or {}).get("forecast")
         if kind == "DATA":
-            lines.append(data_line(part, actual[part], fc))
+            rows.append(data_row(part, actual[part], fc))
         elif part == "payrolls":
-            lines.append(payrolls_line(actual[part], fc))
+            rows.append(payrolls_row(actual[part], fc))
         elif part == "unemployment":
-            lines.append(jobless_line(actual[part], fc))
+            rows.append(percent_row(LABELS[part], actual[part], fc,
+                                    "Stronger", "Weaker", sign=-1))
         else:
-            lines.append(inflation_line(LABELS[part], actual[part], fc))
+            rows.append(percent_row(LABELS[part], actual[part], fc))
     if not shared:
-        lines.append(market_line(move))
-    return short_message(outcome_title(rel), lines)
+        rows += [None, market_row(move)]
+    return card(outcome_title(rel), rows, sub=outcome_sub(rel),
+                tag="" if shared else market_word(move))
 
 
 def give_up_message(rel):
-    return short_message(outcome_title(rel), [
-        f"No official figure {OUTCOME_GIVE_UP_MIN // 60} hours after the release.",
-        f"Check {WHERE[rel['kind']]}."])
+    return card(outcome_title(rel), [
+        ("Status", f"no official figure {OUTCOME_GIVE_UP_MIN // 60} hours "
+                   "after the release")],
+        tag="NO FIGURE", sub=outcome_sub(rel), do=f"Check {WHERE[rel['kind']]}.")
 
 
 def actual_for(rel, have=None):
@@ -1017,7 +1036,7 @@ def run_releases(state, now):
         if move is None and not shared and now < when + timedelta(minutes=MARKET_WAIT_MIN):
             log(f"outcomes: {key} waiting for the futures bars")
             continue
-        if telegram(outcome_message(rel, actual, move, now, shared)):
+        if telegram(outcome_message(rel, actual, move, shared)):
             # A figure named as missing gets no day key: it may come later.
             days = day_keys({**rel, "parts": actual}) if days else []
             sent += [key, *([month] if month else []), *days]
@@ -1058,12 +1077,21 @@ def eps_text(x):
     return f"-${abs(x):.2f}" if x < 0 else f"${x:.2f}"
 
 
-def eps_line(reported, estimate):
+def eps_word(reported, estimate):
     if estimate is None:
-        return f"EPS {eps_text(reported)}{DOT}no estimate"
+        return ""
     diff = round(reported, 2) - round(estimate, 2)
-    word = "In line" if abs(diff) < EPS_IN_LINE else ("Beat" if diff > 0 else "Miss")
-    return f"EPS {eps_text(reported)} vs {eps_text(estimate)} expected{DOT}{word}"
+    return ("IN LINE" if abs(diff) < EPS_IN_LINE else "BEAT" if diff > 0 else "MISS")
+
+
+def earnings_message(ticker, reported, estimate, label, move):
+    """The result card. `label` is After hours, Pre-market, or Today for a
+    report during the session."""
+    return card(f"EARNINGS{DOT}{ticker}", [
+        ("EPS", eps_text(reported)),
+        ("Expected", "no estimate" if estimate is None else eps_text(estimate)),
+        (label, "no trades yet" if move is None else f"{tidy(move, 1):+.1f}%"),
+    ], tag=eps_word(reported, estimate), sub="Quarterly result")
 
 
 def _regular(t):
@@ -1227,12 +1255,9 @@ def run_earnings(state, now):
         label, move = earnings_move(yahoo_symbol(t), start, now)
         if move is None and now - start < timedelta(minutes=EARNINGS_MOVE_WAIT_MIN):
             continue
-        move_line = (f"{label}: no trades yet" if move is None
-                     else f"{label} {tidy(move, 1):+.1f}%")
         # outbox=False: a failed send must not be written to the public
         # repo with the ticker in it. Not marked sent, so the next run tries.
-        if telegram(short_message(f"EARNINGS{DOT}{t}",
-                                  [eps_line(row["reported"], est), move_line]),
+        if telegram(earnings_message(t, row["reported"], est, label, move),
                     outbox=False):
             sent.append(k)
     cutoff = _ny_day(now - timedelta(days=EARNINGS_KEEP_DAYS))
