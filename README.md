@@ -48,7 +48,7 @@ Secrets live in **Settings > Secrets and variables > Actions**. Nothing secret i
 | `TELEGRAM_TOKEN` | yes | the bot that posts |
 | `TELEGRAM_CHAT_ID` | yes | the channel to post to |
 | `SEC_USER_AGENT` | yes | your name and email, which the SEC requires on every request |
-| `FINNHUB_KEY` | no | market cap floor for insider buys, and an earnings fallback. Not set today |
+| `FINNHUB_KEY` | no | market cap floor for insider buys, and an earnings fallback. Set 24 Dec 2026 |
 | `MY_TICKERS` | no | your holdings and watchlist, comma separated. Insider buys and big proposed sales in these always count, and their earnings results are sent. Private: never printed or stored in the clear. Not set means neither |
 | `BLS_API_KEY` | no | a free BLS key: 500 requests a day instead of 25 for the event outcomes |
 

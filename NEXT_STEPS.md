@@ -49,7 +49,7 @@ None is approved or open. Raise one only if Kiian asks (his rule of 16 Dec 2026:
 |---|---|
 | Cluster floor | $250,000 (owner will change it himself) |
 | Widen stake alerts | no |
-| Finnhub key (market cap floor, earnings fallback) | settled: no key (Kiian, 2 Dec 2026) |
+| Finnhub key (market cap floor, earnings fallback) | settled: key set (Kiian, 24 Dec 2026), reverses his 2 Dec 2026 choice |
 | Pin actions to SHAs | settled: yes (Kiian, 2 Dec 2026), done 23 Dec 2026 with the repo move |
 | Remove `kiianlow` as collaborator on `csp-scanner`; delete the fork `kiianlow/filings-monitor` | settled: the fork was deleted and both repos moved to kiianlow on 23 Dec 2026 |
 

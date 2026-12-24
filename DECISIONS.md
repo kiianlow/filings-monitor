@@ -67,7 +67,7 @@ Decisions that shape this project, so they are not re-argued or quietly reversed
 - **Status:** Owner rule for the action versions; Review when GitHub drops Node 20 forcing.
 
 ### D13. 13D/13G stake alerts stay watchlist-only; no market cap floor
-- **Problem:** widening stakes risks noise; the cap floor needs a (free) Finnhub key, which is not set.
+- **Problem:** widening stakes risks noise; the cap floor needs a (free) Finnhub key, which was not set (it is since 24 Dec 2026, D41).
 - **Chosen:** keep as is; first-time non-institutional filings are logged at LOW so the volume can be measured. **Reverse:** `STAKES_NOTABLE_ONLY = False`; set `FINNHUB_KEY`.
 - **Status:** Review after about 30 days of LOW rows.
 
@@ -216,3 +216,9 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - **Chosen:** the commits the v4 and v5 tags pointed to on 23 Dec 2026 (checkout v4.4.0, setup-python v5.6.0), so nothing about the runs changed. A test refuses a bare tag.
 - **Trade-off:** fixes no longer arrive by themselves. Move the pin on purpose, and run Diagnostics after.
 - **Status:** Owner.
+
+### D41. The Finnhub key is set (Kiian, 24 Dec 2026)
+- **Problem:** Nasdaq's calendar times out from GitHub's machines since 20 Dec 2026, so the digest for the week of 21 Dec never went out. The fallback had no key.
+- **Chosen:** a free Finnhub key in the secret `FINNHUB_KEY`. Reverses his 2 Dec 2026 choice of no key.
+- **Trade-off:** the same key turns on `MIN_MARKET_CAP`. Insider buys in companies under $300M no longer alert, famous filers and `MY_TICKERS` included, and leave no row in `alerts.csv`.
+- **Status:** Owner. **Reverse:** delete the secret.

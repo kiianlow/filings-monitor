@@ -2,6 +2,15 @@
 
 Newest first. One entry per deploy. Each entry says what changed, why, how it was tested, and anything decided on the owner's behalf so it can be reversed.
 
+## 2026-12-24 — Finnhub key set, and Diagnostics proves it reads real entries
+
+| Change | What it does |
+|---|---|
+| `FINNHUB_KEY` (Kiian) | The weekly earnings digest has its second source: Nasdaq times out from GitHub since 20 Dec 2026. Also turns on the $300M floor for insider buys (D41) |
+| Diagnostics (Claude) | The Finnhub check reads the last 14 and the next 30 days too. In a quiet week "0 entries" alone proved nothing |
+
+No change to what the bot sends, other than the two effects of the key.
+
 ## 2026-12-23 — Repo moved to kiianlow, Trump and the heartbeat on the clock, Actions pinned
 
 | Change | What it does |

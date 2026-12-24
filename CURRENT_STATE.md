@@ -76,10 +76,10 @@ GitHub Actions (this public repo, Python 3.11, ubuntu-24.04) + repo as database 
 | House Clerk index ZIP and PDFs | working (Diagnostics: 473 PTRs in the 2026 index) |
 | open-cabinet.org index → OGE PDFs | working (Diagnostics: 20 documents) |
 | CNN Fear & Greed | working (Diagnostics) |
-| Nasdaq earnings calendar | working (Diagnostics) |
+| Nasdaq earnings calendar | times out from GitHub since 20 Dec 2026 (Diagnostics, checked again 24 Dec). Finnhub takes over |
 | Forex Factory weekly JSON | this week working; next week 404 until it is published (normal) |
 | Telegram Bot API | working (heartbeat check, status card) |
-| Finnhub | not configured |
+| Finnhub | key set by Kiian 24 Dec 2026, answers (Diagnostics) |
 
 ## Database (repo files)
 
@@ -118,7 +118,7 @@ None known.
 - Congress: scanned or handwritten PTRs cannot be read; they are announced as "OPEN MANUALLY". Options detail (strike, expiry) is not extracted.
 - Trump PDFs are OCR'd; ticker resolution covers the names seen so far (aliases in `trump.py`).
 - Form 4 holding change is approximate on joint filings.
-- 13D/13G alerts are watchlist-only; no market cap floor (no Finnhub key).
+- 13D/13G alerts are watchlist-only; no market cap floor. Insider buys do have one since 24 Dec 2026: a company under $300M is dropped and gets no row in `alerts.csv` (`buys.csv` keeps it).
 - Repo history grows by about 290 commits a day.
 - Card width 32 is the OPTIONS bot's choice, not measured on the owner's phone.
 

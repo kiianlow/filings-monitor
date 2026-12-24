@@ -314,8 +314,19 @@ def connectivity_test():
 
     print(f"\n[Finnhub] key present: {'yes' if FINNHUB_KEY else 'no'}")
     if FINNHUB_KEY:
-        fh = fetch_finnhub(day, day + timedelta(days=5))
-        print("  FAILED." if fh is None else f"  OK. {len(fh)} entries.")
+        # A quiet week answers with nothing, which looks the same as an answer
+        # that could not be read. The last two weeks and the next month show
+        # that real entries come through.
+        today = datetime.now(timezone.utc).date()
+        for label, a, b in (("next 5 days", day, day + timedelta(days=5)),
+                            ("last 14 days", today - timedelta(days=14), today),
+                            ("next 30 days", today, today + timedelta(days=30))):
+            fh = fetch_finnhub(a, b)
+            if fh is None:
+                print(f"  {label}: FAILED.")
+                continue
+            names = ", ".join(f"{r['symbol']} {r['date']}" for r in fh[:4])
+            print(f"  {label}: OK. {len(fh)} watchlist entries. {names}")
 
     print("\n=== END ===")
 

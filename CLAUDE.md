@@ -39,7 +39,7 @@ Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesse
 | `outcomes.py` | event outcomes after the Fed, CPI, PPI and jobs releases (Forex Factory, BLS API, Fed feed, Yahoo ES=F); earnings results for `MY_TICKERS` (Yahoo via yfinance) |
 | `congress.py` | House Clerk PTR index ZIP + PDFs (pdfplumber): one message per filing; `data/congress_trades.csv` |
 | `trump.py` | OGE Form 278-T PDFs found via open-cabinet.org, downloaded only from `*.oge.gov`, OCR; `data/trump_trades.csv` |
-| `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback if a key is set) |
+| `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback) |
 | `events.py` | Monday digest: high-impact US economic events in Singapore time (Forex Factory JSON) |
 | `tests/` | 420 pytest tests, network blocked, fake Telegram, every test sandboxed to a temp `state/` and `data/` (autouse fixture) |
 | `.github/workflows/` | monitor, outcomes, congress, trump, earnings, events, heartbeat, diagnostics, tests |
@@ -62,7 +62,7 @@ Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesse
 
 ## Configuration (names only, never values)
 
-GitHub repository secrets: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `SEC_USER_AGENT` (required); `FINNHUB_KEY` (optional, not set: market cap floor and earnings fallback off); `MY_TICKERS` (optional, private: Kiian's holdings and watchlist, comma separated, read by monitor.yml and outcomes.yml; not set means no earnings results and no private names); `BLS_API_KEY` (optional: BLS limit 500 a day instead of 25). Env flag `SENATE_ENABLED` (off: the Senate site blocks GitHub). Apps Script Script Properties: `TELEGRAM_TOKEN`, `GH_DISPATCH_TOKEN` (fine-grained, Actions on filings-monitor and csp-scanner, no expiry by owner's choice), `STATUS_KEY`, `SPREADSHEET_ID`. Thresholds are named constants at the top of each module with a comment saying why (see README "dials").
+GitHub repository secrets: `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `SEC_USER_AGENT` (required); `FINNHUB_KEY` (optional, set 24 Dec 2026: turns on the $300M market cap floor for insider buys and the earnings fallback); `MY_TICKERS` (optional, private: Kiian's holdings and watchlist, comma separated, read by monitor.yml and outcomes.yml; not set means no earnings results and no private names); `BLS_API_KEY` (optional: BLS limit 500 a day instead of 25). Env flag `SENATE_ENABLED` (off: the Senate site blocks GitHub). Apps Script Script Properties: `TELEGRAM_TOKEN`, `GH_DISPATCH_TOKEN` (fine-grained, Actions on filings-monitor and csp-scanner, no expiry by owner's choice), `STATUS_KEY`, `SPREADSHEET_ID`. Thresholds are named constants at the top of each module with a comment saying why (see README "dials").
 
 ## Messages
 

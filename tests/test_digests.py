@@ -308,3 +308,25 @@ def test_quiet_events_week_still_counts(ff, tg):
     events.run_digest()
     events.run_digest()
     assert len(tg.sent) == 1 and "No high impact US events" in flat(tg.texts[0])
+
+
+def test_finnhub_check_reads_a_past_and_a_coming_range(monkeypatch, capsys):
+    """A quiet week answers with nothing, so the check also asks for the last
+    14 and the next 30 days, and names what came back (24 Dec 2026)."""
+    asked = []
+
+    def fake(a, b):
+        asked.append((b - a).days)
+        return ([{"date": "2026-12-17", "symbol": "AAA", "name": "", "when": ""}]
+                if (b - a).days == 14 else None if (b - a).days == 30 else [])
+
+    monkeypatch.setattr(earnings, "FINNHUB_KEY", "SECRETKEY")
+    monkeypatch.setattr(earnings, "fetch_finnhub", fake)
+    monkeypatch.setattr(earnings, "fetch_nasdaq", lambda d, debug=False: None)
+    monkeypatch.setattr(earnings.time, "sleep", lambda s: None)
+    earnings.connectivity_test()
+    out = capsys.readouterr().out
+    assert asked == [5, 14, 30]
+    assert "next 5 days: OK. 0 watchlist entries." in out
+    assert "last 14 days: OK. 1 watchlist entries. AAA 2026-12-17" in out
+    assert "next 30 days: FAILED." in out and "SECRETKEY" not in out
