@@ -12168,3 +12168,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-23T23:26:35+00:00,FORM_144,LFTO,"Liftoff Mobile, Inc.",proposed sale $309K,308852,,https://www.sec.gov/Archives/edgar/data/2108300/000195824426000828/0001958244-26-000828-index.htm,LOW
 2026-12-23T23:31:49+00:00,INSIDER_BUY,,Keenova Therapeutics plc,"Silver Point Capital, L.P. $13.74M",13737500,2,https://www.sec.gov/Archives/edgar/data/1567892/000119312526508899/0001193125-26-508899-index.htm,LOW
 2026-12-23T23:36:32+00:00,STAKE_13G,,Adagene Inc.,Adagene Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1818838/000093583626000679/0000935836-26-000679-index.htm,LOW
+2026-12-24T00:06:42+00:00,STAKE_13G,,Jaguar Uranium Corp.,Jaguar Uranium Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2039273/000201163626000002/0002011636-26-000002-index.htm,LOW
