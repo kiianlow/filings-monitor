@@ -12174,3 +12174,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-24T00:41:39+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,Cacioppo James $123K,123000,0,https://www.sec.gov/Archives/edgar/data/1909747/000162828026081191/0001628280-26-081191-index.htm,LOW
 2026-12-24T01:57:08+00:00,STAKE_13G,,YolTech Therapeutics Holdings (Hong Kong) Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2169730/000216973026000001/0002169730-26-000001-index.htm,LOW
 2026-12-24T02:41:43+00:00,FORM_144,CGEM,"Cullinan Therapeutics, Inc.",proposed sale $104K,104443,,https://www.sec.gov/Archives/edgar/data/1789972/000173119326000002/0001731193-26-000002-index.htm,LOW
+2026-12-24T02:51:31+00:00,STAKE_13G,,QM312 Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2136192/000213619226000002/0002136192-26-000002-index.htm,LOW
