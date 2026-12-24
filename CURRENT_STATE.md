@@ -2,7 +2,7 @@
 
 ## 24 Dec 2026: every alert is a card again
 
-On branch `claude/congress-message-style`, not live until merged. Event results, earnings results and the "no official figure" notice use the same card as every other alert (D43). Fear & Greed is unchanged. Tests: 460 of 460 Python, `pyflakes` clean. Not yet seen in Telegram: the first real US release after the merge is the check.
+Merged to `main` on 24 Dec 2026 with Kiian's go-ahead. Event results, earnings results and the "no official figure" notice use the same card as every other alert (D43). Fear & Greed is unchanged. Tests: 460 of 460 Python, `pyflakes` clean. Not yet seen in Telegram: the first real US release after the merge is the check.
 
 ## 23 Dec 2026: moved to kiianlow
 
