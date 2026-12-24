@@ -12172,3 +12172,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-24T00:26:30+00:00,STAKE_13D,,Chu Yee Wan,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2159828/000215982826000002/0002159828-26-000002-index.htm,LOW
 2026-12-24T00:36:33+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $7.68M,7677754,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005444/0000905148-26-005444-index.htm,LOW
 2026-12-24T00:41:39+00:00,INSIDER_CLUSTER,JUSH,Jushi Holdings Inc.,Cacioppo James $123K,123000,0,https://www.sec.gov/Archives/edgar/data/1909747/000162828026081191/0001628280-26-081191-index.htm,LOW
+2026-12-24T01:57:08+00:00,STAKE_13G,,YolTech Therapeutics Holdings (Hong Kong) Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2169730/000216973026000001/0002169730-26-000001-index.htm,LOW
