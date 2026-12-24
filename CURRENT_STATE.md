@@ -22,6 +22,7 @@ Live since 16 Dec 2026, Singapore late morning. Pull request #10 (one commit, `u
 | Fear & Greed: only the shift | Built, tested, live 16 Dec 2026 | tests; dry run with the real level (Extreme Fear, 22.1) |
 | Events digest: blank line between days | Built, tested, live 16 Dec 2026 | tests; dry run of this week's real feed |
 | Event outcomes (Fed, CPI, PPI, jobs) | Built, tested, live 16 Dec 2026 | tests; dry runs with real data: 15 Dec PPI (real forecast, BLS, ES=F), 9 Dec Fed, 10 Dec CPI, 4 Dec jobs. Sources reached from the owner's Mac only |
+| Results for the other US figures (Core PCE, GDP, retail sales, ISM, ADP, claims, job openings, wage costs, durable goods, sentiment) | Built, tested, live 24 Dec 2026 | tests; dry runs from GitHub with real data: 23 Dec (Core PCE, GDP, claims, durable goods in one message), 16 Dec retail sales, 18 Dec consumer sentiment, 8 Dec job openings, 30 Oct wage costs, and 15 Dec PPI with the BLS switched off. ISM and ADP: only the names were checked, no release was in Yahoo's calendar yet. How fast Yahoo shows a figure is not measured yet |
 | Earnings results for `MY_TICKERS` | Built, tested, live 16 Dec 2026 | tests; dry run against real Yahoo data |
 | Names that matter, Form 144 at $100M | Built, tested, live 16 Dec 2026 | tests; 30-day replay: 416 alerts become 45 |
 | "Why:" line on insider buys | Built, tested, live 16 Dec 2026 | tests; replay lines in the owner's scratch folder |

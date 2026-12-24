@@ -2,6 +2,31 @@
 
 Newest first. One entry per deploy. Each entry says what changed, why, how it was tested, and anything decided on the owner's behalf so it can be reversed.
 
+## 2026-12-24 — Results for the other big US figures
+
+| Change | What it does |
+|---|---|
+| More event results (Kiian) | Core PCE, GDP, retail sales, ISM, ADP, jobless claims, job openings, wage costs, durable goods, consumer sentiment and confidence get a result message when they are on the Monday list, one message per release time (D42) |
+| CPI and JOBS (Claude) | CPI also shows the yearly rate, and the jobs report also shows wages, when Forex Factory lists them |
+| Backup source (Claude) | When the BLS or the BEA has no answer, the figure comes from Yahoo's economic calendar |
+| Diagnostics (Claude) | Checks the BEA feed and Yahoo's calendar too, and names any figure on the Monday list that has no result |
+
+Tested: Python 454 of 454, `pyflakes` clean. Dry runs from GitHub with real data, nothing sent: 23 Dec (Core PCE, GDP, claims and durable goods in one message), 8 Dec job openings, 10 Dec CPI, 15 Dec PPI with the BLS switched off, 16 Dec retail sales (a real 0.0%), 18 Dec consumer sentiment, 30 Oct wage costs. A fresh-eyes review in two rounds found nine points, all fixed with a test each:
+
+- Job openings published at the end of a month took the figure of the month before.
+- A run stopped at its time limit could send a message twice. The state is now saved after each send, and lookups stop at the time budget.
+- Yahoo's pages could skip a row on a busy day. The bot now asks for the US rows only.
+- Figures already in hand were asked for again.
+- Claims published in the same minute as CPI repeated CPI's market move as their own.
+- A release time corrected after the message sent it again.
+- A missing yearly CPI line was left out without a word.
+- A figure named as missing was never sent when it came out later that day.
+- The "no official figure" message could repeat after a stopped run.
+
+Also fixed, older: an item with no time yet in the calendar was taken as due at midnight New York.
+
+Decided on Kiian's behalf: one message per release time instead of one per figure, claims within 5K and job openings within 50K of the forecast read "As expected", the wait of an hour for a late figure.
+
 ## 2026-12-24 — Finnhub key set, and Diagnostics proves it reads real entries
 
 | Change | What it does |

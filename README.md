@@ -12,7 +12,7 @@ It is an awareness and research queue, not a trading signal. The aim is to know 
 | `monitor.py` Form 144 | SEC EDGAR | proposed insider sales of $100M or more in names that matter | every 5 min |
 | `monitor.py` 13D / 13G | SEC EDGAR | 5% stakes by watchlist filers | every 5 min |
 | `monitor.py` Fear and Greed | CNN | a change of level, only the shift (`Extreme Fear -> Fear`) | hourly |
-| `outcomes.py` | Forex Factory, BLS API, Fed feed, Yahoo | what came out of each Fed decision, CPI, PPI and jobs report, and the S&P futures reaction; earnings results for `MY_TICKERS` | every 5 min, 06:00-20:00 New York, weekdays |
+| `outcomes.py` | Forex Factory, BLS API, Fed feed, BEA feed, Yahoo | what came out of each Fed decision, CPI, PPI, jobs report and the other US figures on the Monday list (Core PCE, GDP, retail sales, ISM, ADP, jobless claims, job openings, wage costs, durable goods, consumer sentiment), and the S&P futures reaction; earnings results for `MY_TICKERS` | every 5 min, 06:00-20:00 New York, weekdays |
 | `congress.py` | House Clerk | stock and option trades: famous members at any size, others from $250,001; one message per filing | every 30 min |
 | `trump.py` | OGE Form 278-T | Trump account equity trades of $1M or more, aggregated | daily |
 | `earnings.py` | Nasdaq calendar | Monday digest: which of 107 large caps report this week | weekly |
@@ -67,6 +67,9 @@ The dials are plain constants at the top of each file, each with a comment sayin
 | `NOTABLE_MEMBERS`, `PUSH_MIN_AMOUNT` | congress.py | list, $250,001 | who alerts at any size, and the floor for everyone else |
 | `BULLISH_PCT`, `BEARISH_PCT` | outcomes.py | +0.3%, -0.3% | S&P futures move in 15 min that reads Bullish or Bearish |
 | `PAYROLLS_IN_LINE_K` | outcomes.py | 10K | payrolls this close to the forecast read "As expected" |
+| `CLAIMS_IN_LINE_K` | outcomes.py | 5K | jobless claims this close to the forecast read "As expected" |
+| `OPENINGS_IN_LINE_K` | outcomes.py | 50K | the same for monthly job openings |
+| `DATA_WAIT_MIN` | outcomes.py | 60 | several figures at one time: wait this long for all, then send the ones that are out |
 | `OUTCOME_GIVE_UP_MIN` | outcomes.py | 180 | no official figure by then: say so once |
 | `MIN_AMOUNT` | trump.py | $1,000,001 | aggregate size per ticker |
 | `WATCHLIST` | earnings.py | 107 tickers | companies in the Monday digest |

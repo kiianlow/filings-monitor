@@ -1,4 +1,5 @@
-"""outcomes.py: event outcomes (Fed, CPI, PPI, jobs) and earnings results."""
+"""outcomes.py: event outcomes (Fed, CPI, PPI, jobs and the other US figures)
+and earnings results."""
 
 import base64
 import json
@@ -53,7 +54,10 @@ class World:
         self.fed = None
         self.bars = {}             # symbol -> [(datetime, close)]
         self.earn = {}             # ticker -> [{"when", "estimate", "reported"}]
-        self.calls = {"feed": 0, "bls": 0, "fed": 0, "bars": 0, "earn": 0}
+        self.pages = {}            # url -> text (the BEA's feed and pages)
+        self.yahoo = []            # [(name, time, actual)] of Yahoo's calendar
+        self.calls = {"feed": 0, "bls": 0, "fed": 0, "bars": 0, "earn": 0,
+                      "pages": 0, "yahoo": 0}
         self.bls_args = []
 
     def fetch_calendar(self):
@@ -68,6 +72,14 @@ class World:
     def fed_statement(self, when):
         self.calls["fed"] += 1
         return self.fed
+
+    def _get_text(self, url):
+        self.calls["pages"] += 1
+        return self.pages.get(url)
+
+    def yahoo_calendar(self, when):
+        self.calls["yahoo"] += 1
+        return list(self.yahoo)
 
     def yahoo_bars(self, symbol, start, end):
         self.calls["bars"] += 1
@@ -86,7 +98,7 @@ def world(tg, monkeypatch):
     w = World()
     monkeypatch.setattr(monitor, "OUTBOX_NAME", "outcomes")
     for name in ("fetch_calendar", "bls_fetch", "fed_statement", "yahoo_bars",
-                 "earnings_rows"):
+                 "earnings_rows", "_get_text", "yahoo_calendar"):
         monkeypatch.setattr(outcomes, name, getattr(w, name))
     monkeypatch.setattr(outcomes, "MY_TICKERS", frozenset())
     return w
@@ -100,8 +112,7 @@ def cpi_world(w, head=(337.476, 338.825), core=(339.900, 340.920),
               forecast=("0.3%", "0.3%"), move=(7000.0, 6968.5)):
     w.feed = [ev("CPI m/m", CPI_AT, forecast[0], "0.2%"),
               ev("Core CPI m/m", CPI_AT, forecast[1], "0.2%"),
-              ev("CPI y/y", CPI_AT, "2.9%", "3.0%"),
-              ev("Retail Sales m/m", CPI_AT, "0.1%", "0.2%"),
+              ev("Business Inventories m/m", CPI_AT, "0.1%", "0.2%"),
               ev("CPI m/m", CPI_AT, "0.2%", "0.2%", country="EUR")]
     w.bls = {"CUSR0000SA0": {(2026, 10): head[0], (2026, 11): head[1]},
              "CUSR0000SA0L1E": {(2026, 10): core[0], (2026, 11): core[1]}}
@@ -128,7 +139,7 @@ def test_titles_for_every_tracked_release():
             ev("FOMC Statement", FED_AT), ev("Average Hourly Earnings m/m", JOBS_AT)]
     rel = outcomes.releases_from_feed(feed)
     assert sorted((r["kind"], sorted(r["parts"])) for r in rel.values()) == [
-        ("FED", ["rate"]), ("JOBS", ["payrolls", "unemployment"]),
+        ("FED", ["rate"]), ("JOBS", ["payrolls", "unemployment", "wages"]),
         ("PPI", ["core", "headline"])]
 
 
@@ -149,7 +160,7 @@ def test_a_run_with_nothing_due_touches_no_source(world):
     for k in world.calls:
         world.calls[k] = 0
     outcomes.run(now=CPI_AT - timedelta(minutes=30))
-    assert world.calls == {"feed": 0, "bls": 0, "fed": 0, "bars": 0, "earn": 0}
+    assert not any(world.calls.values())
 
 
 def test_a_failed_calendar_read_keeps_the_last_one(world):
@@ -276,7 +287,7 @@ def test_bls_reference_month_across_new_year(world):
     world.bars["ES=F"] = bars_around(jan, 7000.0, 7000.0)
     outcomes.run(now=jan + timedelta(minutes=26))
     assert "Headline 0.2% vs 0.2% expected" in body_of(monitor_texts()[0])
-    assert world.bls_args[0][1:] == (2026, 2026)
+    assert world.bls_args[0][1:] == (2025, 2026)      # a year back, for y/y
 
 
 # --------------------------------------------------------------- jobs
@@ -877,3 +888,381 @@ def test_a_failed_calendar_read_is_retried_after_30_minutes_not_every_run(world)
     outcomes.run(now=CPI_AT - timedelta(hours=3, minutes=24))
     assert world.calls["feed"] == tries + 1
     assert outcomes.CALENDAR_RETRY_MIN == 30
+
+
+# ------------------------------------------------- the other US figures
+
+# 23 Dec 2026, 08:30 New York (21:30 Singapore): six figures at once.
+DATA_AT = ny(2026, 12, 23, 8, 30)
+DATA_KEY = "DATA|2026-12-23T13:30Z"
+PCE_URL = "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+
+BEA_FEED_TEXT = f"""<rss version="2.0"><channel>
+<pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate>
+<item name="Personal Income and Outlays">
+  <title>Personal Income and Outlays, November 2026</title>
+  <link>{PCE_URL}</link>
+  <data><main><current><infoDate>November 2026</infoDate>
+  <percentChange>+0.3</percentChange></current></main></data>
+  <pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate></item>
+<item name="GDP">
+  <title>GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026</title>
+  <link>https://www.bea.gov/news/2026/gdp-third-estimate</link>
+  <data><main><current><infoDate>Q3 2026</infoDate>
+  <percentChange>+4.3</percentChange> <rateChange> </rateChange></current>
+  <previous><infoDate>Q2 2026</infoDate><percentChange>+2.2</percentChange></previous>
+  </main></data><pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate></item>
+<item name="GDP by County"><title>GDP by County and Personal Income by County, 2025</title>
+  <data><main><current><percentChange>+9.9</percentChange></current></main></data>
+  <pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate></item>
+<item name="Personal Income and Outlays">
+  <title>Personal Income and Outlays, October 2026</title>
+  <link>https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026</link>
+  <pubDate>Wed, 25 Nov 2026 08:30:00 EST</pubDate></item>
+</channel></rss>"""
+
+PCE_PAGE = """<p>Excluding food and energy, the PCE price index increased 0.2
+percent.</p><table><tr><td>PCE price index</td><td>0.3</td><td>0.1</td></tr>
+<tr><td>&nbsp;PCE price index excluding food and energy</td><td>0.3</td>
+<td>0.2</td></tr></table><p>For definitions, 3.4 percent</p>"""
+
+
+def data_world(w):
+    w.feed = [ev("Core PCE Price Index m/m", DATA_AT, "0.2%", "0.3%"),
+              ev("Final GDP q/q", DATA_AT, "4.3%", "4.3%"),
+              ev("Final GDP Price Index q/q", DATA_AT, "1.9%", "1.9%", impact="Medium"),
+              ev("Core Durable Goods Orders m/m", DATA_AT, "0.4%", "0.5%", impact="Low"),
+              ev("Durable Goods Orders m/m", DATA_AT, "-0.7%", "0.2%", impact="Low"),
+              ev("Unemployment Claims", DATA_AT, "190K", "181K", impact="Low"),
+              ev("Personal Income m/m", DATA_AT, "0.3%", "0.7%", impact="Low")]
+    w.pages = {outcomes.BEA_FEED: BEA_FEED_TEXT, PCE_URL: PCE_PAGE}
+    w.yahoo = [("Core PCE Price Index MM", DATA_AT, 0.9),      # the BEA's is used
+               ("Core PCE Price Index YY", DATA_AT, 3.4),
+               ("Durable Goods", DATA_AT, -1.6),
+               ("Durables Ex-Defense MM", DATA_AT, -2.1),
+               ("Durables Ex-Transport", DATA_AT, -0.2),
+               ("Initial Jobless Clm", DATA_AT, 181.0),
+               ("GDP Deflator Final", DATA_AT, 2.0)]
+    w.bars["ES=F"] = bars_around(DATA_AT, 7000.0, 7003.5)
+
+
+def test_several_figures_at_one_time_make_one_message(world):
+    data_world(world)
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    assert [body_of(t) for t in monitor_texts()] == [
+        "<b>US DATA</b>\n\n"
+        "Core PCE inflation 0.2% vs 0.2% expected · As expected\n"
+        "GDP 4.3% vs 4.3% expected · As expected\n"
+        "Jobless claims 181K vs 190K expected · Stronger\n"
+        "Durable goods -1.6% vs -0.7% expected · Weaker\n"
+        "Durable goods without transport -0.2% vs 0.4% expected · Weaker\n"
+        "S&amp;P futures +0.05% in 15 min · Little reaction"]
+    outcomes.run(now=DATA_AT + timedelta(minutes=31))         # sent once only
+    assert len(monitor_texts()) == 1 and DATA_KEY in state()["sent"]
+    assert state()["actuals"] == {}
+
+
+def test_a_figure_alone_gets_its_own_title_and_a_real_zero_is_shown(world):
+    at = ny(2026, 12, 16, 8, 30)
+    world.feed = [ev("Retail Sales m/m", at, "0.2%", "0.3%"),
+                  ev("Core Retail Sales m/m", at, "0.4%", "0.6%")]
+    world.yahoo = [("Retail Sales MM", at, 0.0), ("Retail Sales Ex-Autos MM", at, 0.0)]
+    world.bars["ES=F"] = bars_around(at, 7000.0, 7000.0)
+    outcomes.run(now=at + timedelta(minutes=26))
+    assert body_of(monitor_texts()[0]).startswith(
+        "<b>RETAIL SALES</b>\n\nRetail sales 0.0% vs 0.2% expected · Weaker\n"
+        "Retail sales without cars 0.0% vs 0.4% expected · Weaker\n")
+    assert world.calls["pages"] == 0                  # no BEA figure was listed
+
+
+def test_a_late_figure_is_waited_for_then_named(world):
+    data_world(world)
+    world.yahoo = [r for r in world.yahoo if r[0] != "Initial Jobless Clm"]
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    assert monitor_texts() == []
+    outcomes.run(now=DATA_AT + timedelta(minutes=59))
+    assert monitor_texts() == []
+    outcomes.run(now=DATA_AT + timedelta(minutes=61))
+    text = body_of(monitor_texts()[0])
+    assert "Jobless claims · no figure yet" in text and "GDP 4.3%" in text
+    outcomes.run(now=DATA_AT + timedelta(minutes=66))
+    assert len(monitor_texts()) == 1
+
+
+def test_a_late_figure_that_comes_in_time_is_added_to_the_ones_already_read(world):
+    data_world(world)
+    claims = [r for r in world.yahoo if r[0] == "Initial Jobless Clm"]
+    world.yahoo = [r for r in world.yahoo if r not in claims]
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    assert state()["actuals"][DATA_KEY]["gdp"] == 4.3
+    world.pages, world.yahoo = {}, claims              # the other sources went away
+    outcomes.run(now=DATA_AT + timedelta(minutes=31))
+    text = body_of(monitor_texts()[0])
+    assert "Core PCE inflation 0.2%" in text and "Jobless claims 181K" in text
+    assert "no figure yet" not in text
+
+
+def test_no_figure_at_all_gives_up_once_after_three_hours(world):
+    data_world(world)
+    world.pages, world.yahoo = {}, []
+    outcomes.run(now=DATA_AT + timedelta(minutes=120))
+    assert monitor_texts() == []
+    outcomes.run(now=DATA_AT + timedelta(minutes=181))
+    outcomes.run(now=DATA_AT + timedelta(minutes=186))
+    assert [body_of(t) for t in monitor_texts()] == [
+        "<b>US DATA</b>\n\nNo official figure 3 hours after the release.\n"
+        "Check forexfactory.com/calendar."]
+    assert DATA_KEY in state()["gave_up"]
+
+
+def test_yahoo_steps_in_when_the_bea_has_no_answer(world):
+    data_world(world)
+    world.pages = {}
+    world.yahoo += [("GDP Final", DATA_AT, 4.3)]
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    text = body_of(monitor_texts()[0])
+    assert "Core PCE inflation 0.9% vs 0.2% expected · Hotter" in text
+    assert "GDP 4.3%" in text
+
+
+def test_yahoo_steps_in_when_the_bls_has_no_answer(world, monkeypatch):
+    cpi_world(world)
+    world.feed.append(ev("CPI y/y", CPI_AT, "2.9%", "3.0%"))
+    monkeypatch.setattr(outcomes, "bls_fetch", lambda *a: None)
+    world.yahoo = [("CPI MM, SA", CPI_AT, 0.4), ("Core CPI MM, SA", CPI_AT, None),
+                   ("CPI YY, NSA", CPI_AT, 2.8), ("CPI MM, SA", CPI_AT - timedelta(hours=5), 9.9)]
+    outcomes.run(now=CPI_AT + timedelta(minutes=26))
+    assert monitor_texts() == []                 # the core figure is not in yet
+    world.yahoo[1] = ("Core CPI MM, SA", CPI_AT, 0.3)
+    outcomes.run(now=CPI_AT + timedelta(minutes=31))
+    assert body_of(monitor_texts()[0]) == (
+        "<b>CPI</b>\n\n"
+        "Headline 0.4% vs 0.3% expected · Hotter\n"
+        "Core 0.3% vs 0.3% expected · As expected\n"
+        "Year on year 2.8% vs 2.9% expected · Cooler\n"
+        "S&amp;P futures -0.45% in 15 min · Bearish")
+
+
+def test_the_yearly_rate_and_wages_show_only_when_listed(world):
+    cpi_world(world)
+    world.feed.append(ev("CPI y/y", CPI_AT, "2.9%", "3.0%"))
+    world.bls["CUUR0000SA0"] = {(2025, 11): 324.0, (2026, 11): 336.0}
+    outcomes.run(now=CPI_AT + timedelta(minutes=26))
+    assert "Year on year 3.7% vs 2.9% expected · Hotter" in monitor_texts()[0]
+    jobs_world(world)
+    world.bls["CES0500000003"] = {(2026, 10): 36.80, (2026, 11): 36.87}
+    outcomes.STATE_FILE.unlink()
+    outcomes.run(now=JOBS_AT + timedelta(minutes=26))
+    assert "Wages" not in monitor_texts()[-1]
+    world.feed.append(ev("Average Hourly Earnings m/m", JOBS_AT, "0.3%", "0.2%"))
+    outcomes.STATE_FILE.unlink()
+    outcomes.run(now=JOBS_AT + timedelta(minutes=26))
+    assert "Wages 0.2% vs 0.3% expected · Cooler" in monitor_texts()[-1]
+
+
+def test_job_openings_come_from_the_bls_two_months_back(world):
+    at = ny(2027, 1, 6, 10, 0)
+    world.feed = [ev("JOLTS Job Openings", at, "7.65M", "7.66M")]
+    world.bls = {"JTS000000000000000JOL": {(2026, 10): 7658.0}}
+    world.bars["ES=F"] = bars_around(at, 7000.0, 7000.0)
+    outcomes.run(now=at + timedelta(minutes=26))
+    assert monitor_texts() == []                       # November is not out yet
+    world.bls["JTS000000000000000JOL"][(2026, 11)] = 7421.0
+    outcomes.run(now=at + timedelta(minutes=31))
+    assert body_of(monitor_texts()[0]) == (
+        "<b>JOB OPENINGS</b>\n\nJob openings 7.42M vs 7.65M expected · Weaker\n"
+        "S&amp;P futures +0.00% in 15 min · Little reaction")
+
+
+def test_only_figures_on_the_monday_list_are_tracked():
+    at = ny(2026, 12, 22, 10, 0)
+    feed = [ev("CB Consumer Confidence", at, "101.6", impact="Medium"),
+            ev("ADP Weekly Employment Change", at, "", impact="Low"),
+            ev("FOMC Meeting Minutes", at), ev("Beige Book", at)]
+    assert outcomes.releases_from_feed(feed) == {}
+    feed = [ev("CB Consumer Confidence", at, "101.6", impact="High")]
+    assert [r["kind"] for r in outcomes.releases_from_feed(feed).values()] == ["DATA"]
+
+
+@pytest.mark.parametrize("part,actual,forecast,line", [
+    ("claims", 194.0, "190K", "Jobless claims 194K vs 190K expected · As expected"),
+    ("claims", 196.0, "190K", "Jobless claims 196K vs 190K expected · Weaker"),
+    ("adp", 76.0, "50K", "ADP payrolls +76K vs +50K expected · Stronger"),
+    ("adp", -20.0, "5K", "ADP payrolls -20K vs +5K expected · Weaker"),
+    ("ism_prices", 70.2, "68.0", "ISM factory prices 70.2 vs 68.0 expected · Hotter"),
+    ("ism_services", 55.8, "56.0", "ISM services 55.8 vs 56.0 expected · Weaker"),
+    ("openings", 7690.0, "7.65M", "Job openings 7.69M vs 7.65M expected · As expected"),
+    ("sentiment", 56.4, "", "Consumer sentiment 56.4 · no forecast in the calendar"),
+])
+def test_data_lines(part, actual, forecast, line):
+    assert outcomes.data_line(part, actual, forecast) == line
+
+
+def test_every_data_row_has_a_line_and_a_yahoo_name():
+    names = {"pce": "Core PCE Price Index MM", "gdp": "GDP 2nd Estimate",
+             "retail": "Retail Sales MM", "retail_core": "Retail Sales Ex-Autos MM",
+             "ism_factory": "ISM Manufacturing PMI", "ism_prices": "ISM Mfg Prices Paid",
+             "ism_services": "ISM N-Mfg PMI", "adp": "ADP National Employment",
+             "claims": "Initial Jobless Clm", "durable": "Durable Goods",
+             "durable_core": "Durables Ex-Transport", "sentiment": "U Mich Sentiment Final",
+             "confidence": "Consumer Confidence", "wage_costs": "Employment Costs",
+             "openings": None}
+    assert set(names) == set(outcomes.DATA)
+    for part, row in outcomes.DATA.items():
+        if names[part]:
+            assert [p for p, r in outcomes.DATA.items()
+                    if r[3] and outcomes.re.fullmatch(r[3], names[part])] == [part]
+        assert outcomes.data_line(part, 1.0, "1.0").startswith(row[2])
+
+
+def test_core_pce_is_the_last_column_of_the_table():
+    assert outcomes.parse_core_pce(PCE_PAGE) == 0.2
+    down = PCE_PAGE.replace("<td>0.2</td>", "<td>\u22120.1</td>")
+    assert outcomes.parse_core_pce(down) == -0.1
+    assert outcomes.parse_core_pce("<p>PCE price index 0.3 0.1</p>") is None
+    assert outcomes.parse_core_pce(None) is None
+
+
+def test_a_bea_release_of_another_day_or_site_is_not_read(world):
+    data_world(world)
+    assert outcomes.bea_actuals({"pce", "gdp"}, DATA_AT) == {"pce": 0.2, "gdp": 4.3}
+    assert outcomes.bea_actuals({"pce", "gdp"}, DATA_AT + timedelta(days=36)) == {}
+    world.pages["https://example.com/x"] = PCE_PAGE
+    world.pages[outcomes.BEA_FEED] = BEA_FEED_TEXT.replace(PCE_URL, "https://example.com/x")
+    assert outcomes.bea_actuals({"pce", "gdp"}, DATA_AT) == {"gdp": 4.3}
+
+
+def test_yahoo_calendar_keeps_a_zero_and_drops_other_countries(monkeypatch):
+    import sys
+    import types
+    columns = [{"label": x} for x in ("Event", "Country Code", "Event Time", "Actual")]
+    rows = [["Retail Sales MM", "US", "2026-12-16T13:30:00.000Z", "0"],
+            ["Durable Goods *", "US", "2026-12-16T13:30:00.000Z", None],
+            ["Retail Sales MM", "MX", "2026-12-16T13:30:00.000Z", "0.4"],
+            ["GDP Final", "US", "2026-12-16T13:30:00.000Z", 4.3]]
+    asked = []
+
+    class Data:
+        def post(self, url, body=None, params=None):
+            asked.append([o["operands"] for o in body["query"]["operands"]])
+            table = {"columns": columns, "rows": rows}
+            return types.SimpleNamespace(json=lambda: {
+                "finance": {"result": [{"documents": [table]}]}})
+
+    monkeypatch.setitem(sys.modules, "yfinance", types.ModuleType("yfinance"))
+    monkeypatch.setitem(sys.modules, "yfinance.data",
+                        types.SimpleNamespace(YfData=Data))
+    monkeypatch.setattr(outcomes, "_yf", None)
+    at = ny(2026, 12, 16, 8, 30)
+    assert outcomes.yahoo_calendar(at) == [
+        ("Retail Sales MM", at, 0.0), ("Durable Goods", at, None), ("GDP Final", at, 4.3)]
+    assert asked == [[["startdatetime", "2026-12-16"], ["startdatetime", "2026-12-17"],
+                      ["country_code", "US"]]]
+    monkeypatch.setattr(Data, "post", lambda *a, **k: types.SimpleNamespace(
+        json=lambda: {"finance": {"result": None}}))
+    assert outcomes.yahoo_calendar(at) == []
+
+
+def test_a_missing_part_of_cpi_is_waited_for_then_named(world):
+    cpi_world(world)
+    world.feed.append(ev("CPI y/y", CPI_AT, "2.9%", "3.0%"))     # no BLS row for it
+    outcomes.run(now=CPI_AT + timedelta(minutes=26))
+    assert monitor_texts() == []
+    outcomes.run(now=CPI_AT + timedelta(minutes=61))
+    assert "Year on year · no figure yet" in monitor_texts()[0]
+    assert "Headline 0.4%" in monitor_texts()[0]
+
+
+@pytest.mark.parametrize("day", [(2025, 4, 29), (2025, 5, 6)])   # both had March
+def test_job_openings_month_follows_the_release_day(world, day):
+    at = ny(*day, 10, 0)
+    world.bls = {"JTS000000000000000JOL": {(2025, 2): 7568.0, (2025, 3): 7192.0}}
+    assert outcomes.openings_actual(at) == 7192.0
+    del world.bls["JTS000000000000000JOL"][(2025, 3)]
+    assert outcomes.openings_actual(at) is None                # never the old month
+
+
+def test_the_market_move_is_told_once_when_cpi_shares_the_minute(world):
+    cpi_world(world)
+    world.feed.append(ev("Unemployment Claims", CPI_AT, "190K", "181K", impact="Low"))
+    world.yahoo = [("Initial Jobless Clm", CPI_AT, 221.0)]
+    outcomes.run(now=CPI_AT + timedelta(minutes=26))
+    texts = [body_of(t) for t in monitor_texts()]
+    assert len(texts) == 2 and "Bearish" in texts[0]
+    assert texts[1] == ("<b>JOBLESS CLAIMS</b>\n\n"
+                        "Jobless claims 221K vs 190K expected · Weaker")
+
+
+def test_a_corrected_release_time_does_not_send_the_figures_again(world):
+    data_world(world)
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    for e in world.feed:
+        e["date"] = (DATA_AT + timedelta(minutes=15)).astimezone(NY).isoformat()
+    outcomes.run(now=DATA_AT + timedelta(hours=7))             # the feed is read again
+    assert len(monitor_texts()) == 1
+    assert "DATA|2026-12-23T13:45Z" in state()["sent"]
+
+
+def test_a_run_killed_after_a_send_does_not_send_it_again(world, monkeypatch):
+    cpi_world(world)
+    world.feed.append(ev("Unemployment Claims", CPI_AT, "190K", "181K", impact="Low"))
+    monkeypatch.setattr(outcomes, "yahoo_calendar",
+                        lambda when: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        outcomes.run(now=CPI_AT + timedelta(minutes=26))
+    assert len(monitor_texts()) == 1 and "CPI|2026-12-10T13:30Z" in state()["sent"]
+
+
+def test_releases_stop_at_the_time_budget(world, monkeypatch):
+    data_world(world)
+    monkeypatch.setattr(outcomes, "over_budget", lambda: True)
+    outcomes.run(now=DATA_AT + timedelta(minutes=26))
+    assert monitor_texts() == [] and world.calls["pages"] == 0
+    monkeypatch.setattr(outcomes, "over_budget", lambda: False)
+    outcomes.run(now=DATA_AT + timedelta(minutes=31))
+    assert len(monitor_texts()) == 1
+
+
+def test_only_the_missing_figure_is_asked_for_again(world):
+    at = ny(2027, 1, 6, 10, 0)
+    world.feed = [ev("JOLTS Job Openings", at, "7.65M"), ev("ISM Services PMI", at, "56.0")]
+    world.bls = {"JTS000000000000000JOL": {(2026, 11): 7421.0}}
+    for minutes in (16, 21, 26):
+        outcomes.run(now=at + timedelta(minutes=minutes))
+    assert world.calls["bls"] == 1 and world.calls["yahoo"] == 3
+
+
+def test_a_tentative_item_has_no_release_time_yet():
+    day = ny(2026, 12, 23, 0, 0)
+    assert outcomes.releases_from_feed([ev("Core PCE Price Index m/m", day, "0.2%"),
+                                        ev("CPI m/m", day, "0.2%")]) == {}
+
+
+def test_a_figure_named_as_missing_is_still_sent_when_it_comes_out_later(world):
+    at, later = ny(2027, 1, 6, 10, 0), ny(2027, 1, 6, 17, 0)
+    world.feed = [ev("JOLTS Job Openings", at, "7.65M"), ev("ISM Services PMI", at, "56.0")]
+    world.yahoo = [("ISM N-Mfg PMI", at, 55.8)]
+    outcomes.run(now=at + timedelta(minutes=61))
+    assert "Job openings · no figure yet" in monitor_texts()[0]
+    world.feed[0]["date"] = later.isoformat()                  # moved to 17:00
+    world.bls = {"JTS000000000000000JOL": {(2026, 11): 7421.0}}
+    outcomes.run(now=later + timedelta(minutes=61))
+    assert len(monitor_texts()) == 2
+    assert "Job openings 7.42M vs 7.65M expected" in monitor_texts()[1]
+
+
+def test_a_give_up_message_is_saved_at_once(world, monkeypatch):
+    cpi_world(world)
+    world.bls = {}
+    world.feed.append(ev("Unemployment Claims", CPI_AT + timedelta(minutes=1), "190K"))
+    asked = []
+
+    def yahoo(when):
+        asked.append(when)
+        if len(asked) > 1:
+            raise KeyboardInterrupt
+        return []
+    monkeypatch.setattr(outcomes, "yahoo_calendar", yahoo)
+    with pytest.raises(KeyboardInterrupt):
+        outcomes.run(now=CPI_AT + timedelta(minutes=182))
+    assert len(monitor_texts()) == 1 and "CPI|2026-12-10T13:30Z" in state()["gave_up"]

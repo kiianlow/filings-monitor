@@ -15,6 +15,18 @@ lines, no block):
       Core 0.3% vs 0.3% expected · As expected
       S&P futures -0.45% in 15 min · Bearish
 
+  After the other big US figures on the Monday list (Core PCE, GDP, retail
+  sales, ISM, ADP, jobless claims, durable goods, consumer sentiment), one
+  message per release time (added 24 Dec 2026, Kiian: "ensure that i will
+  receive the events results"):
+
+      US DATA
+
+      Core PCE inflation 0.2% vs 0.2% expected · As expected
+      GDP 4.3% vs 4.3% expected · As expected
+      Jobless claims 181K vs 190K expected · Stronger
+      S&P futures +0.05% in 15 min · Little reaction
+
   After a company on the private MY_TICKERS list reports:
 
       EARNINGS · ACME
@@ -27,6 +39,9 @@ Where the numbers come from:
                             reads); it has forecast and previous, no actual
   CPI, PPI, jobs actual     BLS public API (v1 without a key, v2 with the
                             optional BLS_API_KEY secret)
+  Core PCE, GDP actual      the BEA's own release feed and release page
+  the other US figures      Yahoo's economic calendar, through yfinance; also
+                            the backup when the BLS or the BEA has no answer
   Fed decision              the Fed's monetary policy press release feed
                             and the FOMC statement it links to
   the market's reaction     S&P 500 futures (ES=F) 5-minute bars from
@@ -61,11 +76,12 @@ import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
 
-from events import THIS_WEEK, fetch_week
+from events import THIS_WEEK, fetch_week, wanted
 from monitor import (DOT, STATE_DIR, flush_outbox, load_json, log,
                      parse_symbols, save_json, seal, secret_key,
                      short_message, telegram, unseal)
@@ -102,6 +118,11 @@ BEARISH_PCT = -0.3
 # The monthly figure's own sampling error is about +/-100K, so a 10K miss
 # is noise. Inflation and the unemployment rate compare at the 0.1 shown.
 PAYROLLS_IN_LINE_K = 10
+CLAIMS_IN_LINE_K = 5          # the same for weekly jobless claims, which move
+                              # by a few thousand every week
+OPENINGS_IN_LINE_K = 50       # and for monthly job openings, out of millions
+DATA_WAIT_MIN = 60            # several figures at one time: wait this long for
+                              # all of them, then send the ones that are out
 
 CALENDAR_REFRESH_H = 6        # read the Forex Factory feed again after this
 CALENDAR_RETRY_MIN = 30       # after a failed read, not every 5-minute run
@@ -128,7 +149,7 @@ EARNINGS_KEEP_DAYS = 5        # sent keys kept this long (past every deadline)
 EARNINGS_SESSION_OPEN = (9, 30)
 EARNINGS_SESSION_CLOSE = (16, 0)
 EARNINGS_WEEKEND_DEADLINE = (12, 0)   # a weekend report waits until Monday noon
-# Stop starting Yahoo lookups after this many seconds of the run. The run
+# Stop starting lookups (releases and earnings) after this many seconds. The run
 # step is stopped at 8 minutes (outcomes.yml); what is left is done on the
 # next run. Review, 16 Dec 2026.
 EARNINGS_BUDGET_S = 4 * 60
@@ -138,6 +159,9 @@ BLS_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 BLS_API_KEY = os.environ.get("BLS_API_KEY", "")
 FED_FEED = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 FED_HOST = "https://www.federalreserve.gov/"
+BEA_FEED = "https://apps.bea.gov/rss/rss.xml"
+BEA_HOST = "https://www.bea.gov/"
+YAHOO_CALENDAR = "https://query1.finance.yahoo.com/v1/finance/visualization"
 FUTURES = "ES=F"
 
 # Forex Factory titles (lower case) -> (release, part). Headline and core in
@@ -145,28 +169,92 @@ FUTURES = "ES=F"
 TRACKED = {
     "cpi m/m": ("CPI", "headline"),
     "core cpi m/m": ("CPI", "core"),
+    "cpi y/y": ("CPI", "yearly"),
     "ppi m/m": ("PPI", "headline"),
     "core ppi m/m": ("PPI", "core"),
     "non-farm employment change": ("JOBS", "payrolls"),
     "nonfarm payrolls": ("JOBS", "payrolls"),
     "non-farm payrolls": ("JOBS", "payrolls"),
     "unemployment rate": ("JOBS", "unemployment"),
+    "average hourly earnings m/m": ("JOBS", "wages"),
     "federal funds rate": ("FED", "rate"),
 }
-TITLES = {"CPI": "CPI", "PPI": "PPI", "JOBS": "JOBS", "FED": "FED RATE"}
-PART_ORDER = {"CPI": ("headline", "core"), "PPI": ("headline", "core"),
-              "JOBS": ("payrolls", "unemployment"), "FED": ("rate",)}
+# The other US figures (24 Dec 2026). One kind, DATA: everything released at
+# the same minute goes in one message. Only a figure on the Monday list
+# (events.wanted) is tracked. Not here, on purpose: speeches, minutes and the
+# Beige Book (no figure), the weekly ADP estimate (never a forecast), the GDP
+# price index (Yahoo's figure is a different series from Forex Factory's) and
+# the S&P Global PMIs (no free source found, 24 Dec 2026).
+#   part: (Forex Factory titles, message title when it is alone, label,
+#          Yahoo calendar name or None, how it is written, how it is worded)
+DATA = {
+    "pce": (("core pce price index m/m",), "PCE INFLATION", "Core PCE inflation",
+            r"Core PCE Price Index MM", "pct", "price"),
+    "gdp": (("advance gdp q/q", "prelim gdp q/q", "final gdp q/q"), "GDP", "GDP",
+            r"GDP (Advance|2nd Estimate|Prelim|Final)", "pct", "growth"),
+    "retail": (("retail sales m/m",), "RETAIL SALES", "Retail sales",
+               r"Retail Sales MM", "pct", "growth"),
+    "retail_core": (("core retail sales m/m",), "RETAIL SALES",
+                    "Retail sales without cars",
+                    r"Retail Sales Ex-Autos MM", "pct", "growth"),
+    "ism_factory": (("ism manufacturing pmi",), "ISM MANUFACTURING",
+                    "ISM manufacturing", r"ISM Manufacturing PMI", "index", "growth"),
+    "ism_prices": (("ism manufacturing prices",), "ISM MANUFACTURING",
+                   "ISM factory prices", r"ISM Mfg Prices Paid", "index", "price"),
+    "ism_services": (("ism services pmi",), "ISM SERVICES", "ISM services",
+                     r"ISM N-Mfg PMI", "index", "growth"),
+    "adp": (("adp non-farm employment change",), "ADP JOBS", "ADP payrolls",
+            r"ADP National Employment", "jobs", "growth"),
+    "claims": (("unemployment claims",), "JOBLESS CLAIMS", "Jobless claims",
+               r"Initial Jobless Clm", "claims", "claims"),
+    "openings": (("jolts job openings",), "JOB OPENINGS", "Job openings",
+                 None, "openings", "growth"),       # not in Yahoo's calendar
+    "wage_costs": (("employment cost index q/q",), "WAGE COSTS", "Wage costs",
+                   r"Employment Costs", "pct", "price"),
+    "durable": (("durable goods orders m/m",), "DURABLE GOODS", "Durable goods",
+                r"Durable Goods", "pct", "growth"),
+    "durable_core": (("core durable goods orders m/m",), "DURABLE GOODS",
+                     "Durable goods without transport",
+                     r"Durables Ex-Transport", "pct", "growth"),
+    "sentiment": (("prelim uom consumer sentiment", "revised uom consumer sentiment"),
+                  "CONSUMER SENTIMENT", "Consumer sentiment",
+                  r"U Mich Sentiment (Prelim|Final)", "index", "growth"),
+    "confidence": (("cb consumer confidence",), "CONSUMER CONFIDENCE",
+                   "Consumer confidence", r"Consumer Confidence", "index", "growth"),
+}
+TRACKED.update({title: ("DATA", part) for part, row in DATA.items() for title in row[0]})
+
+TITLES = {"CPI": "CPI", "PPI": "PPI", "JOBS": "JOBS", "FED": "FED RATE",
+          "DATA": "US DATA"}
+PART_ORDER = {"CPI": ("headline", "core", "yearly"), "PPI": ("headline", "core"),
+              "JOBS": ("payrolls", "unemployment", "wages"), "FED": ("rate",),
+              "DATA": tuple(DATA)}
 WHERE = {"CPI": "bls.gov", "PPI": "bls.gov", "JOBS": "bls.gov",
-         "FED": "federalreserve.gov"}
+         "FED": "federalreserve.gov", "DATA": "forexfactory.com/calendar"}
+# Shown only when the calendar lists them (added 24 Dec 2026).
+ONLY_IF_LISTED = {"yearly", "wages"}
 
 # BLS series, all seasonally adjusted, month on month as Forex Factory
 # lists them. Core PPI is final demand less foods and energy, the measure
 # Forex Factory's "Core PPI m/m" describes (checked 16 Dec 2026; BLS also
 # publishes "less foods, energy, and trade services", WPSFD49116).
 BLS_SERIES = {
-    "CPI": {"headline": "CUSR0000SA0", "core": "CUSR0000SA0L1E"},
+    "CPI": {"headline": "CUSR0000SA0", "core": "CUSR0000SA0L1E",
+            "yearly": "CUUR0000SA0"},       # the yearly rate is not adjusted
     "PPI": {"headline": "WPSFD4", "core": "WPSFD49104"},
-    "JOBS": {"payrolls": "CES0000000001", "unemployment": "LNS14000000"},
+    "JOBS": {"payrolls": "CES0000000001", "unemployment": "LNS14000000",
+             "wages": "CES0500000003"},
+}
+OPENINGS_SERIES = "JTS000000000000000JOL"     # thousands, adjusted
+# The same figures in Yahoo's calendar, the backup when the BLS has no answer
+# (without a key it takes 25 requests a day per address, and GitHub's machines
+# share theirs with others).
+YAHOO_BACKUP = {
+    "CPI": {"headline": r"CPI MM, SA", "core": r"Core CPI MM, SA",
+            "yearly": r"CPI YY, NSA"},
+    "PPI": {"headline": r"PPI Final Demand MM", "core": r"PPI exFood/Energy MM"},
+    "JOBS": {"payrolls": r"Non-Farm Payrolls", "unemployment": r"Unemployment Rate",
+             "wages": r"Average Earnings MM"},
 }
 
 session = requests.Session()
@@ -234,6 +322,11 @@ def releases_from_feed(data):
         if when is None:
             continue
         kind, part = TRACKED[title]
+        if kind == "DATA" and not wanted(ev):
+            continue                         # not on the Monday list either
+        ny = when.astimezone(NY)
+        if (ny.hour, ny.minute) == (0, 0):
+            continue                         # tentative: the feed has no time yet
         when = when.astimezone(UTC)
         key = f"{kind}|{when:%Y-%m-%dT%H:%MZ}"
         rel = out.setdefault(key, {"kind": kind, "when": iso(when), "parts": {}})
@@ -342,7 +435,9 @@ def bls_actuals(kind, when):
     ref = month_before(rel.year, rel.month)
     prev = month_before(*ref)
     series = BLS_SERIES[kind]
-    data = bls_fetch(list(series.values()), prev[0], ref[0])
+    # The yearly rate needs the same month a year earlier.
+    start = ref[0] - 1 if "yearly" in series else prev[0]
+    data = bls_fetch(list(series.values()), start, ref[0])
     if not data:
         return None
     out = {}
@@ -352,6 +447,10 @@ def bls_actuals(kind, when):
             continue
         if part == "unemployment":
             out[part] = tidy(vals[ref], 1)
+        elif part == "yearly":
+            ago = vals.get((ref[0] - 1, ref[1]))
+            if ago:
+                out[part] = tidy((vals[ref] / ago - 1) * 100, 1)
         elif prev not in vals:
             continue
         elif part == "payrolls":
@@ -359,6 +458,19 @@ def bls_actuals(kind, when):
         else:
             out[part] = tidy((vals[ref] / vals[prev] - 1) * 100, 1)
     return out or None
+
+
+def openings_actual(when):
+    """Job openings in thousands (JOLTS), or None while the reference month is
+    not published. It comes out early in the second month after, or in the
+    last days of the month after (29 Apr 2025 had March). The older month is
+    always there, so the wrong guess would send an old figure."""
+    rel = when.astimezone(NY)
+    ref = month_before(rel.year, rel.month)
+    if rel.day < 20:
+        ref = month_before(*ref)
+    data = bls_fetch([OPENINGS_SERIES], ref[0], ref[0])
+    return ((data or {}).get(OPENINGS_SERIES) or {}).get(ref)
 
 
 FED_RE = re.compile(
@@ -429,10 +541,10 @@ def _get_text(url):
     try:
         r = session.get(url, timeout=30, headers={"User-Agent": BROWSER_UA})
     except requests.RequestException as e:
-        log(f"outcomes: Fed site unreachable ({type(e).__name__})")
+        log(f"outcomes: {urlsplit(url).hostname} unreachable ({type(e).__name__})")
         return None
     if r.status_code != 200:
-        log(f"outcomes: Fed site HTTP {r.status_code}")
+        log(f"outcomes: {urlsplit(url).hostname} HTTP {r.status_code}")
         return None
     # The Fed's pages are UTF-8 but name no charset, so requests reads
     # them as Latin-1. The 9 Dec 2026 statement has a narrow no-break space
@@ -454,6 +566,72 @@ def fed_statement(when):
         if found:
             return found
     return None
+
+
+# ---------------------------------------------------------------
+# Actual figures: the BEA (Core PCE and GDP)
+# ---------------------------------------------------------------
+
+BEA_TITLES = {"pce": r"Personal Income and Outlays\b",
+              "gdp": r"(GDP|Gross Domestic Product)\b.*\bEstimate"}
+
+
+def plain_text(page):
+    """A page's words without its tags, in one line."""
+    text = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", str(page or ""))
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", text)))
+
+
+def bea_items(feed, when):
+    """{"pce": item, "gdp": item} of the BEA feed: the national releases
+    published within 12 hours of `when`. County and state releases have no
+    'Estimate' in the title."""
+    out = {}
+    for item in re.findall(r"(?s)<item\b[^>]*>(.*?)</item>", str(feed or "")):
+        title = re.search(r"(?s)<title>(.*?)</title>", item)
+        pub = re.search(r"(?s)<pubDate>(.*?)</pubDate>", item)
+        if not (title and pub):
+            continue
+        try:
+            at = parsedate_to_datetime(pub.group(1).strip())
+        except (TypeError, ValueError):
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=UTC)
+        if abs(at - when) > timedelta(hours=12):
+            continue
+        for part, pattern in BEA_TITLES.items():
+            if re.match(pattern, unescape(title.group(1)).strip()):
+                out.setdefault(part, item)
+    return out
+
+
+def parse_core_pce(page):
+    """The month's change in the PCE price index without food and energy,
+    from the release page's table (the last column is the new month)."""
+    text = plain_text(page).replace("\u2212", "-").replace("\u2013", "-")
+    m = re.search(r"PCE price index,? excluding food and energy((?: -?\d+\.\d)+)(?!\d)",
+                  text, re.IGNORECASE)
+    return tidy(float(m.group(1).split()[-1]), 1) if m else None
+
+
+def bea_actuals(parts, when):
+    """{part: value} for Core PCE and GDP, whichever is wanted and out."""
+    want = [p for p in BEA_TITLES if p in parts]
+    items = bea_items(_get_text(BEA_FEED), when) if want else {}
+    out = {}
+    if "gdp" in want and "gdp" in items:
+        m = re.search(r"(?s)<main>\s*<current>.*?<percentChange>\s*([+-]?\d+(?:\.\d+)?)\s*"
+                      r"</percentChange>.*?</current>", items["gdp"])
+        if m:
+            out["gdp"] = tidy(float(m.group(1)), 1)
+    if "pce" in want and "pce" in items:
+        link = re.search(r"(?s)<link>(.*?)</link>", items["pce"])
+        url = link.group(1).strip() if link else ""
+        value = parse_core_pce(_get_text(url)) if url.startswith(BEA_HOST) else None
+        if value is not None:
+            out["pce"] = value
+    return out
 
 
 # ---------------------------------------------------------------
@@ -504,6 +682,58 @@ def yahoo_bars(symbol, start, end):
     except Exception as e:                                # noqa: BLE001
         log(f"outcomes: Yahoo bars unavailable ({type(e).__name__})")
         return []
+
+
+def yahoo_calendar(when):
+    """[(name, time UTC, actual or None)]: the US rows of Yahoo's economic
+    calendar on the day of `when`. [] when Yahoo could not be read. yfinance's
+    own calendar call is not used: it turns an actual of 0 into 'no figure'
+    (retail sales came out at 0.0% on 16 Dec 2026), and it cannot ask for one
+    country, so a busy day takes several pages that can skip a row."""
+    day = when.astimezone(UTC)
+    body = {"sortType": "DESC", "entityIdType": "economic_event",
+            "sortField": "startdatetime", "size": 100, "offset": 0,
+            "includeFields": ["econ_release", "country_code", "startdatetime",
+                              "after_release_actual"],
+            "query": {"operator": "AND", "operands": [
+                {"operator": "GTE", "operands": ["startdatetime", f"{day:%Y-%m-%d}"]},
+                {"operator": "LTE", "operands": ["startdatetime",
+                                                 f"{day + timedelta(days=1):%Y-%m-%d}"]},
+                {"operator": "EQ", "operands": ["country_code", "US"]}]}}
+    out = []
+    try:
+        _yfinance()
+        from yfinance.data import YfData                  # noqa: WPS433
+        with _quiet():
+            reply = YfData().post(YAHOO_CALENDAR, body=body,
+                                  params={"lang": "en-US", "region": "US"})
+        table = reply.json()["finance"]["result"][0]["documents"][0]
+        names = [c["label"] for c in table["columns"]]
+        for row in (dict(zip(names, r)) for r in table["rows"]):
+            at = parse_time(str(row["Event Time"]).replace("Z", "+00:00"))
+            if row["Country Code"] == "US" and at:
+                # Some names end in ' *'. str() keeps a real 0 a figure.
+                out.append((re.sub(r"[\s*]+$", "", str(row["Event"])), at.astimezone(UTC),
+                            ff_number(str(row["Actual"]))))
+    except Exception as e:                                # noqa: BLE001
+        log(f"outcomes: Yahoo calendar unavailable ({type(e).__name__})")
+        return []
+    return out
+
+
+def yahoo_actuals(names, when):
+    """{part: value} for {part: Yahoo name pattern}, from the rows released
+    within two hours of `when` (Forex Factory and Yahoo can differ a little
+    on the time)."""
+    rows = [(n, v) for n, at, v in yahoo_calendar(when)
+            if v is not None and abs(at - when) <= timedelta(hours=2)] if names else []
+    out = {}
+    for part, pattern in names.items():
+        for name, value in rows:
+            if re.fullmatch(pattern, name):
+                out[part] = int(round(value)) if part == "payrolls" else tidy(value, 1)
+                break
+    return out
 
 
 def earnings_rows(ticker):
@@ -586,6 +816,51 @@ def payrolls_line(actual, forecast):
     return f"Payrolls {actual:+d}K vs {int(round(fc)):+d}K expected{DOT}{word}"
 
 
+def data_line(part, actual, forecast):
+    """One line of a DATA message, for example
+    'GDP 4.3% vs 4.3% expected · As expected'."""
+    _, _, label, _, form, words = DATA[part]
+    fc = ff_number(forecast)
+
+    def show(x):
+        return {"pct": f"{x:.1f}%", "index": f"{x:.1f}",
+                "jobs": f"{round(x):+d}K", "claims": f"{round(x)}K",
+                "openings": f"{x / 1000:.2f}M"}[form]
+    if fc is None:
+        return f"{label} {show(actual)}{DOT}no forecast in the calendar"
+    diff = tidy(actual - tidy(fc, 1), 1)
+    band = {"jobs": PAYROLLS_IN_LINE_K, "claims": CLAIMS_IN_LINE_K,
+            "openings": OPENINGS_IN_LINE_K}.get(form, 0)
+    if abs(diff) <= band:
+        word = "As expected"
+    elif words == "price":
+        word = _word(diff, "Hotter", "Cooler")
+    else:
+        # More people claiming is the weaker labour market.
+        word = _word(-diff if words == "claims" else diff, "Stronger", "Weaker")
+    return f"{label} {show(actual)} vs {show(fc)} expected{DOT}{word}"
+
+
+LABELS = {"headline": "Headline", "core": "Core", "yearly": "Year on year",
+          "payrolls": "Payrolls", "unemployment": "Unemployment", "wages": "Wages",
+          **{part: row[2] for part, row in DATA.items()}}
+
+
+def missing_parts(rel, actual):
+    """The listed figures of a release that are not in hand yet. The Fed's
+    decision is one piece."""
+    if rel["kind"] == "FED":
+        return []
+    return [p for p in PART_ORDER[rel["kind"]]
+            if p in (rel.get("parts") or {}) and p not in (actual or {})]
+
+
+def outcome_title(rel):
+    """CPI, GDP and so on; US DATA when one release time has several."""
+    names = {DATA[p][1] for p in rel.get("parts") or {} if p in DATA}
+    return names.pop() if rel["kind"] == "DATA" and len(names) == 1 else TITLES[rel["kind"]]
+
+
 def jobless_line(actual, forecast):
     fc = ff_number(forecast)
     if fc is None:
@@ -615,7 +890,9 @@ def fed_lines(decision, part):
     return [first, f"Expected {expect}{DOT}{surprise}"]
 
 
-def outcome_message(rel, actual, move, now):
+def outcome_message(rel, actual, move, now, shared=False):
+    """`shared`: a bigger release came out at the same minute, so the market's
+    move is told in that message only."""
     kind, when = rel["kind"], parse_time(rel["when"])
     parts = rel.get("parts") or {}
     lines = []
@@ -625,31 +902,59 @@ def outcome_message(rel, actual, move, now):
     if kind == "FED":
         lines += fed_lines(actual, parts.get("rate") or {})
     for part in PART_ORDER[kind] if kind != "FED" else ():
-        if part not in actual:
+        if part in missing_parts(rel, actual):
+            lines.append(f"{LABELS[part]}{DOT}no figure yet")
+        if part not in actual or (part in ONLY_IF_LISTED and part not in parts):
             continue
         fc = (parts.get(part) or {}).get("forecast")
-        if part == "payrolls":
+        if kind == "DATA":
+            lines.append(data_line(part, actual[part], fc))
+        elif part == "payrolls":
             lines.append(payrolls_line(actual[part], fc))
         elif part == "unemployment":
             lines.append(jobless_line(actual[part], fc))
         else:
-            lines.append(inflation_line("Headline" if part == "headline" else "Core",
-                                        actual[part], fc))
-    lines.append(market_line(move))
-    return short_message(TITLES[kind], lines)
+            lines.append(inflation_line(LABELS[part], actual[part], fc))
+    if not shared:
+        lines.append(market_line(move))
+    return short_message(outcome_title(rel), lines)
 
 
-def give_up_message(kind):
-    return short_message(TITLES[kind], [
+def give_up_message(rel):
+    return short_message(outcome_title(rel), [
         f"No official figure {OUTCOME_GIVE_UP_MIN // 60} hours after the release.",
-        f"Check {WHERE[kind]}."])
+        f"Check {WHERE[rel['kind']]}."])
 
 
-def actual_for(rel):
-    when = parse_time(rel["when"])
-    if rel["kind"] == "FED":
+def actual_for(rel, have=None):
+    """The figures of a release that are not in `have` yet: the official
+    source first, then Yahoo's calendar for what it did not give."""
+    kind, when = rel["kind"], parse_time(rel["when"])
+    if kind == "FED":
         return fed_statement(when)
-    return bls_actuals(rel["kind"], when)
+    want = missing_parts(rel, have)
+    if kind == "DATA":
+        out = bea_actuals(want, when)
+        value = openings_actual(when) if "openings" in want else None
+        if value is not None:
+            out["openings"] = value
+        names = {p: DATA[p][3] for p in DATA if DATA[p][3]}
+    else:
+        out = bls_actuals(kind, when) or {}
+        names = YAHOO_BACKUP[kind]
+    out.update(yahoo_actuals({p: names[p] for p in want if p not in out and p in names},
+                             when))
+    return out or None
+
+
+def day_keys(rel):
+    """One key per figure and New York day of a DATA release, so a time the
+    calendar corrects after the message does not send it again. (CPI, PPI and
+    jobs have month_key.)"""
+    if rel["kind"] != "DATA":
+        return []
+    day = parse_time(rel["when"]).astimezone(NY)
+    return [f"{p}|{day:%Y-%m-%d}" for p in rel.get("parts") or {}]
 
 
 def run_releases(state, now):
@@ -671,40 +976,54 @@ def run_releases(state, now):
             continue
         if now < when + timedelta(minutes=OUTCOME_DELAY_MIN):
             continue
-        month = month_key(rel)
-        if month and month in sent:
-            sent.append(key)                     # that month already went out
+        month, days = month_key(rel), day_keys(rel)
+        if (month and month in sent) or (days and all(d in sent for d in days)):
+            sent.append(key)                     # that month or day already went out
             continue
         if now > when + timedelta(hours=OUTCOME_MAX_AGE_H):
             gave.append(key)
             log(f"outcomes: {key} is over {OUTCOME_MAX_AGE_H}h old, dropped")
             continue
+        if over_budget():
+            log("outcomes: out of time, the rest waits for the next run")
+            break
         actual = actuals.get(key)
-        if actual is None:
+        if actual is None or missing_parts(rel, actual):
             try:
-                actual = actual_for(rel)
+                found = actual_for(rel, actual)
             except Exception as e:                        # noqa: BLE001
                 log(f"outcomes: {key} failed ({type(e).__name__}: {e})")
-                actual = None
-            if actual is not None:
-                actuals[key] = actual
+                found = None
+            if found is not None:
+                # A figure read earlier stays as it was read.
+                actual = actuals[key] = {**found, **(actual or {})}
         if actual is None:
             if now >= when + timedelta(minutes=OUTCOME_GIVE_UP_MIN):
-                telegram(give_up_message(rel["kind"]))
+                telegram(give_up_message(rel))
                 gave.append(key)
+                save_json(STATE_FILE, state)
                 error = f"gave up on {key}: no official figure"
                 log(f"outcomes: {error}")
             else:
                 log(f"outcomes: {key} not published yet, trying again next run")
             continue
-        move = futures_move(when)
-        if move is None and now < when + timedelta(minutes=MARKET_WAIT_MIN):
+        late = missing_parts(rel, actual)
+        if late and now < when + timedelta(minutes=DATA_WAIT_MIN):
+            log(f"outcomes: {key} waiting for {', '.join(late)}")
+            continue
+        shared = rel["kind"] == "DATA" and any(
+            r.get("when") == rel["when"] and r.get("kind") != "DATA" for r in releases.values())
+        move = None if shared else futures_move(when)
+        if move is None and not shared and now < when + timedelta(minutes=MARKET_WAIT_MIN):
             log(f"outcomes: {key} waiting for the futures bars")
             continue
-        if telegram(outcome_message(rel, actual, move, now)):
-            sent.append(key)
-            if month:
-                sent.append(month)
+        if telegram(outcome_message(rel, actual, move, now, shared)):
+            # A figure named as missing gets no day key: it may come later.
+            days = day_keys({**rel, "parts": actual}) if days else []
+            sent += [key, *([month] if month else []), *days]
+            # Saved at once: a run stopped at its time limit must not send
+            # the same message again (review, 24 Dec 2026).
+            save_json(STATE_FILE, state)
             log(f"outcomes: {key} sent")
     state["sent"], state["gave_up"] = keep_list(sent), keep_list(gave)
     state["actuals"] = {k: v for k, v in actuals.items()
@@ -996,6 +1315,10 @@ def connectivity_test():
         for key, r in sorted(rel.items()):
             fc = ", ".join(f"{p} {v['forecast'] or '-'}" for p, v in r["parts"].items())
             print(f"      {key:24} expected: {fc}")
+        # A figure on the Monday list that no result covers shows up here.
+        gaps = sorted({str(ev.get("title")) for ev in data if wanted(ev) and ev.get("forecast")
+                       and str(ev.get("title")).strip().lower() not in TRACKED})
+        print(f"      on the Monday list without a result: {', '.join(gaps) or 'none'}")
     ny = now.astimezone(NY)
     ref = month_before(ny.year, ny.month)
     got = bls_fetch([BLS_SERIES["CPI"]["headline"]], ref[0] - 1, ny.year)
@@ -1011,6 +1334,12 @@ def connectivity_test():
     else:
         n = len(re.findall(r"fomc statement", feed, re.I))
         print(f"  Fed feed        OK. {n} FOMC statement item(s) listed")
+    feed = _get_text(BEA_FEED)
+    dates = re.findall(r"<title>(Personal Income and Outlays,.*?)</title>", feed or "")
+    print(f"  BEA feed        {'OK. Latest: ' + dates[0] if dates else 'FAILED'}")
+    rows = [r for d in range(4) for r in yahoo_calendar(now - timedelta(days=d))]
+    print(f"  Yahoo calendar  {'OK' if rows else 'FAILED'}. {len(rows)} US rows in the "
+          f"last 4 days, {sum(1 for r in rows if r[2] is not None)} with a figure")
     try:
         bars = yahoo_bars(FUTURES, now - timedelta(days=3), now)
         last = bars[-1][0].isoformat() if bars else "none"

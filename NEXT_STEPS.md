@@ -9,6 +9,8 @@ Nothing critical is open. Do not implement the optional items below unless the o
 | Go live | Done 16 Dec 2026: pull request #10 merged, `MY_TICKERS` added, Event Outcomes and Diagnostics green, `Kick.gs` and `Status.gs` pasted (New version), checkTriggers, testKick and testStatusJson correct | Kiian, done |
 | Same release | Builds HQ: SCOUT CONGRESS reads OUTCOMES instead of HALTS, by the `stale` field | Claude, with the DROPS release |
 | Day of the merge | Done 16 Dec 2026: Diagnostics, "Event outcomes connectivity", every source OK from GitHub (Forex Factory, BLS v1, Fed feed, Yahoo ES=F, earnings dates). Nasdaq and Wikipedia list refreshes are seen on the first monthly refresh | done |
+| First `JOBLESS CLAIMS` or `US DATA` message (claims, 30 or 31 Dec 2026, 21:30 SGT) | it arrives once, about 25 minutes after. Later means Yahoo's calendar is slow: note by how much | Claude reads the run |
+| Tue 5 to Thu 7 Jan 2027 | the first ISM and ADP results: names matched, no "no figure yet" | Claude reads the run |
 | Next CPI, PPI, jobs or Fed release (first: jobs report, Fri 8 Jan 2027, 21:30 SGT) | the outcome message arrives about 25 minutes after, once | Kiian watches |
 | Next earnings of a stock on `MY_TICKERS` (one reports 17 Dec after the US close) | one `EARNINGS · TICKER` message | Kiian watches |
 | First month | insider and sale alerts about 30 a month (replay: 29 for 16 Nov-15 Dec). Tune `FOREIGN_NAMES` or `FORM144_MIN_VALUE` only if Kiian asks | Kiian |

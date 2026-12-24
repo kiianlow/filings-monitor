@@ -36,7 +36,7 @@ Python 3.11 on `ubuntu-24.04` GitHub runners. `requests`, `pdfplumber`, `pytesse
 |---|---|
 | `monitor.py` | SEC EDGAR: Form 4 insider buys and clusters, Form 144, 13D/13G stakes, the names-that-matter filter and its monthly index lists, the "Why:" line; CNN Fear & Greed; the heartbeat. **Also the shared library**: `card()` and `short_message()` layouts, `telegram()` delivery with retries and per-module outbox, state helpers (`load_json`, `save_json`, `Ledger`, `stamp`, `due`), sealing for private state (`seal`, `unseal`, `secret_key`), `dmy()`, `money()`, NYSE calendar |
 | `names_seed.py` | the S&P 500 and Nasdaq-100 member lists of 16 Dec 2026, used until the first monthly refresh |
-| `outcomes.py` | event outcomes after the Fed, CPI, PPI and jobs releases (Forex Factory, BLS API, Fed feed, Yahoo ES=F); earnings results for `MY_TICKERS` (Yahoo via yfinance) |
+| `outcomes.py` | event outcomes after the Fed, CPI, PPI and jobs releases and, since 24 Dec 2026, the other US figures on the Monday list (Forex Factory, BLS API, Fed feed, BEA feed, Yahoo's economic calendar, Yahoo ES=F); earnings results for `MY_TICKERS` (Yahoo via yfinance) |
 | `congress.py` | House Clerk PTR index ZIP + PDFs (pdfplumber): one message per filing; `data/congress_trades.csv` |
 | `trump.py` | OGE Form 278-T PDFs found via open-cabinet.org, downloaded only from `*.oge.gov`, OCR; `data/trump_trades.csv` |
 | `earnings.py` | Monday digest: which of 107 large caps report this week (Nasdaq calendar, Finnhub fallback) |

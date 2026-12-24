@@ -222,3 +222,11 @@ Planned with Kiian on 16 Dec 2026 (vault note "Congress Scout Upgrade Plan"). "K
 - **Chosen:** a free Finnhub key in the secret `FINNHUB_KEY`. Reverses his 2 Dec 2026 choice of no key.
 - **Trade-off:** the same key turns on `MIN_MARKET_CAP`. Insider buys in companies under $300M no longer alert, famous filers and `MY_TICKERS` included, and leave no row in `alerts.csv`.
 - **Status:** Owner. **Reverse:** delete the secret.
+
+### D42. Results for every big US figure on the Monday list (Kiian, 24 Dec 2026)
+- **Problem:** the Monday list named Core PCE, GDP, durable goods and claims for 23 Dec 2026, and no result came. D28 covered the Fed, CPI, PPI and jobs only. Kiian: "ensure that i will recieve the events results. such as those consumer inflation results etc."
+- **Chosen:** a result for each figure the Monday list shows and that has a forecast. Everything released at the same minute goes in one message (`US DATA`, or the figure's own name when it is alone). Core PCE and GDP come from the BEA's own feed and release page. Job openings come from the BLS. The rest come from Yahoo's economic calendar, which is also the backup when the BLS or the BEA has no answer. CPI gains the yearly rate, the jobs report gains wages, both when Forex Factory lists them.
+- **Not covered, on purpose:** speeches, minutes and the Beige Book (no figure), the weekly ADP estimate (no forecast), the GDP price index (Yahoo's series is a different one), the S&P Global PMIs (no free source found). Diagnostics lists any figure on the Monday list that has no result.
+- **Rejected:** FRED (timed out from GitHub), the Labor Department's claims page (refuses scripts), `yfinance`'s own calendar call (it reads a real 0.0% as no figure).
+- **Trade-offs:** weekly jobless claims mean one more short message on most Thursdays. When a figure is missing an hour after the release, the message goes out and says so. When CPI, PPI, the jobs report or the Fed share the minute, only their message tells the market's move.
+- **Status:** Owner. **Reverse:** take the row out of `DATA` in `outcomes.py`.
