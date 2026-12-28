@@ -12186,3 +12186,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T12:46:29+00:00,FORM_144,NN,NextNav Inc.,proposed sale $31K,31288,,https://www.sec.gov/Archives/edgar/data/2060247/000195004726012648/0001950047-26-012648-index.htm,LOW
 2026-12-28T12:46:29+00:00,FORM_144,LYFT,LYFT INC,proposed sale $468K,468000,,https://www.sec.gov/Archives/edgar/data/1759509/000195004726012647/0001950047-26-012647-index.htm,LOW
 2026-12-28T12:46:29+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $148K,148200,,https://www.sec.gov/Archives/edgar/data/2082597/000195004726012646/0001950047-26-012646-index.htm,LOW
+2026-12-28T13:26:28+00:00,FORM_144,TILE,INTERFACE INC,proposed sale $198K,198030,,https://www.sec.gov/Archives/edgar/data/1768695/000195917326008984/0001959173-26-008984-index.htm,LOW
