@@ -12191,3 +12191,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T13:36:29+00:00,STAKE_13D,,"Saba Capital Management, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1510281/000106299326006686/0001062993-26-006686-index.htm,LOW
 2026-12-28T13:41:34+00:00,FORM_144,ELVN,"Enliven Therapeutics, Inc.",proposed sale $252K,252400,,https://www.sec.gov/Archives/edgar/data/1701247/000197415826000129/0001974158-26-000129-index.htm,LOW
 2026-12-28T13:46:31+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $238K,237908,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008986/0001959173-26-008986-index.htm,LOW
+2026-12-28T13:56:42+00:00,FORM_144,INTU,INTUIT INC.,proposed sale $1.98M,1978020,,https://www.sec.gov/Archives/edgar/data/1987166/000195004726012650/0001950047-26-012650-index.htm,LOW
+2026-12-28T13:56:42+00:00,FORM_144,NOV,NOV Inc.,proposed sale $203K,202719,,https://www.sec.gov/Archives/edgar/data/1604594/000195824426000829/0001958244-26-000829-index.htm,LOW
