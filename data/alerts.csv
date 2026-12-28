@@ -12249,3 +12249,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:21:53+00:00,FORM_144,DBI,DESIGNER BRANDS INC.,proposed sale $356K,356354,,https://www.sec.gov/Archives/edgar/data/1984529/000195004726012673/0001950047-26-012673-index.htm,LOW
 2026-12-28T21:21:53+00:00,FORM_144,ACRS,"ACLARIS THERAPEUTICS, INC.",proposed sale $526K,525816,,https://www.sec.gov/Archives/edgar/data/1604457/000195004726012672/0001950047-26-012672-index.htm,LOW
 2026-12-28T21:21:53+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $444K,443757,,https://www.sec.gov/Archives/edgar/data/2067495/000197337926000409/0001973379-26-000409-index.htm,LOW
+2026-12-28T21:26:55+00:00,STAKE_13G,,Ares Private Markets Fund,Ares Private Markets Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876006/000031498426000058/0000314984-26-000058-index.htm,LOW
