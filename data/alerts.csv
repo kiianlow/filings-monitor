@@ -12243,3 +12243,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:16:51+00:00,FORM_144,OVLY,Oak Valley Bancorp,proposed sale $11K,11347,,https://www.sec.gov/Archives/edgar/data/1442259/000195917326009000/0001959173-26-009000-index.htm,LOW
 2026-12-28T21:16:51+00:00,FORM_144,ACRS,"ACLARIS THERAPEUTICS, INC.",proposed sale $371K,370569,,https://www.sec.gov/Archives/edgar/data/1957554/000195004726012670/0001950047-26-012670-index.htm,LOW
 2026-12-28T21:16:52+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $118K,118481,,https://www.sec.gov/Archives/edgar/data/1813814/000195004726012669/0001950047-26-012669-index.htm,LOW
+2026-12-28T21:21:51+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $381K,380757,,https://www.sec.gov/Archives/edgar/data/1897618/000195004726012674/0001950047-26-012674-index.htm,LOW
+2026-12-28T21:21:52+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $19.99M,19991654,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326009001/0001959173-26-009001-index.htm,LOW
+2026-12-28T21:21:52+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $396K,396361,,https://www.sec.gov/Archives/edgar/data/2067493/000197337926000410/0001973379-26-000410-index.htm,LOW
+2026-12-28T21:21:53+00:00,FORM_144,DBI,DESIGNER BRANDS INC.,proposed sale $356K,356354,,https://www.sec.gov/Archives/edgar/data/1984529/000195004726012673/0001950047-26-012673-index.htm,LOW
+2026-12-28T21:21:53+00:00,FORM_144,ACRS,"ACLARIS THERAPEUTICS, INC.",proposed sale $526K,525816,,https://www.sec.gov/Archives/edgar/data/1604457/000195004726012672/0001950047-26-012672-index.htm,LOW
+2026-12-28T21:21:53+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $444K,443757,,https://www.sec.gov/Archives/edgar/data/2067495/000197337926000409/0001973379-26-000409-index.htm,LOW
