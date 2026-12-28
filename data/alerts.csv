@@ -12261,3 +12261,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:32:08+00:00,FORM_144,CIEN,CIENA CORPORATION,proposed sale $3.30M,3304713,,https://www.sec.gov/Archives/edgar/data/1963638/000195004726012675/0001950047-26-012675-index.htm,LOW
 2026-12-28T21:32:08+00:00,STAKE_13D,,Oak Hill Bio Inc.,Oak Hill Bio Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2118032/000134682426000320/0001346824-26-000320-index.htm,LOW
 2026-12-28T21:36:47+00:00,FORM_144,MNSO,MINISO Group Holding Limited,proposed sale $40.55M,40548300,,https://www.sec.gov/Archives/edgar/data/1842281/000195824426000831/0001958244-26-000831-index.htm,LOW
+2026-12-28T21:41:43+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $493K,493032,,https://www.sec.gov/Archives/edgar/data/1813814/000195004726012684/0001950047-26-012684-index.htm,LOW
+2026-12-28T21:41:44+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $1.11M,1106986,,https://www.sec.gov/Archives/edgar/data/1897557/000195004726012683/0001950047-26-012683-index.htm,LOW
