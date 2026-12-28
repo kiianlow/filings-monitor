@@ -12213,3 +12213,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T16:21:42+00:00,FORM_144,CBLL,"Ceribell, Inc.",proposed sale $767K,766812,,https://www.sec.gov/Archives/edgar/data/2038244/000195917326008996/0001959173-26-008996-index.htm,LOW
 2026-12-28T16:26:42+00:00,INSIDER_BUY,DMAC,DiaMedica Therapeutics Inc.,TRILL AB $12.46M,12461250,33,https://www.sec.gov/Archives/edgar/data/1983161/000188743626000007/0001887436-26-000007-index.htm,LOW
 2026-12-28T17:16:33+00:00,STAKE_13G,,MJL Manager LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2103370/000210337026000008/0002103370-26-000008-index.htm,LOW
+2026-12-28T17:31:41+00:00,FORM_144,BRZE,"Braze, Inc.",proposed sale $14.20M,14200000,,https://www.sec.gov/Archives/edgar/data/1676238/000197407826000455/0001974078-26-000455-index.htm,LOW
