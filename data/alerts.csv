@@ -12196,3 +12196,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T14:01:44+00:00,FORM_144,NU,NU HOLDINGS LTD.,proposed sale $3.36M,3363405,,https://www.sec.gov/Archives/edgar/data/1973445/000195004726012652/0001950047-26-012652-index.htm,LOW
 2026-12-28T14:01:44+00:00,FORM_144,MIAX,"MIAMI INTERNATIONAL HOLDINGS, INC.",proposed sale $2.47M,2471255,,https://www.sec.gov/Archives/edgar/data/2080703/000195917326008987/0001959173-26-008987-index.htm,LOW
 2026-12-28T14:01:45+00:00,FORM_144,FVR,"FRONTVIEW REIT, INC.",proposed sale $19K,18774,,https://www.sec.gov/Archives/edgar/data/2037839/000195004726012651/0001950047-26-012651-index.htm,LOW
+2026-12-28T14:06:34+00:00,FORM_144,DRI,"DARDEN RESTAURANTS, INC.",proposed sale $8.26M,8264776,,https://www.sec.gov/Archives/edgar/data/1579551/000195004726012653/0001950047-26-012653-index.htm,LOW
