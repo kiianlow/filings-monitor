@@ -12202,3 +12202,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T14:16:39+00:00,FORM_144,NNE,Nano Nuclear Energy Inc.,proposed sale $12K,11829,,https://www.sec.gov/Archives/edgar/data/2074226/000196922326001307/0001969223-26-001307-index.htm,LOW
 2026-12-28T14:36:36+00:00,FORM_144,QNTM,Quantum Biopharma Ltd.,proposed sale $6K,6093,,https://www.sec.gov/Archives/edgar/data/1771885/000122753326000005/0001227533-26-000005-index.htm,LOW
 2026-12-28T14:46:41+00:00,STAKE_13G,,Doma Perpetual Capital Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1962221/000117266126005509/0001172661-26-005509-index.htm,LOW
+2026-12-28T14:51:34+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $218K,218455,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008989/0001959173-26-008989-index.htm,LOW
