@@ -12187,3 +12187,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T12:46:29+00:00,FORM_144,LYFT,LYFT INC,proposed sale $468K,468000,,https://www.sec.gov/Archives/edgar/data/1759509/000195004726012647/0001950047-26-012647-index.htm,LOW
 2026-12-28T12:46:29+00:00,FORM_144,WLTH,Wealthfront Corporation,proposed sale $148K,148200,,https://www.sec.gov/Archives/edgar/data/2082597/000195004726012646/0001950047-26-012646-index.htm,LOW
 2026-12-28T13:26:28+00:00,FORM_144,TILE,INTERFACE INC,proposed sale $198K,198030,,https://www.sec.gov/Archives/edgar/data/1768695/000195917326008984/0001959173-26-008984-index.htm,LOW
+2026-12-28T13:36:28+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $1.65M,1646848,,https://www.sec.gov/Archives/edgar/data/2038740/000195917326008985/0001959173-26-008985-index.htm,LOW
+2026-12-28T13:36:29+00:00,STAKE_13D,,"Saba Capital Management, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1510281/000106299326006686/0001062993-26-006686-index.htm,LOW
