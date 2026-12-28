@@ -12177,3 +12177,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-24T02:51:31+00:00,STAKE_13G,,QM312 Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2136192/000213619226000002/0002136192-26-000002-index.htm,LOW
 2026-12-28T11:16:35+00:00,FORM_144,FEDU,Four Seasons Education (Cayman) Inc.,proposed sale $63K,63401,,https://www.sec.gov/Archives/edgar/data/2041761/000197337926000404/0001973379-26-000404-index.htm,LOW
 2026-12-28T11:26:40+00:00,FORM_144,PDD,PDD Holdings Inc.,proposed sale $5.41M,5407800,,https://www.sec.gov/Archives/edgar/data/1983928/000197337926000405/0001973379-26-000405-index.htm,LOW
+2026-12-28T11:56:35+00:00,FORM_144,PESI,PERMA FIX ENVIRONMENTAL SERVICES INC,proposed sale $86K,85604,,https://www.sec.gov/Archives/edgar/data/1861456/000186145626000001/0001861456-26-000001-index.htm,LOW
