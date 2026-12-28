@@ -12268,3 +12268,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:56:49+00:00,INSIDER_BUY,UA,"Under Armour, Inc.",WATSA V PREM ET AL $29.36M,29356432,227,https://www.sec.gov/Archives/edgar/data/1336917/000094787126001134/0000947871-26-001134-index.htm,LOW
 2026-12-28T22:01:53+00:00,STAKE_13G,,Orca Capital AG,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052389/000149315226058482/0001493152-26-058482-index.htm,LOW
 2026-12-28T22:06:43+00:00,STAKE_13G,,Orca Capital AG,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052389/000149315226058491/0001493152-26-058491-index.htm,LOW
+2026-12-28T22:16:48+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000149315226058508/0001493152-26-058508-index.htm,LOW
