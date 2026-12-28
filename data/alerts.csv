@@ -12237,3 +12237,9 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:06:53+00:00,STAKE_13G,,"Vivo Opportunity Fund Holdings, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1930214/000121390026133081/0001213900-26-133081-index.htm,LOW
 2026-12-28T21:11:42+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $47K,47393,,https://www.sec.gov/Archives/edgar/data/2075339/000197337926000408/0001973379-26-000408-index.htm,LOW
 2026-12-28T21:11:42+00:00,FORM_144,NEGG,"Newegg Commerce, Inc.",proposed sale $149K,148684,,https://www.sec.gov/Archives/edgar/data/1971269/000196922326001308/0001969223-26-001308-index.htm,LOW
+2026-12-28T21:16:37+00:00,INSIDER_BUY,,"VINEBROOK HOMES TRUST, INC.",McGraner Matt $250K,250008,6,https://www.sec.gov/Archives/edgar/data/1755755/000143774926040765/0001437749-26-040765-index.htm,LOW
+2026-12-28T21:16:38+00:00,INSIDER_BUY,,"VINEBROOK HOMES TRUST, INC.",Richards Paul $400K,400014,6,https://www.sec.gov/Archives/edgar/data/2034963/000143774926040764/0001437749-26-040764-index.htm,LOW
+2026-12-28T21:16:49+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $109K,108648,,https://www.sec.gov/Archives/edgar/data/1813814/000195004726012671/0001950047-26-012671-index.htm,LOW
+2026-12-28T21:16:51+00:00,FORM_144,OVLY,Oak Valley Bancorp,proposed sale $11K,11347,,https://www.sec.gov/Archives/edgar/data/1442259/000195917326009000/0001959173-26-009000-index.htm,LOW
+2026-12-28T21:16:51+00:00,FORM_144,ACRS,"ACLARIS THERAPEUTICS, INC.",proposed sale $371K,370569,,https://www.sec.gov/Archives/edgar/data/1957554/000195004726012670/0001950047-26-012670-index.htm,LOW
+2026-12-28T21:16:52+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $118K,118481,,https://www.sec.gov/Archives/edgar/data/1813814/000195004726012669/0001950047-26-012669-index.htm,LOW
