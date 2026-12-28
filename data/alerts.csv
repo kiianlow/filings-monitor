@@ -12181,3 +12181,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T12:26:33+00:00,STAKE_13G,,Mink Brook Asset Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052205/000205220526000011/0002052205-26-000011-index.htm,LOW
 2026-12-28T12:31:34+00:00,FORM_144,IGIC,International General Insurance Holdings Ltd.,proposed sale $920K,920000,,https://www.sec.gov/Archives/edgar/data/1808127/000110465926140792/0001104659-26-140792-index.htm,LOW
 2026-12-28T12:31:34+00:00,STAKE_13D,,LEE MAN CHING,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1213603/000121360326000004/0001213603-26-000004-index.htm,LOW
+2026-12-28T12:41:26+00:00,FORM_144,NVMI,NOVA LTD.,proposed sale $73K,73080,,https://www.sec.gov/Archives/edgar/data/1610314/000197640826001075/0001976408-26-001075-index.htm,LOW
