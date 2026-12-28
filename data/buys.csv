@@ -4856,3 +4856,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-28T22:41:35+00:00,2026-12-22,DOLE,Dole plc,Byrne Rory Patrick,"Director, Chief Executive Officer",895,13.41,11999,17.5,0002112899-26-000006
 2026-12-28T23:01:32+00:00,2026-12-22,ABEO,ABEONA THERAPEUTICS INC.,"Funicular Funds, LP",10% owner,180686,2.56,463230,2.4,0002073679-26-000186
 2026-12-28T23:01:33+00:00,2026-12-23,GEMI,"Gemini Space Station, Inc.","Winklevoss Capital Fund, LLC","Director, 10% owner",1183462,1.25,1479327,16.6,0001104659-26-141053
+2026-12-28T23:16:28+00:00,2026-12-23,UTI,UNIVERSAL TECHNICAL INSTITUTE INC,"Coliseum Capital Management, LLC",Director,950613,26.56,25243888,36.8,0001193125-26-510972
