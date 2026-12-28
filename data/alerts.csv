@@ -12179,3 +12179,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T11:26:40+00:00,FORM_144,PDD,PDD Holdings Inc.,proposed sale $5.41M,5407800,,https://www.sec.gov/Archives/edgar/data/1983928/000197337926000405/0001973379-26-000405-index.htm,LOW
 2026-12-28T11:56:35+00:00,FORM_144,PESI,PERMA FIX ENVIRONMENTAL SERVICES INC,proposed sale $86K,85604,,https://www.sec.gov/Archives/edgar/data/1861456/000186145626000001/0001861456-26-000001-index.htm,LOW
 2026-12-28T12:26:33+00:00,STAKE_13G,,Mink Brook Asset Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2052205/000205220526000011/0002052205-26-000011-index.htm,LOW
+2026-12-28T12:31:34+00:00,FORM_144,IGIC,International General Insurance Holdings Ltd.,proposed sale $920K,920000,,https://www.sec.gov/Archives/edgar/data/1808127/000110465926140792/0001104659-26-140792-index.htm,LOW
+2026-12-28T12:31:34+00:00,STAKE_13D,,LEE MAN CHING,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1213603/000121360326000004/0001213603-26-000004-index.htm,LOW
