@@ -12210,3 +12210,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T15:26:44+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $235K,235150,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008994/0001959173-26-008994-index.htm,LOW
 2026-12-28T15:46:46+00:00,FORM_144,LIF,"Life360, Inc.",proposed sale $333K,332720,,https://www.sec.gov/Archives/edgar/data/1933232/000195917326008995/0001959173-26-008995-index.htm,LOW
 2026-12-28T16:06:35+00:00,FORM_144,BOX,BOX INC,proposed sale $244K,244325,,https://www.sec.gov/Archives/edgar/data/1801732/000192109426001370/0001921094-26-001370-index.htm,LOW
+2026-12-28T16:21:42+00:00,FORM_144,CBLL,"Ceribell, Inc.",proposed sale $767K,766812,,https://www.sec.gov/Archives/edgar/data/2038244/000195917326008996/0001959173-26-008996-index.htm,LOW
