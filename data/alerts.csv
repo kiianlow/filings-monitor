@@ -12263,3 +12263,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:36:47+00:00,FORM_144,MNSO,MINISO Group Holding Limited,proposed sale $40.55M,40548300,,https://www.sec.gov/Archives/edgar/data/1842281/000195824426000831/0001958244-26-000831-index.htm,LOW
 2026-12-28T21:41:43+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $493K,493032,,https://www.sec.gov/Archives/edgar/data/1813814/000195004726012684/0001950047-26-012684-index.htm,LOW
 2026-12-28T21:41:44+00:00,FORM_144,DFTX,"DEFINIUM THERAPEUTICS, INC.",proposed sale $1.11M,1106986,,https://www.sec.gov/Archives/edgar/data/1897557/000195004726012683/0001950047-26-012683-index.htm,LOW
+2026-12-28T21:51:53+00:00,FORM_144,SEPN,"Septerna, Inc.",proposed sale $7.59M,7589450,,https://www.sec.gov/Archives/edgar/data/1984086/000162828026081320/0001628280-26-081320-index.htm,LOW
+2026-12-28T21:51:53+00:00,FORM_144,ZS,"Zscaler, Inc.",proposed sale $603K,603440,,https://www.sec.gov/Archives/edgar/data/1713683/000196858226001304/0001968582-26-001304-index.htm,LOW
