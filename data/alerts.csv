@@ -12225,3 +12225,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T20:01:41+00:00,STAKE_13G,,Phoenix Financial Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1679543/000117891326005889/0001178913-26-005889-index.htm,LOW
 2026-12-28T20:06:38+00:00,FORM_144,TARS,"Tarsus Pharmaceuticals, Inc.",proposed sale $800K,800000,,https://www.sec.gov/Archives/edgar/data/1827672/000162828026081249/0001628280-26-081249-index.htm,LOW
 2026-12-28T20:26:40+00:00,FORM_144,UTI,UNIVERSAL TECHNICAL INSTITUTE INC,proposed sale $144K,144131,,https://www.sec.gov/Archives/edgar/data/2002125/000195917326008998/0001959173-26-008998-index.htm,LOW
+2026-12-28T21:01:41+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $38K,37945,,https://www.sec.gov/Archives/edgar/data/2072435/000197337926000406/0001973379-26-000406-index.htm,LOW
+2026-12-28T21:01:41+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000119312526510680/0001193125-26-510680-index.htm,LOW
