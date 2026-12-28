@@ -12193,3 +12193,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T13:46:31+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $238K,237908,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008986/0001959173-26-008986-index.htm,LOW
 2026-12-28T13:56:42+00:00,FORM_144,INTU,INTUIT INC.,proposed sale $1.98M,1978020,,https://www.sec.gov/Archives/edgar/data/1987166/000195004726012650/0001950047-26-012650-index.htm,LOW
 2026-12-28T13:56:42+00:00,FORM_144,NOV,NOV Inc.,proposed sale $203K,202719,,https://www.sec.gov/Archives/edgar/data/1604594/000195824426000829/0001958244-26-000829-index.htm,LOW
+2026-12-28T14:01:44+00:00,FORM_144,NU,NU HOLDINGS LTD.,proposed sale $3.36M,3363405,,https://www.sec.gov/Archives/edgar/data/1973445/000195004726012652/0001950047-26-012652-index.htm,LOW
+2026-12-28T14:01:44+00:00,FORM_144,MIAX,"MIAMI INTERNATIONAL HOLDINGS, INC.",proposed sale $2.47M,2471255,,https://www.sec.gov/Archives/edgar/data/2080703/000195917326008987/0001959173-26-008987-index.htm,LOW
+2026-12-28T14:01:45+00:00,FORM_144,FVR,"FRONTVIEW REIT, INC.",proposed sale $19K,18774,,https://www.sec.gov/Archives/edgar/data/2037839/000195004726012651/0001950047-26-012651-index.htm,LOW
