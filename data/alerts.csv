@@ -12235,3 +12235,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:06:51+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $226K,226021,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008999/0001959173-26-008999-index.htm,LOW
 2026-12-28T21:06:52+00:00,STAKE_13G,,ARCLINE CAPITAL PARTNERS LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1766447/000119312526510701/0001193125-26-510701-index.htm,LOW
 2026-12-28T21:06:53+00:00,STAKE_13G,,"Vivo Opportunity Fund Holdings, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1930214/000121390026133081/0001213900-26-133081-index.htm,LOW
+2026-12-28T21:11:42+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $47K,47393,,https://www.sec.gov/Archives/edgar/data/2075339/000197337926000408/0001973379-26-000408-index.htm,LOW
+2026-12-28T21:11:42+00:00,FORM_144,NEGG,"Newegg Commerce, Inc.",proposed sale $149K,148684,,https://www.sec.gov/Archives/edgar/data/1971269/000196922326001308/0001969223-26-001308-index.htm,LOW
