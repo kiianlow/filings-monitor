@@ -12200,3 +12200,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T14:11:36+00:00,FORM_144,DG,DOLLAR GENERAL CORPORATION,proposed sale $841K,841311,,https://www.sec.gov/Archives/edgar/data/2055928/000195004726012654/0001950047-26-012654-index.htm,LOW
 2026-12-28T14:11:36+00:00,FORM_144,FSTR,FOSTER L B CO,proposed sale $30K,30092,,https://www.sec.gov/Archives/edgar/data/1228393/000195917326008988/0001959173-26-008988-index.htm,LOW
 2026-12-28T14:16:39+00:00,FORM_144,NNE,Nano Nuclear Energy Inc.,proposed sale $12K,11829,,https://www.sec.gov/Archives/edgar/data/2074226/000196922326001307/0001969223-26-001307-index.htm,LOW
+2026-12-28T14:36:36+00:00,FORM_144,QNTM,Quantum Biopharma Ltd.,proposed sale $6K,6093,,https://www.sec.gov/Archives/edgar/data/1771885/000122753326000005/0001227533-26-000005-index.htm,LOW
