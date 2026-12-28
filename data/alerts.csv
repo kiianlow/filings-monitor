@@ -12250,3 +12250,13 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T21:21:53+00:00,FORM_144,ACRS,"ACLARIS THERAPEUTICS, INC.",proposed sale $526K,525816,,https://www.sec.gov/Archives/edgar/data/1604457/000195004726012672/0001950047-26-012672-index.htm,LOW
 2026-12-28T21:21:53+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $444K,443757,,https://www.sec.gov/Archives/edgar/data/2067495/000197337926000409/0001973379-26-000409-index.htm,LOW
 2026-12-28T21:26:55+00:00,STAKE_13G,,Ares Private Markets Fund,Ares Private Markets Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876006/000031498426000058/0000314984-26-000058-index.htm,LOW
+2026-12-28T21:32:04+00:00,FORM_144,NXDR,"NEXTDOOR HOLDINGS, INC.",proposed sale $524K,524400,,https://www.sec.gov/Archives/edgar/data/2055623/000195004726012682/0001950047-26-012682-index.htm,LOW
+2026-12-28T21:32:04+00:00,FORM_144,SITM,SITIME CORPORATION,proposed sale $235K,235209,,https://www.sec.gov/Archives/edgar/data/1834679/000195004726012681/0001950047-26-012681-index.htm,LOW
+2026-12-28T21:32:05+00:00,FORM_144,WDAY,WORKDAY INC,proposed sale $17.96M,17956800,,https://www.sec.gov/Archives/edgar/data/1327811/000195004726012680/0001950047-26-012680-index.htm,LOW
+2026-12-28T21:32:05+00:00,FORM_144,CBRS,Cerebras Systems Inc.,proposed sale $7.88M,7878600,,https://www.sec.gov/Archives/edgar/data/2132472/000195004726012679/0001950047-26-012679-index.htm,LOW
+2026-12-28T21:32:06+00:00,FORM_144,IOT,SAMSARA INC.,proposed sale $927K,926819,,https://www.sec.gov/Archives/edgar/data/1895101/000195004726012678/0001950047-26-012678-index.htm,LOW
+2026-12-28T21:32:06+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $4K,4092,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000107/0000807249-26-000107-index.htm,LOW
+2026-12-28T21:32:07+00:00,FORM_144,DDOG,"Datadog, Inc.",proposed sale $9.83M,9833823,,https://www.sec.gov/Archives/edgar/data/1783984/000195004726012677/0001950047-26-012677-index.htm,LOW
+2026-12-28T21:32:07+00:00,FORM_144,BDX,"BECTON, DICKINSON AND COMPANY",proposed sale $43K,43331,,https://www.sec.gov/Archives/edgar/data/2034349/000195004726012676/0001950047-26-012676-index.htm,LOW
+2026-12-28T21:32:08+00:00,FORM_144,CIEN,CIENA CORPORATION,proposed sale $3.30M,3304713,,https://www.sec.gov/Archives/edgar/data/1963638/000195004726012675/0001950047-26-012675-index.htm,LOW
+2026-12-28T21:32:08+00:00,STAKE_13D,,Oak Hill Bio Inc.,Oak Hill Bio Inc. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2118032/000134682426000320/0001346824-26-000320-index.htm,LOW
