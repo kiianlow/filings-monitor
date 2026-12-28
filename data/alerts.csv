@@ -12227,3 +12227,11 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T20:26:40+00:00,FORM_144,UTI,UNIVERSAL TECHNICAL INSTITUTE INC,proposed sale $144K,144131,,https://www.sec.gov/Archives/edgar/data/2002125/000195917326008998/0001959173-26-008998-index.htm,LOW
 2026-12-28T21:01:41+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $38K,37945,,https://www.sec.gov/Archives/edgar/data/2072435/000197337926000406/0001973379-26-000406-index.htm,LOW
 2026-12-28T21:01:41+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000119312526510680/0001193125-26-510680-index.htm,LOW
+2026-12-28T21:06:49+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $23K,23250,,https://www.sec.gov/Archives/edgar/data/1870974/000192109426001372/0001921094-26-001372-index.htm,LOW
+2026-12-28T21:06:49+00:00,FORM_144,DXCM,"DEXCOM, INC.",proposed sale $209K,209355,,https://www.sec.gov/Archives/edgar/data/1797971/000195004726012668/0001950047-26-012668-index.htm,LOW
+2026-12-28T21:06:50+00:00,FORM_144,GWRE,"GUIDEWIRE SOFTWARE, INC.",proposed sale $158K,157632,,https://www.sec.gov/Archives/edgar/data/1784996/000195004726012667/0001950047-26-012667-index.htm,LOW
+2026-12-28T21:06:50+00:00,FORM_144,META,"Meta Platforms, Inc.",proposed sale $1.06M,1063979,,https://www.sec.gov/Archives/edgar/data/1564475/000192109426001371/0001921094-26-001371-index.htm,LOW
+2026-12-28T21:06:51+00:00,FORM_144,PONY,Pony AI Inc.,proposed sale $50K,50290,,https://www.sec.gov/Archives/edgar/data/2072497/000197337926000407/0001973379-26-000407-index.htm,LOW
+2026-12-28T21:06:51+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $226K,226021,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326008999/0001959173-26-008999-index.htm,LOW
+2026-12-28T21:06:52+00:00,STAKE_13G,,ARCLINE CAPITAL PARTNERS LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1766447/000119312526510701/0001193125-26-510701-index.htm,LOW
+2026-12-28T21:06:53+00:00,STAKE_13G,,"Vivo Opportunity Fund Holdings, L.P.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1930214/000121390026133081/0001213900-26-133081-index.htm,LOW
