@@ -12346,3 +12346,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T22:01:41+00:00,STAKE_13D,,Fried Robert N,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1417952/000101297526001233/0001012975-26-001233-index.htm,LOW
 2026-12-29T22:21:37+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $25K,24733,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000022/0001496862-26-000022-index.htm,LOW
 2026-12-29T22:26:34+00:00,INSIDER_BUY,PML,PIMCO MUNICIPAL INCOME FUND II,HAMMER DAVID S $319K,318800,6,https://www.sec.gov/Archives/edgar/data/1651747/000165174726000005/0001651747-26-000005-index.htm,LOW
+2026-12-29T22:36:51+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $25K,24733,,https://www.sec.gov/Archives/edgar/data/1571391/000157139126000019/0001571391-26-000019-index.htm,LOW
