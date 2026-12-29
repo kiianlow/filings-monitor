@@ -12279,3 +12279,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-28T23:31:32+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $7.40M,7403565,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005448/0000905148-26-005448-index.htm,LOW
 2026-12-28T23:41:26+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $101K,100862,,https://www.sec.gov/Archives/edgar/data/1571391/000157139126000018/0001571391-26-000018-index.htm,LOW
 2026-12-29T00:46:33+00:00,STAKE_13D,,"CIM GROUP, INC.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1498547/000149854726000110/0001498547-26-000110-index.htm,LOW
+2026-12-29T02:01:42+00:00,FORM_144,ONDS,Ondas Inc.,proposed sale $24K,24313,,https://www.sec.gov/Archives/edgar/data/1646188/000121390026133283/0001213900-26-133283-index.htm,LOW
