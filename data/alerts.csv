@@ -12291,3 +12291,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T14:46:34+00:00,FORM_144,CCEP,COCA-COLA EUROPACIFIC PARTNERS plc,proposed sale $696K,696300,,https://www.sec.gov/Archives/edgar/data/2002034/000197337926000415/0001973379-26-000415-index.htm,LOW
 2026-12-29T14:51:49+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $466K,466468,,https://www.sec.gov/Archives/edgar/data/2128749/000195917326009003/0001959173-26-009003-index.htm,LOW
 2026-12-29T14:51:49+00:00,FORM_144,ADI,ANALOG DEVICES INC,proposed sale $535K,535215,,https://www.sec.gov/Archives/edgar/data/2009110/000195917326009002/0001959173-26-009002-index.htm,LOW
+2026-12-29T15:07:02+00:00,STAKE_13G,,"DB Holdings III, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171814/000119312526511556/0001193125-26-511556-index.htm,LOW
