@@ -4861,3 +4861,6 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-29T00:11:34+00:00,2026-12-24,API,"Agora, Inc.",Zhao Bin,"Director, Chief Executive Officer",33038,3.95,130426,1.1,0001193125-26-511001
 2026-12-29T00:41:39+00:00,2026-12-28,OVLY,Oak Valley Bancorp,Leonard Daniel J,Director,125,30.40,3800,0.2,0001437749-26-040787
 2026-12-29T01:01:31+00:00,2026-12-23,DCM,"DeFi Capital Markets, Inc.",AULT MILTON C III,"Director, 10% owner",6880,4.21,28941,7.3,0001214659-26-015849
+2026-12-29T01:06:29+00:00,2026-12-23,CLDI,"Calidi Biotherapeutics, Inc.",Schoeneck James A,Director,315789,0.95,299999,NEW,0001493152-26-058530
+2026-12-29T01:06:30+00:00,2026-12-23,CLDI,"Calidi Biotherapeutics, Inc.",Poma Eric E,Chief Executive Officer,157895,0.95,150000,10102.0,0001493152-26-058528
+2026-12-29T01:06:31+00:00,2026-12-23,CLDI,"Calidi Biotherapeutics, Inc.",Leftwich Scott,Director,526316,0.95,500000,6445.2,0001493152-26-058526
