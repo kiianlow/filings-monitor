@@ -12287,3 +12287,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T13:16:42+00:00,FORM_144,NBIS,Nebius Group N.V.,proposed sale $61K,61009,,https://www.sec.gov/Archives/edgar/data/2093234/000197337926000412/0001973379-26-000412-index.htm,LOW
 2026-12-29T13:16:42+00:00,STAKE_13G,,Borr Drilling Ltd,Borr Drilling Ltd (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1715497/000170593126000004/0001705931-26-000004-index.htm,LOW
 2026-12-29T13:21:37+00:00,FORM_144,NBIS,Nebius Group N.V.,proposed sale $64K,63824,,https://www.sec.gov/Archives/edgar/data/2060551/000197337926000414/0001973379-26-000414-index.htm,LOW
+2026-12-29T14:11:42+00:00,INSIDER_BUY,MDXG,"MIMEDX GROUP, INC.",Capper Joseph H $958K,958371,5,https://www.sec.gov/Archives/edgar/data/1456817/000137633926000101/0001376339-26-000101-index.htm,LOW
