@@ -12302,3 +12302,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T20:21:48+00:00,FORM_144,SGRY,"Surgery Partners, Inc.",proposed sale $1.10M,1096120,,https://www.sec.gov/Archives/edgar/data/1908911/000195917326009005/0001959173-26-009005-index.htm,LOW
 2026-12-29T20:26:32+00:00,FORM_144,INTR,"Inter & Co, Inc.",proposed sale $5.52M,5520894,,https://www.sec.gov/Archives/edgar/data/2131558/000110465926141342/0001104659-26-141342-index.htm,LOW
 2026-12-29T20:41:33+00:00,FORM_144,JETMF,Global Crossing Airlines Group Inc.,proposed sale $43K,42820,,https://www.sec.gov/Archives/edgar/data/1879750/000197449426000407/0001974494-26-000407-index.htm,LOW
+2026-12-29T20:56:48+00:00,FORM_144,MU,MICRON TECHNOLOGY INC,proposed sale $3.92M,3916186,,https://www.sec.gov/Archives/edgar/data/1354116/000195917326009007/0001959173-26-009007-index.htm,LOW
