@@ -12282,3 +12282,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T02:01:42+00:00,FORM_144,ONDS,Ondas Inc.,proposed sale $24K,24313,,https://www.sec.gov/Archives/edgar/data/1646188/000121390026133283/0001213900-26-133283-index.htm,LOW
 2026-12-29T02:31:52+00:00,STAKE_13D,,"Ikarian Capital, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1778253/000119312526511070/0001193125-26-511070-index.htm,LOW
 2026-12-29T13:01:41+00:00,FORM_144,IGIC,International General Insurance Holdings Ltd.,proposed sale $1.63M,1627500,,https://www.sec.gov/Archives/edgar/data/1808127/000110465926141161/0001104659-26-141161-index.htm,LOW
+2026-12-29T13:11:33+00:00,FORM_144,NBIS,Nebius Group N.V.,proposed sale $3.57M,3566680,,https://www.sec.gov/Archives/edgar/data/2060780/000197337926000411/0001973379-26-000411-index.htm,LOW
