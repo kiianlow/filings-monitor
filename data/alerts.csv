@@ -12296,3 +12296,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T16:36:41+00:00,STAKE_13G,,Rabil Albert,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1892236/000114036126049709/0001140361-26-049709-index.htm,LOW
 2026-12-29T16:51:33+00:00,STAKE_13G,,MJL Manager LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2103370/000210337026000009/0002103370-26-000009-index.htm,LOW
 2026-12-29T17:26:38+00:00,STAKE_13G,,Dungan Thomas Francis III,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2172186/000217218626000001/0002172186-26-000001-index.htm,LOW
+2026-12-29T17:51:39+00:00,STAKE_13D,,"MFA FINANCIAL, INC.","MFA FINANCIAL, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1055160/000090485326000009/0000904853-26-000009-index.htm,LOW
