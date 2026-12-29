@@ -12354,3 +12354,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T23:06:37+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $14K,13968,,https://www.sec.gov/Archives/edgar/data/2104456/000210445626000027/0002104456-26-000027-index.htm,LOW
 2026-12-29T23:06:38+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $4K,4105,,https://www.sec.gov/Archives/edgar/data/1892682/000189268226000033/0001892682-26-000033-index.htm,LOW
 2026-12-29T23:21:37+00:00,FORM_144,WULF,TERAWULF INC.,proposed sale $5.24M,5240000,,https://www.sec.gov/Archives/edgar/data/1877255/000095014226003382/0000950142-26-003382-index.htm,LOW
+2026-12-29T23:51:53+00:00,FORM_144,TTWO,TAKE TWO INTERACTIVE SOFTWARE INC,proposed sale $2.08M,2083014,,https://www.sec.gov/Archives/edgar/data/1229590/000197372726000073/0001973727-26-000073-index.htm,LOW
