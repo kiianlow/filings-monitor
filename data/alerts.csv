@@ -12316,3 +12316,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T21:11:41+00:00,FORM_144,GPC,GENUINE PARTS COMPANY,proposed sale $288K,288173,,https://www.sec.gov/Archives/edgar/data/1813364/000195004726012702/0001950047-26-012702-index.htm,LOW
 2026-12-29T21:11:41+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000117266126005510/0001172661-26-005510-index.htm,LOW
 2026-12-29T21:11:41+00:00,STAKE_13D,,"GAMCO INVESTORS, INC. ET AL",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/807249/000080724926000111/0000807249-26-000111-index.htm,LOW
+2026-12-29T21:16:45+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $17.88M,17879728,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326009010/0001959173-26-009010-index.htm,LOW
