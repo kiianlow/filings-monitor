@@ -12317,3 +12317,12 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T21:11:41+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000117266126005510/0001172661-26-005510-index.htm,LOW
 2026-12-29T21:11:41+00:00,STAKE_13D,,"GAMCO INVESTORS, INC. ET AL",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/807249/000080724926000111/0000807249-26-000111-index.htm,LOW
 2026-12-29T21:16:45+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $17.88M,17879728,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326009010/0001959173-26-009010-index.htm,LOW
+2026-12-29T21:21:37+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $5.43M,5429700,,https://www.sec.gov/Archives/edgar/data/1628171/000195004726012710/0001950047-26-012710-index.htm,LOW
+2026-12-29T21:21:37+00:00,FORM_144,AVLN,AVALYN PHARMA INC,proposed sale $1.69M,1692450,,https://www.sec.gov/Archives/edgar/data/1893640/000195004726012709/0001950047-26-012709-index.htm,LOW
+2026-12-29T21:21:38+00:00,FORM_144,NNI,NELNET INC,proposed sale $14K,14490,,https://www.sec.gov/Archives/edgar/data/1294176/000195917326009011/0001959173-26-009011-index.htm,LOW
+2026-12-29T21:21:38+00:00,FORM_144,ORKA,ORUKA THERAPEUTICS INC,proposed sale $2.26M,2255448,,https://www.sec.gov/Archives/edgar/data/2075401/000195004726012708/0001950047-26-012708-index.htm,LOW
+2026-12-29T21:21:39+00:00,FORM_144,AME,AMETEK INC/,proposed sale $1.85M,1850028,,https://www.sec.gov/Archives/edgar/data/1893078/000192109426001377/0001921094-26-001377-index.htm,LOW
+2026-12-29T21:21:39+00:00,FORM_144,IOT,SAMSARA INC,proposed sale $866K,865600,,https://www.sec.gov/Archives/edgar/data/1642896/000195004726012707/0001950047-26-012707-index.htm,LOW
+2026-12-29T21:21:40+00:00,FORM_144,RSKD,Riskified Ltd.,proposed sale $161K,160950,,https://www.sec.gov/Archives/edgar/data/2150555/000195004726012706/0001950047-26-012706-index.htm,LOW
+2026-12-29T21:21:41+00:00,FORM_144,WMT,WALMART INC.,proposed sale $572K,571918,,https://www.sec.gov/Archives/edgar/data/2058309/000195004726012705/0001950047-26-012705-index.htm,LOW
+2026-12-29T21:21:41+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $7.01M,7008113,,https://www.sec.gov/Archives/edgar/data/1835966/000195004726012704/0001950047-26-012704-index.htm,LOW
