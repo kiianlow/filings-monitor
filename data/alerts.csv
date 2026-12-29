@@ -12300,3 +12300,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T18:26:34+00:00,FORM_144,YOU,"Clear Secure, Inc.",proposed sale $501K,500863,,https://www.sec.gov/Archives/edgar/data/2009636/000195917326009004/0001959173-26-009004-index.htm,LOW
 2026-12-29T20:21:47+00:00,FORM_144,SGRY,"Surgery Partners, Inc.",proposed sale $200K,199556,,https://www.sec.gov/Archives/edgar/data/1966798/000195917326009006/0001959173-26-009006-index.htm,LOW
 2026-12-29T20:21:48+00:00,FORM_144,SGRY,"Surgery Partners, Inc.",proposed sale $1.10M,1096120,,https://www.sec.gov/Archives/edgar/data/1908911/000195917326009005/0001959173-26-009005-index.htm,LOW
+2026-12-29T20:26:32+00:00,FORM_144,INTR,"Inter & Co, Inc.",proposed sale $5.52M,5520894,,https://www.sec.gov/Archives/edgar/data/2131558/000110465926141342/0001104659-26-141342-index.htm,LOW
