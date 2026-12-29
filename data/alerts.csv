@@ -12303,3 +12303,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T20:26:32+00:00,FORM_144,INTR,"Inter & Co, Inc.",proposed sale $5.52M,5520894,,https://www.sec.gov/Archives/edgar/data/2131558/000110465926141342/0001104659-26-141342-index.htm,LOW
 2026-12-29T20:41:33+00:00,FORM_144,JETMF,Global Crossing Airlines Group Inc.,proposed sale $43K,42820,,https://www.sec.gov/Archives/edgar/data/1879750/000197449426000407/0001974494-26-000407-index.htm,LOW
 2026-12-29T20:56:48+00:00,FORM_144,MU,MICRON TECHNOLOGY INC,proposed sale $3.92M,3916186,,https://www.sec.gov/Archives/edgar/data/1354116/000195917326009007/0001959173-26-009007-index.htm,LOW
+2026-12-29T21:01:54+00:00,FORM_144,BLND,"Blend Labs, Inc.",proposed sale $3K,2702,,https://www.sec.gov/Archives/edgar/data/1974022/000192109426001374/0001921094-26-001374-index.htm,LOW
+2026-12-29T21:01:55+00:00,FORM_144,OOMA,"OOMA, INC.",proposed sale $310K,309853,,https://www.sec.gov/Archives/edgar/data/1379827/000195004726012697/0001950047-26-012697-index.htm,LOW
+2026-12-29T21:01:55+00:00,FORM_144,FWONA,Liberty Media Corporation,proposed sale $50K,49817,,https://www.sec.gov/Archives/edgar/data/1560385/000196922326001309/0001969223-26-001309-index.htm,LOW
