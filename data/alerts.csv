@@ -12343,3 +12343,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T21:51:38+00:00,FORM_144,SATL,Satellogic Inc.,proposed sale $105K,104880,,https://www.sec.gov/Archives/edgar/data/1874315/000195004726012714/0001950047-26-012714-index.htm,LOW
 2026-12-29T21:56:35+00:00,FORM_144,ESP,ESPEY MFG. & ELECTRONICS CORP.,proposed sale $86K,85917,,https://www.sec.gov/Archives/edgar/data/1200034/000195004726012715/0001950047-26-012715-index.htm,LOW
 2026-12-29T21:56:35+00:00,STAKE_13G,,Fairmount Biotech Opportunities Corp.,Fairmount Biotech Opportunities Corp. (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2160342/000119312526513635/0001193125-26-513635-index.htm,LOW
+2026-12-29T22:01:41+00:00,STAKE_13D,,Fried Robert N,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1417952/000101297526001233/0001012975-26-001233-index.htm,LOW
