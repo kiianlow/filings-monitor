@@ -12340,3 +12340,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T21:36:47+00:00,STAKE_13G,,"RTW Fund Group GP, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2147397/000214739726000006/0002147397-26-000006-index.htm,LOW
 2026-12-29T21:46:45+00:00,FORM_144,ADPT,Adaptive Biotechnologies Corporation,proposed sale $1.52M,1516324,,https://www.sec.gov/Archives/edgar/data/1780649/000195824426000832/0001958244-26-000832-index.htm,LOW
 2026-12-29T21:46:45+00:00,FORM_144,CPRT,"COPART, INC.",proposed sale $619K,618891,,https://www.sec.gov/Archives/edgar/data/1996936/000195004726012713/0001950047-26-012713-index.htm,LOW
+2026-12-29T21:51:38+00:00,FORM_144,SATL,Satellogic Inc.,proposed sale $105K,104880,,https://www.sec.gov/Archives/edgar/data/1874315/000195004726012714/0001950047-26-012714-index.htm,LOW
