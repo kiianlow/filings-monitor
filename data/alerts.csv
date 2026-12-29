@@ -12348,3 +12348,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T22:26:34+00:00,INSIDER_BUY,PML,PIMCO MUNICIPAL INCOME FUND II,HAMMER DAVID S $319K,318800,6,https://www.sec.gov/Archives/edgar/data/1651747/000165174726000005/0001651747-26-000005-index.htm,LOW
 2026-12-29T22:36:51+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $25K,24733,,https://www.sec.gov/Archives/edgar/data/1571391/000157139126000019/0001571391-26-000019-index.htm,LOW
 2026-12-29T22:56:35+00:00,STAKE_13G,,"Fund 1 Investments, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1959730/000092963826004897/0000929638-26-004897-index.htm,LOW
+2026-12-29T23:06:35+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $11K,11101,,https://www.sec.gov/Archives/edgar/data/1891862/000189186226000020/0001891862-26-000020-index.htm,LOW
+2026-12-29T23:06:36+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $5K,5445,,https://www.sec.gov/Archives/edgar/data/1891061/000189106126000021/0001891061-26-000021-index.htm,LOW
+2026-12-29T23:06:36+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $12K,11766,,https://www.sec.gov/Archives/edgar/data/1891197/000189119726000018/0001891197-26-000018-index.htm,LOW
+2026-12-29T23:06:37+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $14K,13968,,https://www.sec.gov/Archives/edgar/data/2104456/000210445626000027/0002104456-26-000027-index.htm,LOW
+2026-12-29T23:06:38+00:00,FORM_144,EXFY,"Expensify, Inc.",proposed sale $4K,4105,,https://www.sec.gov/Archives/edgar/data/1892682/000189268226000033/0001892682-26-000033-index.htm,LOW
