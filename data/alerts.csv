@@ -12326,3 +12326,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T21:21:40+00:00,FORM_144,RSKD,Riskified Ltd.,proposed sale $161K,160950,,https://www.sec.gov/Archives/edgar/data/2150555/000195004726012706/0001950047-26-012706-index.htm,LOW
 2026-12-29T21:21:41+00:00,FORM_144,WMT,WALMART INC.,proposed sale $572K,571918,,https://www.sec.gov/Archives/edgar/data/2058309/000195004726012705/0001950047-26-012705-index.htm,LOW
 2026-12-29T21:21:41+00:00,FORM_144,RVMD,REVOLUTION MEDICINES INC,proposed sale $7.01M,7008113,,https://www.sec.gov/Archives/edgar/data/1835966/000195004726012704/0001950047-26-012704-index.htm,LOW
+2026-12-29T21:26:44+00:00,STAKE_13D,,"Coliseum Capital Management, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1409751/000119312526513488/0001193125-26-513488-index.htm,LOW
