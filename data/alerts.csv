@@ -12294,3 +12294,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T15:07:02+00:00,STAKE_13G,,"DB Holdings III, LP",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2171814/000119312526511556/0001193125-26-511556-index.htm,LOW
 2026-12-29T15:52:30+00:00,FORM_144,SFIX,"Stitch Fix, Inc.",proposed sale $118K,118011,,https://www.sec.gov/Archives/edgar/data/1838060/000192109426001373/0001921094-26-001373-index.htm,LOW
 2026-12-29T16:36:41+00:00,STAKE_13G,,Rabil Albert,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1892236/000114036126049709/0001140361-26-049709-index.htm,LOW
+2026-12-29T16:51:33+00:00,STAKE_13G,,MJL Manager LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2103370/000210337026000009/0002103370-26-000009-index.htm,LOW
