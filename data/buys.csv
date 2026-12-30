@@ -4895,3 +4895,5 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-30T01:06:35+00:00,2026-12-23,XRPN,Evernorth Holdings Inc.,"SBI Holdings USA, Inc.",10% owner,540244,7.97,4306954,8.6,0001140361-26-049789
 2026-12-30T01:26:43+00:00,2026-12-24,FCHL,Fitness Champs Holdings Ltd,Lee Joyce Jue Hui,"Director, CEO & Director, 10% owner",15800,0.74,11716,98.9,0001493152-26-058638
 2026-12-30T02:06:37+00:00,2026-06-17,KBSX,FST Corp.,CHUANG DAVID,"Director, Chairman and CEO",10900,0.88,9558,0.4,0001213900-26-133746
+2026-12-30T02:11:42+00:00,2026-07-16,KBSX,FST Corp.,Tadla Sebastian Waldemar,"Director, Chief Financial Officer",15,0.95,14,2.7,0001213900-26-133758
+2026-12-30T02:11:42+00:00,2026-05-04,KBSX,FST Corp.,Chao Marie Wen-Chi,"Director, EVP & General Administration",300,1.15,344,0.9,0001213900-26-133754
