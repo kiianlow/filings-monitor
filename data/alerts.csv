@@ -12428,3 +12428,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T22:36:33+00:00,FORM_144,RCUS,"Arcus Biosciences, Inc.",proposed sale $115K,114911,,https://www.sec.gov/Archives/edgar/data/1724521/000162828026081510/0001628280-26-081510-index.htm,LOW
 2026-12-30T23:01:46+00:00,FORM_144,SG,"Sweetgreen, Inc.",proposed sale $519K,519200,,https://www.sec.gov/Archives/edgar/data/1885246/000196858226001312/0001968582-26-001312-index.htm,LOW
 2026-12-30T23:06:29+00:00,INSIDER_BUY,KYMR,"Kymera Therapeutics, Inc.",BAKER BROS. ADVISORS LP $20.00M,19999862,2,https://www.sec.gov/Archives/edgar/data/2172823/000119312526515534/0001193125-26-515534-index.htm,LOW
+2026-12-30T23:16:31+00:00,FORM_144,FLOC,Flowco Holdings Inc,proposed sale $558K,557500,,https://www.sec.gov/Archives/edgar/data/2052005/000162828026081514/0001628280-26-081514-index.htm,LOW
+2026-12-30T23:16:31+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $304K,304116,,https://www.sec.gov/Archives/edgar/data/2126752/000212675226000044/0002126752-26-000044-index.htm,LOW
