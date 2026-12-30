@@ -12375,3 +12375,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T17:26:38+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $348K,347900,,https://www.sec.gov/Archives/edgar/data/2072174/000197640826001089/0001976408-26-001089-index.htm,LOW
 2026-12-30T17:36:34+00:00,FORM_144,SNOW,Snowflake Inc.,proposed sale $1.49M,1485562,,https://www.sec.gov/Archives/edgar/data/2038740/000195917326009018/0001959173-26-009018-index.htm,LOW
 2026-12-30T17:51:45+00:00,FORM_144,CACC,Credit Acceptance Corp,proposed sale $6.67M,6675000,,https://www.sec.gov/Archives/edgar/data/2137517/000196922326001311/0001969223-26-001311-index.htm,LOW
+2026-12-30T18:31:58+00:00,STAKE_13G,,Ares Private Markets Fund,Ares Private Markets Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876006/000000971226000138/0000009712-26-000138-index.htm,LOW
