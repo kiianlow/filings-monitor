@@ -12384,3 +12384,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T20:41:42+00:00,FORM_144,MAMA,"Mama's Creations, Inc.",proposed sale $509K,508906,,https://www.sec.gov/Archives/edgar/data/1567282/000194984626000749/0001949846-26-000749-index.htm,LOW
 2026-12-30T21:01:36+00:00,FORM_144,CRTO,Criteo S.A.,proposed sale $325K,325398,,https://www.sec.gov/Archives/edgar/data/2056554/000197337926000416/0001973379-26-000416-index.htm,LOW
 2026-12-30T21:01:36+00:00,FORM_144,NET,"Cloudflare, Inc.",proposed sale $12.23M,12228000,,https://www.sec.gov/Archives/edgar/data/1477333/000197248126000332/0001972481-26-000332-index.htm,LOW
+2026-12-30T21:06:58+00:00,FORM_144,PINS,"PINTEREST, INC.",proposed sale $927K,927307,,https://www.sec.gov/Archives/edgar/data/1773914/000192109426001378/0001921094-26-001378-index.htm,LOW
+2026-12-30T21:06:59+00:00,FORM_144,ABNB,"Airbnb, Inc.",proposed sale $6.19M,6191056,,https://www.sec.gov/Archives/edgar/data/1834152/000195917326009022/0001959173-26-009022-index.htm,LOW
+2026-12-30T21:06:59+00:00,FORM_144,BETA,"BETA Technologies, Inc.",proposed sale $222K,221759,,https://www.sec.gov/Archives/edgar/data/2090083/000195917326009021/0001959173-26-009021-index.htm,LOW
