@@ -12378,3 +12378,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T18:31:58+00:00,STAKE_13G,,Ares Private Markets Fund,Ares Private Markets Fund (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1876006/000000971226000138/0000009712-26-000138-index.htm,LOW
 2026-12-30T18:42:02+00:00,STAKE_13D,,Kaufman Daniel Louis,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2001906/000109991026000342/0001099910-26-000342-index.htm,LOW
 2026-12-30T18:51:34+00:00,FORM_144,THRY,"Thryv Holdings, Inc.",proposed sale $3K,2950,,https://www.sec.gov/Archives/edgar/data/2075134/000195917326009019/0001959173-26-009019-index.htm,LOW
+2026-12-30T19:11:37+00:00,INSIDER_BUY,STRL,"STERLING INFRASTRUCTURE, INC.",ROSE B ANDREW $297K,296606,7,https://www.sec.gov/Archives/edgar/data/1451048/000087423826000130/0000874238-26-000130-index.htm,LOW
