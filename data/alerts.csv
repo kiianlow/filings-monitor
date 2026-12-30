@@ -12414,3 +12414,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T21:31:44+00:00,FORM_144,NXDR,"NEXTDOOR HOLDINGS, INC.",proposed sale $916K,916060,,https://www.sec.gov/Archives/edgar/data/2055623/000195004726012749/0001950047-26-012749-index.htm,LOW
 2026-12-30T21:36:33+00:00,FORM_144,AVAH,AVEANNA HEALTHCARE HOLDINGS INC.,proposed sale $1.02M,1018536,,https://www.sec.gov/Archives/edgar/data/1832332/000195004726012752/0001950047-26-012752-index.htm,LOW
 2026-12-30T21:36:33+00:00,FORM_144,HUCK,"HUCKLEBERRY.AI, INC.",proposed sale $326K,326471,,https://www.sec.gov/Archives/edgar/data/1521855/000195004726012751/0001950047-26-012751-index.htm,LOW
+2026-12-30T21:41:42+00:00,FORM_144,GSAT,"Globalstar, Inc.",proposed sale $128K,127576,,https://www.sec.gov/Archives/edgar/data/1496862/000149686226000023/0001496862-26-000023-index.htm,LOW
+2026-12-30T21:41:43+00:00,FORM_144,HUCK,"HUCKLEBERRY.AI, INC.",proposed sale $211K,210622,,https://www.sec.gov/Archives/edgar/data/1972400/000195004726012753/0001950047-26-012753-index.htm,LOW
