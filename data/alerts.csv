@@ -12362,3 +12362,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T12:51:42+00:00,FORM_144,CGNT,Cognyte Software Ltd.,proposed sale $169K,169200,,https://www.sec.gov/Archives/edgar/data/1972190/000197640826001088/0001976408-26-001088-index.htm,LOW
 2026-12-30T13:16:38+00:00,STAKE_13G,,Kallman Craig,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2101421/000109489126000350/0001094891-26-000350-index.htm,LOW
 2026-12-30T13:31:34+00:00,STAKE_13G,,Triata Capital Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2014039/000201403926000008/0002014039-26-000008-index.htm,LOW
+2026-12-30T13:36:49+00:00,STAKE_13G,,Triata Capital Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2014039/000201403926000009/0002014039-26-000009-index.htm,LOW
