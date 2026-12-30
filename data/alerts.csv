@@ -12424,3 +12424,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T21:56:52+00:00,FORM_144,ADPT,Adaptive Biotechnologies Corporation,proposed sale $1.22M,1219283,,https://www.sec.gov/Archives/edgar/data/1780649/000195824426000833/0001958244-26-000833-index.htm,LOW
 2026-12-30T21:56:52+00:00,STAKE_13D,,Plancton,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170861/000119312526515404/0001193125-26-515404-index.htm,LOW
 2026-12-30T22:11:38+00:00,FORM_144,FRMI,Fermi Inc.,proposed sale $5.22M,5220000,,https://www.sec.gov/Archives/edgar/data/2071778/000195824426000834/0001958244-26-000834-index.htm,LOW
+2026-12-30T22:16:33+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $5.57M,5565375,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005462/0000905148-26-005462-index.htm,LOW
