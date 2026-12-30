@@ -12357,3 +12357,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-29T23:51:53+00:00,FORM_144,TTWO,TAKE TWO INTERACTIVE SOFTWARE INC,proposed sale $2.08M,2083014,,https://www.sec.gov/Archives/edgar/data/1229590/000197372726000073/0001973727-26-000073-index.htm,LOW
 2026-12-30T00:11:46+00:00,FORM_144,LONA,"LEONABIO, INC.",proposed sale $38K,38413,,https://www.sec.gov/Archives/edgar/data/1620463/000160483426000010/0001604834-26-000010-index.htm,LOW
 2026-12-30T00:46:30+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $7.43M,7425615,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005455/0000905148-26-005455-index.htm,LOW
+2026-12-30T02:01:51+00:00,FORM_144,TK,TEEKAY CORP LTD,proposed sale $67K,66654,,https://www.sec.gov/Archives/edgar/data/1977117/000197711726000011/0001977117-26-000011-index.htm,LOW
+2026-12-30T02:01:52+00:00,STAKE_13D,,ICAHN CARL C, 99.6%,,,https://www.sec.gov/Archives/edgar/data/921669/000153949726003432/0001539497-26-003432-index.htm,HIGH
