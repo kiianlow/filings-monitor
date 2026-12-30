@@ -12365,3 +12365,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T13:36:49+00:00,STAKE_13G,,Triata Capital Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2014039/000201403926000009/0002014039-26-000009-index.htm,LOW
 2026-12-30T13:46:35+00:00,INSIDER_CLUSTER,BORR,Borr Drilling Ltd,Troim Tor Olav $18.20M,18200000,0,https://www.sec.gov/Archives/edgar/data/1715497/000162828026081463/0001628280-26-081463-index.htm,LOW
 2026-12-30T14:46:55+00:00,FORM_144,ZD,"ZIFF DAVIS, INC.",proposed sale $127K,126511,,https://www.sec.gov/Archives/edgar/data/1491021/000195917326009012/0001959173-26-009012-index.htm,LOW
+2026-12-30T14:51:40+00:00,FORM_144,JBLU,JETBLUE AIRWAYS CORP,proposed sale $7K,6760,,https://www.sec.gov/Archives/edgar/data/1858380/000195917326009014/0001959173-26-009014-index.htm,LOW
+2026-12-30T14:51:40+00:00,FORM_144,PLAB,PHOTRONICS INC,proposed sale $198K,198200,,https://www.sec.gov/Archives/edgar/data/2027437/000195917326009013/0001959173-26-009013-index.htm,LOW
