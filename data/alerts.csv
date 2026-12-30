@@ -12370,3 +12370,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T14:56:42+00:00,FORM_144,CARL,"CARLSMED, INC.",proposed sale $6K,6053,,https://www.sec.gov/Archives/edgar/data/2147819/000195917326009015/0001959173-26-009015-index.htm,LOW
 2026-12-30T15:06:38+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $1.06M,1064345,,https://www.sec.gov/Archives/edgar/data/2128758/000195917326009016/0001959173-26-009016-index.htm,LOW
 2026-12-30T15:26:45+00:00,STAKE_13G,,Kalehua Capital Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2106181/000210618126000012/0002106181-26-000012-index.htm,LOW
+2026-12-30T16:31:46+00:00,STAKE_13G,,Avenir Tech Ltd,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2029708/000202970826000003/0002029708-26-000003-index.htm,LOW
