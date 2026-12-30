@@ -12369,3 +12369,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T14:51:40+00:00,FORM_144,PLAB,PHOTRONICS INC,proposed sale $198K,198200,,https://www.sec.gov/Archives/edgar/data/2027437/000195917326009013/0001959173-26-009013-index.htm,LOW
 2026-12-30T14:56:42+00:00,FORM_144,CARL,"CARLSMED, INC.",proposed sale $6K,6053,,https://www.sec.gov/Archives/edgar/data/2147819/000195917326009015/0001959173-26-009015-index.htm,LOW
 2026-12-30T15:06:38+00:00,FORM_144,FRVO,Fervo Energy Co,proposed sale $1.06M,1064345,,https://www.sec.gov/Archives/edgar/data/2128758/000195917326009016/0001959173-26-009016-index.htm,LOW
+2026-12-30T15:26:45+00:00,STAKE_13G,,Kalehua Capital Management LLC,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2106181/000210618126000012/0002106181-26-000012-index.htm,LOW
