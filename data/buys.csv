@@ -4972,3 +4972,4 @@ timestamp,trade_date,ticker,company,insider,role,shares,price,value_usd,holding_
 2026-12-31T22:36:51+00:00,2026-12-29,CVSI,"CV Sciences, Inc.",CHEEVER CHARLIE E III,10% owner,2265000,0.01,22650,5.1,0001202557-26-000017
 2026-12-31T22:36:53+00:00,2026-12-30,TEAM,Atlassian Corp,Cannon-Brookes Michael,"Director, CEO, Co-Founder, 10% owner",13400,128.73,1724966,1.9,0001666120-26-000066
 2026-12-31T22:41:30+00:00,2026-12-10,SPKLU,Spark I Acquisition Corp,Rhee James,"Director, Director; CEO",1500,11.90,17851,NEW,0001104659-26-142036
+2026-12-31T22:46:37+00:00,2026-12-30,GRX,Gabelli Healthcare & WellnessRx Trust,"Saba Capital Management, L.P.",10% owner,1506,10.00,15060,0.1,0001510281-26-000579
