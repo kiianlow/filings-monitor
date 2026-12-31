@@ -12480,3 +12480,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T21:51:37+00:00,FORM_144,LOW,"LOWE'S COMPANIES, INC.",proposed sale $803K,803412,,https://www.sec.gov/Archives/edgar/data/1675461/000195004726012780/0001950047-26-012780-index.htm,LOW
 2026-12-31T21:51:38+00:00,INSIDER_BUY,,West Bay BDC LLC,Qatar Investment Authority $18.00M,18000000,2,https://www.sec.gov/Archives/edgar/data/2020354/000114036126050066/0001140361-26-050066-index.htm,LOW
 2026-12-31T21:51:40+00:00,STAKE_13G,,"CASEY CAPITAL, LLC",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1535344/000091957426008673/0000919574-26-008673-index.htm,LOW
+2026-12-31T21:56:32+00:00,FORM_144,ADPT,Adaptive Biotechnologies Corporation,proposed sale $1.33M,1330455,,https://www.sec.gov/Archives/edgar/data/1780649/000195824426000839/0001958244-26-000839-index.htm,LOW
