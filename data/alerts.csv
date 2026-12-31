@@ -12451,3 +12451,14 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T19:11:40+00:00,STAKE_13G,,"Quantum Space, Inc.","Quantum Space, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2145371/000101143826000772/0001011438-26-000772-index.htm,LOW
 2026-12-31T20:21:49+00:00,STAKE_13G,,LSM Holdings Ltd.,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2170778/000217077826000001/0002170778-26-000001-index.htm,LOW
 2026-12-31T20:46:43+00:00,FORM_144,GLPI,"Gaming & Leisure Properties, Inc.",proposed sale $577K,577306,,https://www.sec.gov/Archives/edgar/data/1839305/000162828026081560/0001628280-26-081560-index.htm,LOW
+2026-12-31T21:06:52+00:00,FORM_144,BULL,Webull Corporation,proposed sale $459K,459323,,https://www.sec.gov/Archives/edgar/data/2093121/000195824426000838/0001958244-26-000838-index.htm,LOW
+2026-12-31T21:06:52+00:00,FORM_144,BULL,Webull Corporation,proposed sale $888K,888459,,https://www.sec.gov/Archives/edgar/data/2093121/000195824426000837/0001958244-26-000837-index.htm,LOW
+2026-12-31T21:06:53+00:00,FORM_144,BULL,Webull Corporation,proposed sale $656K,656382,,https://www.sec.gov/Archives/edgar/data/2093121/000195824426000836/0001958244-26-000836-index.htm,LOW
+2026-12-31T21:06:53+00:00,FORM_144,YELP,YELP INC.,proposed sale $102K,101598,,https://www.sec.gov/Archives/edgar/data/1559292/000195004726012771/0001950047-26-012771-index.htm,LOW
+2026-12-31T21:06:54+00:00,FORM_144,BXMT,"BLACKSTONE MORTGAGE TRUST, INC.",proposed sale $17K,17440,,https://www.sec.gov/Archives/edgar/data/2089544/000196430626000550/0001964306-26-000550-index.htm,LOW
+2026-12-31T21:06:55+00:00,FORM_144,BULL,Webull Corporation,proposed sale $445K,444767,,https://www.sec.gov/Archives/edgar/data/2093121/000195824426000835/0001958244-26-000835-index.htm,LOW
+2026-12-31T21:06:55+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $211,210,,https://www.sec.gov/Archives/edgar/data/2058048/000195004726012770/0001950047-26-012770-index.htm,LOW
+2026-12-31T21:06:55+00:00,FORM_144,UMBF,UMB FINANCIAL CORP,proposed sale $288K,287997,,https://www.sec.gov/Archives/edgar/data/1976234/000197636326000044/0001976363-26-000044-index.htm,LOW
+2026-12-31T21:06:56+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $3.49M,3487682,,https://www.sec.gov/Archives/edgar/data/2058067/000195004726012768/0001950047-26-012768-index.htm,LOW
+2026-12-31T21:06:56+00:00,FORM_144,UMBF,UMB FINANCIAL CORP,proposed sale $141K,141175,,https://www.sec.gov/Archives/edgar/data/1976289/000197636326000043/0001976363-26-000043-index.htm,LOW
+2026-12-31T21:06:57+00:00,FORM_144,UMBF,UMB FINANCIAL CORP,proposed sale $65K,65053,,https://www.sec.gov/Archives/edgar/data/1975226/000197636326000042/0001976363-26-000042-index.htm,LOW
