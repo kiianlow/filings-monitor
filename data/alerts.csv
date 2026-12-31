@@ -12432,3 +12432,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-30T23:16:31+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $304K,304116,,https://www.sec.gov/Archives/edgar/data/2126752/000212675226000044/0002126752-26-000044-index.htm,LOW
 2026-12-30T23:21:23+00:00,FORM_144,AUGO,Aura Minerals Inc.,proposed sale $187K,186772,,https://www.sec.gov/Archives/edgar/data/2126744/000212674426000034/0002126744-26-000034-index.htm,LOW
 2026-12-31T00:21:38+00:00,FORM_144,BCV,BANCROFT FUND LTD,proposed sale $81K,80959,,https://www.sec.gov/Archives/edgar/data/1642122/000080724926000115/0000807249-26-000115-index.htm,LOW
+2026-12-31T00:46:32+00:00,STAKE_13D,,HOETZINGER PETER,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1169861/000091191626000083/0000911916-26-000083-index.htm,LOW
