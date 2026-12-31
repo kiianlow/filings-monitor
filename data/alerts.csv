@@ -12488,3 +12488,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T22:31:32+00:00,INSIDER_CLUSTER,PML,PIMCO MUNICIPAL INCOME FUND II,BANK OF AMERICA CORP /DE/ $13,12,2,https://www.sec.gov/Archives/edgar/data/1170299/000007085826000630/0000070858-26-000630-index.htm,LOW
 2026-12-31T22:31:40+00:00,STAKE_13G,,EVR Research LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1843019/000090266426005027/0000902664-26-005027-index.htm,LOW
 2026-12-31T22:41:31+00:00,FORM_144,KNTK,Kinetik Holdings Inc.,proposed sale $11.08M,11084926,,https://www.sec.gov/Archives/edgar/data/1904934/000090514826005464/0000905148-26-005464-index.htm,LOW
+2026-12-31T23:36:41+00:00,STAKE_13G,,"SPECIFICITY, INC.","SPECIFICITY, INC. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1840102/000152013826000612/0001520138-26-000612-index.htm,LOW
