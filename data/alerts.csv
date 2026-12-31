@@ -12485,3 +12485,5 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T22:01:36+00:00,FORM_144,JANX,"JANUX THERAPEUTICS, INC.",proposed sale $432K,431568,,https://www.sec.gov/Archives/edgar/data/1960264/000195004726012781/0001950047-26-012781-index.htm,LOW
 2026-12-31T22:11:37+00:00,FORM_144,FNRN,FIRST NORTHERN COMMUNITY BANCORP,proposed sale $43K,42650,,https://www.sec.gov/Archives/edgar/data/1700166/000143774926040991/0001437749-26-040991-index.htm,LOW
 2026-12-31T22:16:47+00:00,INSIDER_BUY,NESR,National Energy Services Reunited Corp.,Al-Nowais Yousif Mohammed Ali Nasser $10.13M,10126325,2,https://www.sec.gov/Archives/edgar/data/2107083/000094787126001151/0000947871-26-001151-index.htm,LOW
+2026-12-31T22:31:32+00:00,INSIDER_CLUSTER,PML,PIMCO MUNICIPAL INCOME FUND II,BANK OF AMERICA CORP /DE/ $13,12,2,https://www.sec.gov/Archives/edgar/data/1170299/000007085826000630/0000070858-26-000630-index.htm,LOW
+2026-12-31T22:31:40+00:00,STAKE_13G,,EVR Research LP,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1843019/000090266426005027/0000902664-26-005027-index.htm,LOW
