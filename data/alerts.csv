@@ -12469,3 +12469,8 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T21:16:40+00:00,FORM_144,RBLX,Roblox Corp,proposed sale $800K,800000,,https://www.sec.gov/Archives/edgar/data/2044191/000192109426001382/0001921094-26-001382-index.htm,LOW
 2026-12-31T21:16:40+00:00,FORM_144,PED,PEDEVCO CORP,proposed sale $43K,43330,,https://www.sec.gov/Archives/edgar/data/1748134/000010362326000053/0000103623-26-000053-index.htm,LOW
 2026-12-31T21:16:41+00:00,FORM_144,TWLO,TWILIO INC,proposed sale $2.49M,2488394,,https://www.sec.gov/Archives/edgar/data/1737610/000192109426001381/0001921094-26-001381-index.htm,LOW
+2026-12-31T21:21:36+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $211,210,,https://www.sec.gov/Archives/edgar/data/2058056/000195004726012778/0001950047-26-012778-index.htm,LOW
+2026-12-31T21:21:37+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $4.17M,4173848,,https://www.sec.gov/Archives/edgar/data/2058037/000195004726012777/0001950047-26-012777-index.htm,LOW
+2026-12-31T21:21:37+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $211,210,,https://www.sec.gov/Archives/edgar/data/2058038/000195004726012776/0001950047-26-012776-index.htm,LOW
+2026-12-31T21:21:38+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $3.00M,3000211,,https://www.sec.gov/Archives/edgar/data/2058103/000195004726012775/0001950047-26-012775-index.htm,LOW
+2026-12-31T21:21:39+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $158,158,,https://www.sec.gov/Archives/edgar/data/2124855/000195004726012774/0001950047-26-012774-index.htm,LOW
