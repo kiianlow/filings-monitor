@@ -12439,3 +12439,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T11:06:40+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $223K,222656,,https://www.sec.gov/Archives/edgar/data/2072237/000197640826001090/0001976408-26-001090-index.htm,LOW
 2026-12-31T13:31:42+00:00,STAKE_13G,,"FAR EAST MACHINERY CO., LTD.",filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2126774/000121390026134267/0001213900-26-134267-index.htm,LOW
 2026-12-31T13:31:42+00:00,STAKE_13G,,CHUANG DAVID,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2125702/000121390026134266/0001213900-26-134266-index.htm,LOW
+2026-12-31T14:56:47+00:00,FORM_144,CARG,"CarGurus, Inc.",proposed sale $58K,58409,,https://www.sec.gov/Archives/edgar/data/2039704/000195917326009025/0001959173-26-009025-index.htm,LOW
