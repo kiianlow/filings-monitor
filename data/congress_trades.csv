@@ -4241,3 +4241,4 @@ timestamp,chamber,member,ticker,asset,action,amount_low,amount_high,trade_date,f
 2026-12-29T22:41:34+00:00,House,Suzan K. DelBene,,Black Belt Energy Gas Dist Ala Gas,SELL,250001,500000,2026-12-14,2026-12-28,14,MEDIUM,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038077.pdf,GS
 2026-12-29T22:41:34+00:00,House,Suzan K. DelBene,,Texas Mun Gas Acquisition & Supply,BUY,250001,500000,2026-12-14,2026-12-28,14,MEDIUM,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038077.pdf,GS
 2026-12-29T22:41:34+00:00,House,David J. Taylor,MPC,Marathon Petroleum Corporation,BUY,1001,15000,2026-12-21,2026-12-28,7,LOW,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038113.pdf,ST
+2026-12-31T17:11:41+00:00,House,Mark Messmer,,2026 Promissory Note,EXCHANGE,500001,1000000,2026-12-15,2026-12-30,15,HIGH,https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2026/20038123.pdf,CS
