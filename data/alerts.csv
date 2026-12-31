@@ -12466,3 +12466,6 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T21:11:55+00:00,FORM_144,DXPE,"DXP ENTERPRISES, INC.",proposed sale $767K,766903,,https://www.sec.gov/Archives/edgar/data/1904491/000195004726012773/0001950047-26-012773-index.htm,LOW
 2026-12-31T21:11:55+00:00,FORM_144,GOOGL,Alphabet Inc.,proposed sale $23K,22734,,https://www.sec.gov/Archives/edgar/data/1665419/000192109426001379/0001921094-26-001379-index.htm,LOW
 2026-12-31T21:11:56+00:00,FORM_144,HUCK,"HUCKLEBERRY.AI, INC.",proposed sale $326K,326471,,https://www.sec.gov/Archives/edgar/data/1521855/000195004726012772/0001950047-26-012772-index.htm,LOW
+2026-12-31T21:16:40+00:00,FORM_144,RBLX,Roblox Corp,proposed sale $800K,800000,,https://www.sec.gov/Archives/edgar/data/2044191/000192109426001382/0001921094-26-001382-index.htm,LOW
+2026-12-31T21:16:40+00:00,FORM_144,PED,PEDEVCO CORP,proposed sale $43K,43330,,https://www.sec.gov/Archives/edgar/data/1748134/000010362326000053/0000103623-26-000053-index.htm,LOW
+2026-12-31T21:16:41+00:00,FORM_144,TWLO,TWILIO INC,proposed sale $2.49M,2488394,,https://www.sec.gov/Archives/edgar/data/1737610/000192109426001381/0001921094-26-001381-index.htm,LOW
