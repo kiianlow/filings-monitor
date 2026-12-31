@@ -12448,3 +12448,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T18:06:38+00:00,FORM_144,KEYS,"Keysight Technologies, Inc.",proposed sale $1.78M,1777593,,https://www.sec.gov/Archives/edgar/data/1712648/000195917326009029/0001959173-26-009029-index.htm,LOW
 2026-12-31T18:06:39+00:00,FORM_144,AFG,"American Financial Group, Inc.",proposed sale $1.48M,1479400,,https://www.sec.gov/Archives/edgar/data/2056509/000119312526516160/0001193125-26-516160-index.htm,LOW
 2026-12-31T18:36:43+00:00,FORM_144,SDST,Stardust Power Inc.,proposed sale $411,411,,https://www.sec.gov/Archives/edgar/data/2028422/000197407826000456/0001974078-26-000456-index.htm,LOW
+2026-12-31T19:11:40+00:00,STAKE_13G,,"Quantum Space, Inc.","Quantum Space, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/2145371/000101143826000772/0001011438-26-000772-index.htm,LOW
