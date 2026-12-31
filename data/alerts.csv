@@ -12474,3 +12474,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T21:21:37+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $211,210,,https://www.sec.gov/Archives/edgar/data/2058038/000195004726012776/0001950047-26-012776-index.htm,LOW
 2026-12-31T21:21:38+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $3.00M,3000211,,https://www.sec.gov/Archives/edgar/data/2058103/000195004726012775/0001950047-26-012775-index.htm,LOW
 2026-12-31T21:21:39+00:00,FORM_144,CRWV,"COREWEAVE, INC.",proposed sale $158,158,,https://www.sec.gov/Archives/edgar/data/2124855/000195004726012774/0001950047-26-012774-index.htm,LOW
+2026-12-31T21:26:46+00:00,FORM_144,NXDR,"NEXTDOOR HOLDINGS, INC.",proposed sale $517K,517240,,https://www.sec.gov/Archives/edgar/data/2055623/000195004726012779/0001950047-26-012779-index.htm,LOW
