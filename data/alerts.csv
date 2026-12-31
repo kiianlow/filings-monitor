@@ -12436,3 +12436,4 @@ timestamp,type,ticker,company,headline,value_usd,lag_days,link,priority
 2026-12-31T01:11:48+00:00,STAKE_13G,,"Lument Finance Trust, Inc.","Lument Finance Trust, Inc. (not on watchlist)",,,https://www.sec.gov/Archives/edgar/data/1547546/000116289326000005/0001162893-26-000005-index.htm,LOW
 2026-12-31T01:11:49+00:00,STAKE_13D,,Winograd Jerold,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/2163122/000149315226058925/0001493152-26-058925-index.htm,LOW
 2026-12-31T01:46:34+00:00,STAKE_13G,,STABOSZ TIMOTHY J,filer not parsed (not on watchlist),,,https://www.sec.gov/Archives/edgar/data/1162893/000116289326000006/0001162893-26-000006-index.htm,LOW
+2026-12-31T11:06:40+00:00,FORM_144,ALLT,Allot Ltd.,proposed sale $223K,222656,,https://www.sec.gov/Archives/edgar/data/2072237/000197640826001090/0001976408-26-001090-index.htm,LOW
